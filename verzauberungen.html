@@ -49,7 +49,7 @@
     </div>
     <div class="wrap">
       <div class="grid">
-        <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: 10 Level.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Nach dem Wiedereinstieg liegt er wieder <strong>auf demselben Platz</strong>: Rüstung ist wieder angezogen, das Schwert im selben Hotbar-Platz. Ist der Platz belegt, kommt er ins Inventar – ist das voll, fällt er vor deine Füße und nur du kannst ihn aufheben.</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: 10 Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🔧</span><h3>Mending</h3><p><strong>Das echte Mending (Reparatur)</strong> – aber sehr selten.</p><p>Es gibt Mending <strong>nicht</strong> bei Dorfbewohnern, <strong>nicht</strong> in Kisten und <strong>nicht</strong> beim normalen Angeln. Nur über Skills, Events, die Glücksräder und die sehr seltenen Bücher unten.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong></p><p>Für Spitzhacke, Axt, Schaufel, Hacke oder Schere. Amboss-Kosten: 5 Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🌲</span><h3>Timber I–III</h3><p><strong>Fällt einen ganzen Baum auf einmal:</strong> bis zu 12 / 24 / 40 Stämme (Stufe I / II / III). (Holzfäller)</p><p>Nur für Äxte. Beim <strong>Schleichen</strong> ist es aus. Bei natürlichen Bäumen zählt jeder gefällte Stamm für den Skill Woodcutting. Amboss-Kosten: 5 Level.</p></div>
@@ -82,12 +82,26 @@
         </ul></div>
       </div>
 
-      <h2>So wendest du ein Buch an</h2>
+      <h2 id="amboss">So wendest du ein Buch an</h2>
+      <p>Die eigenen Verzauberungen funktionieren <strong>genau wie normale Minecraft-Verzauberungen</strong>.</p>
       <ol>
-        <li>Lege den Gegenstand links und das Buch rechts in einen <strong>Amboss</strong>.</li>
-        <li>Zahle die Erfahrungslevel (siehe oben). „Zu teuer“ gibt es auf dem Server nicht.</li>
-        <li>Fertig. Hat der Gegenstand die Verzauberung schon in gleicher oder höherer Stufe, passiert nichts. Eigene Bücher lassen sich <strong>nicht miteinander kombinieren</strong> – ein Buch mit höherer Stufe ersetzt die niedrigere.</li>
+        <li>Lege den Gegenstand (oder ein Buch) links und das Buch rechts in einen <strong>Amboss</strong>.</li>
+        <li>Zahle die Erfahrungslevel: die normalen Minecraft-Kosten plus die Amboss-Kosten der eigenen Verzauberung (siehe oben, Timber +3 Level je Stufe über I). „Zu teuer“ gibt es im Amboss auf dem Server nicht.</li>
+        <li>Fertig. Eigene, die nicht auf den Gegenstand passen (z. B. Timber auf einer Spitzhacke), fallen weg – so macht es Minecraft auch.</li>
       </ol>
+      <h3>Kombinieren wie bei Minecraft</h3>
+      <ul>
+        <li><strong>Buch + Buch:</strong> geht in jeder Mischung – zwei eigene (auch zwei verschiedene, z. B. Telekinesis + Soulbound) oder eigene mit normalen (z. B. Timber III + Effizienz V). Heraus kommt <strong>ein</strong> Buch: die eigenen stehen lila in der Beschreibung, die normalen wie gewohnt darunter.</li>
+        <li><strong>Gegenstand + Buch</strong> und <strong>Gegenstand + gleicher Gegenstand</strong> gehen ebenfalls. Normale und eigene Verzauberungen kommen in einem Schritt drauf.</li>
+        <li><strong>Gleiche Stufe = eine Stufe höher</strong> (Timber I + I = II, II + II = III, höchstens III). Bei unterschiedlichen Stufen bleibt die höhere.</li>
+        <li>Woher ein Buch stammt, ist egal. Ein seltenes Buch bleibt beim Kombinieren selten.</li>
+      </ul>
+      <div class="callout info"><p>📱 <strong>Bedrock – oder wenn der Amboss nicht will:</strong> Der Bedrock-Amboss zeigt eigene Verzauberungen nicht an. Nimm dafür <code>/kombinieren</code> (auch <code>/combine</code>, <code>/buchkombi</code>). Es öffnet ein Kombinier-Fenster, das auf <strong>Java und Bedrock</strong> gleich funktioniert: links der Gegenstand oder ein Buch, rechts das Buch, in der Mitte die Vorschau und unten der Knopf „Kombinieren“ mit den Level-Kosten. Es gelten dieselben Regeln wie im Amboss. Ab 40 Leveln heißt es dort „Zu teuer!“. Beim Schließen bekommst du alles zurück. In der Minigame-Welt geht es nicht.</p></div>
+      <h3>Zaubertisch und Schleifstein</h3>
+      <ul>
+        <li><strong>Zaubertisch:</strong> Ein Gegenstand mit einer eigenen Verzauberung gilt als verzaubert und lässt sich – wie bei Minecraft – nicht mehr am Zaubertisch verzaubern.</li>
+        <li><strong>Schleifstein:</strong> Er nimmt auch die eigenen Verzauberungen weg. Ein Buch, auf dem nur eigene stehen, wird dabei wieder zu einem normalen Buch. Erfahrung gibt es dafür nicht.</li>
+      </ul>
 
       <h2>Woher bekomme ich die Bücher?</h2>
       <h3>1. Aus den Skills – garantiert</h3>
@@ -113,7 +127,8 @@
       <p>Seltene Bücher und Elytren tragen im Text den Vermerk <strong>„Gefunden von: Name, am Datum um Uhrzeit“</strong> – so sieht man immer, wer sie entdeckt hat.</p>
 
       <h2>Ansagen für Seltenes</h2>
-      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Elytren gibt es im End, ganz oben im Sub-Glücksrad – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
+      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Elytren gibt es im End, ganz selten in den Glücksrädern – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
+      <p>Gefunden werden die Bücher immer <strong>einzeln</strong> (eine Verzauberung pro Buch) – kombinieren kannst du sie danach selbst. Seltene Bücher werden durch den Skill-Bonus „doppelte Drops“ <strong>nie verdoppelt</strong>.</p>
       <p class="muted small">Event-Gegenstände wie seltene Bücher dürfen gehandelt werden, aber nicht gegen Echtgeld (<a href="regeln.html#r10-7">Regel 10.7</a>).</p>
     </div>
   </main>
@@ -163,6 +178,6 @@
       <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
     </div>
   </footer>
-  <script src="main.js?v=5d2fbed7" defer></script>
+  <script src="main.js?v=382dacef" defer></script>
 </body>
 </html>

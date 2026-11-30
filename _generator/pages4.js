@@ -15,11 +15,11 @@ const TAGESBONUS = [
   ['Sonntag', '1 Goldener Apfel, 4 Smaragde oder 8 Erfahrungsfläschchen'],
 ];
 const RAD_STUFEN = [
-  ['Gewöhnlich', 'gray', 'Coins, Kohle, Eisen-, Kupfer- und Goldbarren, Redstone, Lapislazuli, Holzstämme, Baublöcke, Essen, Erfahrungsfläschchen, Enderperlen, Pfeile, Diamanten, ein verzaubertes Buch, ein Prüfungsschlüssel (Trial Key) oder eine Schmiedevorlage'],
-  ['Selten', 'info', 'Erzblöcke (Eisen, Gold, Lapis, Redstone, Kohle), Smaragde oder Goldene Äpfel'],
-  ['Sehr selten', 'purple', 'viele Coins, ein Verzauberter Goldener Apfel, ein Totem der Unsterblichkeit oder ein Diamantblock'],
-  ['Ultra selten', 'gold', 'ein Schwerer Kern (Heavy Core), ein Telekinesis-Buch oder ein Timber-Buch'],
-  ['Legendär', 'red', 'ein Mending-Buch oder ein Soulbound-Buch – im Sub-Rad zusätzlich eine Elytra, im Premium-Rad zusätzlich ein Spawner-Ei'],
+  ['Gewöhnlich', 'gray', 'Coins, Kohle, Eisen-, Kupfer- und Goldbarren, Redstone, Lapislazuli, Holzstämme, Baublöcke, Essen, Erfahrungsfläschchen, Enderperlen, Pfeile, Diamanten, ein verzaubertes Buch, ein Prüfungsschlüssel (Trial Key), eine Schmiedevorlage, Netherwarzen oder Glowstonestaub'],
+  ['Selten', 'info', 'Erzblöcke (Eisen, Gold, Lapis, Redstone, Kohle), Smaragde, Goldene Äpfel, Lohenstaub, Magmacreme oder ein Spawner-Ei für Tiere (Huhn, Kuh, Schwein, Schaf, Kaninchen)'],
+  ['Sehr selten', 'purple', 'viele Coins, ein Verzauberter Goldener Apfel, ein Totem der Unsterblichkeit, ein Diamantblock, eine Shulkerkiste, Lohenruten, Ghast-Tränen, ein Geschirr für den Happy Ghast, ein Spawner-Ei für Monster (Zombie, Skelett, Spinne, Höhlenspinne, Creeper) oder ein leerer Spawner'],
+  ['Ultra selten', 'gold', 'ein Schwerer Kern (Heavy Core), ein Telekinesis-Buch, ein Timber-Buch oder ein Ausgetrockneter Ghast (daraus wird dein Happy Ghast)'],
+  ['Legendär', 'red', 'eine Elytra, ein Mending-Buch, ein Soulbound-Buch oder ein Spawner-Ei für Lohen'],
 ];
 const voteBtn = (text = 'Jetzt voten') => `<a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>${text}<span class="sr-only"> (öffnet in neuem Tab)</span></a>`;
 
@@ -32,8 +32,8 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
         <p>Mit ${c('/rewards')} (auch ${c('/belohnungen')}, ${c('/gluecksrad')} oder ${c('/daily')}) öffnest du das Menü „Tägliche Belohnungen“. Dort drehst du deine Räder, siehst alle möglichen Gewinne und kommst direkt zum Voten.</p>
         <div class="grid">
           <div class="card"><span class="icon" aria-hidden="true">🎡</span><h3>Glücksrad – für alle</h3><p>Jeden Tag gratis für <strong>jeden</strong> Spieler – mit allen Stufen bis Legendär. Jeder Dreh gibt <strong>immer 25–75 Coins</strong> und genau einen Gewinn.</p></div>
-          <div class="card"><span class="icon" aria-hidden="true">💜</span><h3>Sub-Glücksrad</h3><p>Ein <strong>Extra-Rad</strong> für Twitch-Subs von JustinZockt03 – zusätzlich zum Glücksrad für alle. Etwas größere Mengen, immer 30–90 Coins, ganz oben eine <strong>Elytra</strong>.</p></div>
-          <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium-Glücksrad</h3><p>Ein <strong>Extra-Rad</strong> für <a href="premium.html">Premium</a> – zusätzlich zum Glücksrad für alle. Immer 40–100 Coins, ganz oben ein <strong>Spawner-Ei</strong>.</p></div>
+          <div class="card"><span class="icon" aria-hidden="true">💜</span><h3>Sub-Glücksrad</h3><p>Ein <strong>Extra-Rad</strong> für Twitch-Subs von JustinZockt03 – zusätzlich zum Glücksrad für alle. Dieselben Gewinne mit <strong>besseren Chancen</strong> auf die seltenen Stufen, immer 30–90 Coins.</p></div>
+          <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium-Glücksrad</h3><p>Ein <strong>Extra-Rad</strong> für <a href="premium.html">Premium</a> – zusätzlich zum Glücksrad für alle. Dieselben Gewinne mit den <strong>besten Chancen</strong> auf die seltenen Stufen, immer 40–100 Coins.</p></div>
           <div class="card"><span class="icon" aria-hidden="true">🕛</span><h3>Jeden Tag neu</h3><p>Jedes Rad drehst du <strong>einmal am Tag</strong>. Um <strong>0:00 Uhr</strong> (deutsche Zeit) geht es wieder los. Wer Sub <strong>und</strong> Premium ist, dreht alle 3 Räder.</p></div>
         </div>
         <div class="callout info"><p>💚 <strong>Dein Rad gehört dir:</strong> Das Glücksrad für alle ist für jeden gleich und hat alle Stufen bis Legendär – auch Mending und Soulbound. Sub- und Premium-Rad nehmen dir nichts weg, sie kommen nur als Extra-Rad obendrauf.</p></div>
@@ -49,9 +49,9 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
 
       <section id="gewinne" aria-labelledby="h-gewinne">
         <h2 id="h-gewinne">🎁 Was kann ich gewinnen?</h2>
-        <p>Alle Räder haben dieselben fünf Stufen. Im Spiel zeigt dir das Fernrohr „Mögliche Gewinne“ neben jedem Rad die komplette Liste mit Mengen.</p>
+        <p>Alle 3 Räder haben <strong>genau dieselben Gewinne</strong> in denselben Mengen – nur die Chancen sind verschieden: Im Sub- und Premium-Rad kommen die seltenen Stufen öfter. Im Spiel zeigt dir das Fernrohr „Mögliche Gewinne“ neben jedem Rad die komplette Liste mit Mengen.</p>
         ${table(['Stufe', 'Was drin sein kann'], RAD_STUFEN.map(([a, , b]) => [`<strong>${a}</strong>`, esc(b)]), { label: 'Gewinn-Stufen der Glücksräder', rowHead: true })}
-        <p class="muted small">Telekinesis, Timber, Mending und Soulbound sind eigene Server-Verzauberungen – mehr dazu bei den <a href="verzauberungen.html">Verzauberungen</a>. Das <strong>Spawner-Ei</strong> wirkt nur auf einen normalen Spawner (Rechtsklick, auf Bedrock antippen) und braucht Bau-Rechte. Jeder Spawner lässt sich nur <strong>einmal</strong> ändern – danach auch nicht mehr mit einem normalen Spawn-Ei.</p>
+        <p class="muted small">Telekinesis, Timber, Mending und Soulbound sind eigene Server-Verzauberungen – mehr dazu bei den <a href="verzauberungen.html">Verzauberungen</a>. Das <strong>Spawner-Ei</strong> wirkt nur auf einen normalen Spawner (Rechtsklick, auf Bedrock antippen) und braucht Bau-Rechte. Jeder Spawner lässt sich nur <strong>einmal</strong> ändern – danach auch nicht mehr mit einem normalen Spawn-Ei. Den <strong>leeren Spawner</strong> platzierst du selbst und gibst ihm dann mit einem Spawner-Ei seinen Mob – so baust du dir eine Farm. <strong>Achtung:</strong> Einen platzierten Spawner kannst du <strong>nicht mehr abbauen</strong>, überleg dir also gut, wo er hin soll. Den <strong>Ausgetrockneten Ghast</strong> stellst du ins Wasser – daraus schlüpft ein kleiner Ghast, der zu deinem Happy Ghast heranwächst; mit dem Geschirr kannst du auf ihm fliegen.</p>
       </section>
 
       <section id="voten" aria-labelledby="h-voten">

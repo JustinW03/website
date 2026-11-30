@@ -43,6 +43,9 @@ const EXTRA = {
   spawner: ['spawner', 'trialspawner', 'tresor', 'vault', 'loottruhe', 'loot', 'abbauen', 'zerstoeren', 'kaputt'],
   zucht: ['zucht', 'zuechten', 'tiere', 'villager', 'dorfbewohner', 'farm', 'limit', 'grenze'],
   minigametitel: ['titel', 'minigame', 'siege', 'gewinnen', 'title'],
+  kombinieren: ['kombinieren', 'combine', 'buchkombi', 'verzauberung', 'verzauberungen', 'buch', 'buecher', 'timber', 'holzfaeller', 'telekinese', 'telekinesis', 'seelenbindung', 'soulbound', 'zaubertisch', 'schleifstein', 'bedrock'],
+  tickets: ['ticket', 'tickets', 'support', 'hilfe', 'hinzufuegen', 'entfernen', 'schreiben'],
+  discordrollen: ['rolle', 'rollen', 'discord', 'java', 'bedrock', 'whitelist', 'entfernt'],
   clanraenge: ['clan', 'aeltester', 'leiter', 'gruender', 'befoerdern', 'degradieren', 'rang'],
 };
 

@@ -14,10 +14,10 @@ const socials = () => `<div class="socials">${SOCIAL.map(([k, n, s, i]) => `<a c
 
 // ------------------------------------------------------------------ index
 const cube = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
-const MARQUEE = ['6 Skills bis Level 100', '33 Minigames', 'Java & Bedrock', 'Tägliche Glücksräder', 'Clans & Clan-Rangliste', 'Freunde', 'Spieler-Shop', 'Eigene Verzauberungen', 'Adventskalender', 'Claims & Kistenschutz', 'Fair Play & Anticheat', 'Twitch-Sub-Vorteile', 'Erfolge & Ranglisten'];
+const MARQUEE = ['6 Skills bis Level 100', '34 Minigames', 'Java & Bedrock', 'Tägliche Glücksräder', 'Clans & Clan-Rangliste', 'Freunde', 'Spieler-Shop', 'Eigene Verzauberungen', 'Adventskalender', 'Claims & Kistenschutz', 'Fair Play & Anticheat', 'Twitch-Sub-Vorteile', 'Erfolge & Ranglisten'];
 const marquee = () => `<div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map((k) => `<div${k ? ' aria-hidden="true"' : ''} style="display:flex">${MARQUEE.map((m) => `<span>${esc(m)}</span>`).join('')}</div>`).join('')}</div></div>`;
 // Oeffentliche Termine (Nether bleibt geheim: nur "???")
-const END_OPEN = '13. Januar 2027 um 14 Uhr';
+const END_OPEN = '15. Januar 2027 um 14 Uhr';
 const SERVERSTART = '27. November 2026 um 14 Uhr';
 const portals = () => `<div class="portals">
           <article class="portal nether" data-portal="nether" aria-labelledby="pt-nether"><h3 id="pt-nether"><span aria-hidden="true">🔥</span> Nether <span class="portal-state closed">???</span></h3><p class="portal-text">Wann der Nether öffnet, bleibt ein Geheimnis: ??? – lass dich überraschen!</p><div class="countdown" hidden></div></article>
@@ -31,7 +31,7 @@ const index = () => `    <section class="hero">
         <div class="hero-text">
           <span class="eyebrow">Minecraft Java &amp; Bedrock · Community-Server</span>
           <h1><span class="line">Willkommen in der</span> <span class="line grad-text">JustinZocktCommunity</span></h1>
-          <p class="lead">Der Survival-Server von Streamer JustinZockt03: faire Regeln, Skills mit Belohnungen bei jedem Level, Clans, Spieler-Shop, 33 Minigames, Events und ein Team, das aufpasst. <strong>Auch für Bedrock (Handy, Konsole, Windows).</strong></p>
+          <p class="lead">Der Survival-Server von Streamer JustinZockt03: faire Regeln, Skills mit Belohnungen bei jedem Level, Clans, Spieler-Shop, 34 Minigames, Events und ein Team, das aufpasst. <strong>Auch für Bedrock (Handy, Konsole, Windows).</strong></p>
           <div class="ip-box">
             <span class="label">Server-Adresse</span>
             <span class="ip" id="server-ip">${IP}</span>
@@ -80,7 +80,7 @@ const index = () => `    <section class="hero">
         <div class="premium-band">
           <div>
             <h2 id="h-premium"><span aria-hidden="true">👑</span> Premium – direkt hier kaufen</h2>
-            <p>Der besondere Spieler-Rang als Dankeschön für deine Unterstützung: 1 Home ganz ohne Wartezeit, ${c('/tpa')}, Endertruhe mit 54 Plätzen, ${c('/signieren')}, ${c('/invsort')}, ${c('/shop')} überall, ein eigenes Premium-Glücksrad, 70 Claims mit 10 % Rabatt und ${coinsH('premium')} JC pro Stunde. Spielen kannst du alles auch ohne Rang – Premium macht es nur ein bisschen bequemer.</p>
+            <p>Der besondere Spieler-Rang als Dankeschön für deine Unterstützung: 2 Homes ohne Wartezeit, ${c('/tpa')}, Endertruhe mit 54 Plätzen, ${c('/signieren')}, ${c('/invsort')}, ${c('/shop')} überall, ein eigenes Premium-Glücksrad, 70 Claims mit 10 % Rabatt und ${coinsH('premium')} JC pro Stunde. Spielen kannst du alles auch ohne Rang – Premium macht es nur ein bisschen bequemer.</p>
             <div class="btn-row"><a class="btn btn-gold" href="premium.html">Premium ansehen <span aria-hidden="true">→</span></a>${shopBtn('Zum Premium-Shop', 'btn btn-ghost')}</div>
           </div>
           ${priceChips()}
@@ -104,7 +104,7 @@ const index = () => `    <section class="hero">
         <h2 id="h-features">Was dich erwartet</h2>
         <div class="grid">
           <a class="card" href="skills.html"><span class="icon" aria-hidden="true">📈</span><h3>6 Skills bis Level 100</h3><p>Mining, Woodcutting, Excavation, Farming, Fishing und Combat – jedes Level bringt Coins und ein Upgrade, dazu gibt es Items und Titel.</p><span class="more">Zu den Skills <span aria-hidden="true">→</span></span></a>
-          <a class="card" href="minigames.html"><span class="icon" aria-hidden="true">🎮</span><h3>33 Minigames</h3><p>Von 4 Gewinnt und Schach bis Reducto und Eisbootrennen – jedes Spiel mit eigenem Raum, echten Spielfeldern und Statistik.</p><span class="more">Zu den Minigames <span aria-hidden="true">→</span></span></a>
+          <a class="card" href="minigames.html"><span class="icon" aria-hidden="true">🎮</span><h3>34 Minigames</h3><p>Von 4 Gewinnt und Schach bis Reducto und Eisbootrennen – jedes Spiel mit eigenem Raum, echten Spielfeldern und Statistik.</p><span class="more">Zu den Minigames <span aria-hidden="true">→</span></span></a>
           <a class="card" href="raenge.html"><span class="icon" aria-hidden="true">💎</span><h3>Ränge: Sub &amp; Premium</h3><p>Alle spielen das volle Spiel. Twitch-Subs bekommen automatisch ein paar Extras wie ein Home, ${c('/ec')}, ${c('/craft')} und mobile Arbeitsblöcke. Premium bringt noch etwas mehr – z. B. ${c('/tpa')} und ein Home ohne Wartezeit.</p><span class="more">Alle Ränge im Vergleich <span aria-hidden="true">→</span></span></a>
           <a class="card" href="verzauberungen.html"><span class="icon" aria-hidden="true">📕</span><h3>Eigene Verzauberungen</h3><p>Soulbound, Telekinesis und Timber I–III. Mending gibt es nur über Skills, Events, die Glücksräder und seltene Funde.</p><span class="more">Zu den Verzauberungen <span aria-hidden="true">→</span></span></a>
           <a class="card" href="clans.html"><span class="icon" aria-hidden="true">🛡️</span><h3>Clans</h3><p>Gründe deinen Clan mit eigenem Tag und Farbe, nutze den Clan-Chat und kämpf dich in der Clan-Rangliste nach oben.</p><span class="more">Zu den Clans <span aria-hidden="true">→</span></span></a>
@@ -218,7 +218,7 @@ const beitreten = () => `${head('Whitelist', 'So kommst du auf den Server', 'Der
         <li><h3>JustinZockt03 auf Twitch folgen</h3><p>Der Bot prüft, ob du ${ext(LINKS.twitch, 'JustinZockt03')} folgst. Falls nicht, bekommst du einen Link zum Folgen und einen Knopf „Erneut prüfen“. Wer später entfolgt, wird automatisch wieder von der Whitelist entfernt.</p></li>
         <li><h3>Mit dem Server verbinden und Code holen</h3><p><strong>Java:</strong> Füge in Minecraft unter Mehrspieler den Server ${c(IP)} hinzu und verbinde dich. <strong>Bedrock:</strong> Verbinde dich mit ${c(BEDROCK.host)}, Port ${c(BEDROCK.port)} – wie das auf deinem Gerät geht, steht <a href="#bedrock">weiter unten</a>. Du wirst noch abgewiesen und siehst auf dem Bildschirm deinen <strong>persönlichen Code</strong> (z. B. ${c('MK3-LZD')}).</p>
           <div class="ip-box"><span class="ip" id="ip2">${IP}</span><button class="btn btn-primary copy-btn" type="button" data-copy="${IP}" aria-describedby="ip2">📋 Kopieren</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p></li>
-        <li><h3>Code im Discord eingeben</h3><p>Gib den Code im Discord ein. Bedrock-Spieler geben dabei ihren <strong>Xbox-Gamertag</strong> (Name des Microsoft-Kontos) an. Du bist sofort <strong>freigeschaltet</strong>, bekommst die Rolle „Whitelist“ und kannst direkt losspielen.</p></li>
+        <li><h3>Code im Discord eingeben</h3><p>Gib den Code im Discord ein. Bedrock-Spieler geben dabei ihren <strong>Xbox-Gamertag</strong> (Name des Microsoft-Kontos) an. Du bist sofort <strong>freigeschaltet</strong>, bekommst die Rolle „Whitelist“ und automatisch die Rolle deiner Plattform („Java“ bzw. „Bedrock“) und kannst direkt losspielen.</p></li>
       </ol>
 ${bedrock()}
 
@@ -229,6 +229,7 @@ ${bedrock()}
         <li><strong>Kein VPN/Proxy:</strong> VPNs und Proxys werden automatisch erkannt und abgewiesen. Spielen Geschwister oder Mitbewohner im selben Netz, meldet euch kurz per Ticket.</li>
         <li><strong>Twitch-Subs</strong> bekommen automatisch den Sub-Rang mit Vorteilen wie ${c('/ec')}, ${c('/craft')} und mehr Coins pro Stunde – alles auf <a href="raenge.html">Ränge &amp; Vorteile</a>.</li>
         <li><strong>Gebannte Accounts</strong> können sich nicht freischalten.</li>
+        <li><strong>Von der Whitelist entfernt?</strong> Dann nimmt der Discord-Bot automatisch die Rollen Whitelist, Java, Bedrock, Premium, Sub und Twitch Follower weg. Wirst du wieder freigeschaltet, kommen sie zurück (Premium und Sub nur, wenn du sie noch hast).</li>
         <li><strong>Mods:</strong> Nur Mods aus der <a href="mods.html">Mod-Liste</a> sind erlaubt. Unsicher? Frag vorher per Ticket in <strong>#tickets</strong>.</li>
       </ul>
 
@@ -237,7 +238,7 @@ ${bedrock()}
       <div class="grid">
         <a class="card" href="befehle.html"><span class="icon" aria-hidden="true">⌨️</span><h3>Wichtige Befehle</h3><p>${c('/spawn')}, ${c('/rewards')}, ${c('/freunde')}, ${c('/claim chunk')}, ${c('/skill')} …</p><span class="more">Alle Befehle →</span></a>
         <a class="card" href="faq.html"><span class="icon" aria-hidden="true">❓</span><h3>Fragen?</h3><p>Die häufigsten Fragen und Antworten auf einen Blick.</p><span class="more">Zu den FAQ →</span></a>
-        <a class="card" href="${LINKS.discord}" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🎫</span><h3>Hilfe im Discord</h3><p>Im Kanal <strong>#tickets</strong> gibt es Tickets für Fragen, Spieler-Meldungen, Entbannungsanträge und Bewerbungen.</p><span class="more">Zum Discord →</span><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        <a class="card" href="${LINKS.discord}" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🎫</span><h3>Hilfe im Discord</h3><p>Im Kanal <strong>#tickets</strong> gibt es Tickets für Fragen, Spieler-Meldungen, Entbannungsanträge und Bewerbungen. Im Ticket kannst du schreiben und mit /ticket hinzufuegen weitere Personen dazuholen.</p><span class="more">Zum Discord →</span><span class="sr-only"> (öffnet in neuem Tab)</span></a>
       </div>
     </div>`;
 
@@ -310,7 +311,7 @@ function verzauberungen() {
   return `${head('Magie', 'Eigene Verzauberungen', 'Auf der JustinZocktCommunity gibt es drei eigene Verzauberungen – Soulbound, Telekinesis und Timber – und Mending ist etwas ganz Besonderes. Alle gibt es nur über Skills, Events, die Glücksräder und sehr seltene Funde.')}
     <div class="wrap">
       <div class="grid">
-        <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: ${v.seelenbindung['amboss-kosten']} Level.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Nach dem Wiedereinstieg liegt er wieder <strong>auf demselben Platz</strong>: Rüstung ist wieder angezogen, das Schwert im selben Hotbar-Platz. Ist der Platz belegt, kommt er ins Inventar – ist das voll, fällt er vor deine Füße und nur du kannst ihn aufheben.</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: ${v.seelenbindung['amboss-kosten']} Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🔧</span><h3>Mending</h3><p><strong>Das echte Mending (Reparatur)</strong> – aber sehr selten.</p><p>Es gibt Mending <strong>nicht</strong> bei Dorfbewohnern, <strong>nicht</strong> in Kisten und <strong>nicht</strong> beim normalen Angeln. Nur über Skills, Events, die Glücksräder und die sehr seltenen Bücher unten.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong></p><p>Für Spitzhacke, Axt, Schaufel, Hacke oder Schere. Amboss-Kosten: ${v.telekinese['amboss-kosten']} Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🌲</span><h3>Timber I–III</h3><p><strong>Fällt einen ganzen Baum auf einmal:</strong> bis zu ${v.holzfaeller['max-bloecke'].join(' / ')} Stämme (Stufe I / II / III). (Holzfäller)</p><p>Nur für Äxte. Beim <strong>Schleichen</strong> ist es aus. Bei natürlichen Bäumen zählt jeder gefällte Stamm für den Skill Woodcutting. Amboss-Kosten: ${v.holzfaeller['amboss-kosten']} Level.</p></div>
@@ -343,12 +344,26 @@ function verzauberungen() {
         </ul></div>
       </div>
 
-      <h2>So wendest du ein Buch an</h2>
+      <h2 id="amboss">So wendest du ein Buch an</h2>
+      <p>Die eigenen Verzauberungen funktionieren <strong>genau wie normale Minecraft-Verzauberungen</strong>.</p>
       <ol>
-        <li>Lege den Gegenstand links und das Buch rechts in einen <strong>Amboss</strong>.</li>
-        <li>Zahle die Erfahrungslevel (siehe oben). „Zu teuer“ gibt es auf dem Server nicht.</li>
-        <li>Fertig. Hat der Gegenstand die Verzauberung schon in gleicher oder höherer Stufe, passiert nichts. Eigene Bücher lassen sich <strong>nicht miteinander kombinieren</strong> – ein Buch mit höherer Stufe ersetzt die niedrigere.</li>
+        <li>Lege den Gegenstand (oder ein Buch) links und das Buch rechts in einen <strong>Amboss</strong>.</li>
+        <li>Zahle die Erfahrungslevel: die normalen Minecraft-Kosten plus die Amboss-Kosten der eigenen Verzauberung (siehe oben, Timber +3 Level je Stufe über I). „Zu teuer“ gibt es im Amboss auf dem Server nicht.</li>
+        <li>Fertig. Eigene, die nicht auf den Gegenstand passen (z. B. Timber auf einer Spitzhacke), fallen weg – so macht es Minecraft auch.</li>
       </ol>
+      <h3>Kombinieren wie bei Minecraft</h3>
+      <ul>
+        <li><strong>Buch + Buch:</strong> geht in jeder Mischung – zwei eigene (auch zwei verschiedene, z. B. Telekinesis + Soulbound) oder eigene mit normalen (z. B. Timber III + Effizienz V). Heraus kommt <strong>ein</strong> Buch: die eigenen stehen lila in der Beschreibung, die normalen wie gewohnt darunter.</li>
+        <li><strong>Gegenstand + Buch</strong> und <strong>Gegenstand + gleicher Gegenstand</strong> gehen ebenfalls. Normale und eigene Verzauberungen kommen in einem Schritt drauf.</li>
+        <li><strong>Gleiche Stufe = eine Stufe höher</strong> (Timber I + I = II, II + II = III, höchstens III). Bei unterschiedlichen Stufen bleibt die höhere.</li>
+        <li>Woher ein Buch stammt, ist egal. Ein seltenes Buch bleibt beim Kombinieren selten.</li>
+      </ul>
+      <div class="callout info"><p>📱 <strong>Bedrock – oder wenn der Amboss nicht will:</strong> Der Bedrock-Amboss zeigt eigene Verzauberungen nicht an. Nimm dafür ${c('/kombinieren')} (auch ${c('/combine')}, ${c('/buchkombi')}). Es öffnet ein Kombinier-Fenster, das auf <strong>Java und Bedrock</strong> gleich funktioniert: links der Gegenstand oder ein Buch, rechts das Buch, in der Mitte die Vorschau und unten der Knopf „Kombinieren“ mit den Level-Kosten. Es gelten dieselben Regeln wie im Amboss. Ab 40 Leveln heißt es dort „Zu teuer!“. Beim Schließen bekommst du alles zurück. In der Minigame-Welt geht es nicht.</p></div>
+      <h3>Zaubertisch und Schleifstein</h3>
+      <ul>
+        <li><strong>Zaubertisch:</strong> Ein Gegenstand mit einer eigenen Verzauberung gilt als verzaubert und lässt sich – wie bei Minecraft – nicht mehr am Zaubertisch verzaubern.</li>
+        <li><strong>Schleifstein:</strong> Er nimmt auch die eigenen Verzauberungen weg. Ein Buch, auf dem nur eigene stehen, wird dabei wieder zu einem normalen Buch. Erfahrung gibt es dafür nicht.</li>
+      </ul>
 
       <h2>Woher bekomme ich die Bücher?</h2>
       <h3>1. Aus den Skills – garantiert</h3>
@@ -367,7 +382,8 @@ function verzauberungen() {
       <p>Seltene Bücher und Elytren tragen im Text den Vermerk <strong>„Gefunden von: Name, am Datum um Uhrzeit“</strong> – so sieht man immer, wer sie entdeckt hat.</p>
 
       <h2>Ansagen für Seltenes</h2>
-      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Elytren gibt es im End, ganz oben im Sub-Glücksrad – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
+      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Elytren gibt es im End, ganz selten in den Glücksrädern – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
+      <p>Gefunden werden die Bücher immer <strong>einzeln</strong> (eine Verzauberung pro Buch) – kombinieren kannst du sie danach selbst. Seltene Bücher werden durch den Skill-Bonus „doppelte Drops“ <strong>nie verdoppelt</strong>.</p>
       <p class="muted small">Event-Gegenstände wie seltene Bücher dürfen gehandelt werden, aber nicht gegen Echtgeld (<a href="regeln.html#r10-7">Regel 10.7</a>).</p>
     </div>`;
 }

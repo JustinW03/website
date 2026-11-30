@@ -216,7 +216,7 @@
  {
   "id": "spawn",
   "frage": "Was gibt es am Spawn?",
-  "antwort": "Der Spawn in Overworld und Nether ist komplett schadenfrei: kein PvP, keine Monster, keine Enderman. Dort kannst du nur Truhen (Truhe, Fallentruhe, Endertruhe, Fass) benutzen – Bauen, Türen, Knöpfe, Werkbänke, Rahmen, Tiere usw. sind gesperrt. Dort sind der Shop und die NPCs „Events“ und „Minigames“. Vom 1. Dezember bis 1. Januar wird er zum Weihnachts-Spawn mit dem Adventskalender. Oben wechselt die Bossbar zwischen Twitch, TikTok, YouTube, Discord und der Webseite. Speed und Sprungkraft am Spawn sind standardmäßig aus – mit `/spawneffekte <1|2|aus>` wählst du Stufe 1, Stufe 2 oder aus (nur am Spawn). Mit `/spawn` kommst du jederzeit zurück: 5 Sekunden stillstehen (nicht im Kampf), danach gilt 5 Minuten Abklingzeit. Sub, Premium und Team haben keine Abklingzeit.",
+  "antwort": "Der Spawn in Overworld und Nether ist komplett schadenfrei: kein PvP, keine Monster, keine Enderman. Dort kannst du nur Truhen (Truhe, Fallentruhe, Endertruhe, Fass) benutzen – Bauen, Türen, Knöpfe, Werkbänke, Rahmen, Tiere usw. sind gesperrt. Dort sind der Shop und die NPCs „Events“ und „Minigames“. Vom 1. Dezember bis 1. Januar wird er zum Weihnachts-Spawn mit dem Adventskalender. Oben wechselt die Bossbar zwischen Twitch, TikTok, YouTube, Discord und der Webseite. Speed und Sprungkraft am Spawn sind standardmäßig aus – mit `/spawneffekte <1|2|aus>` wählst du Stufe 1, Stufe 2 oder aus (nur am Spawn). Mit `/spawn` kommst du jederzeit zurück: 5 Sekunden stillstehen (nicht im Kampf), danach gilt 5 Minuten Abklingzeit. Sub und Premium haben nur 1 Minute Abklingzeit.",
   "url": "https://justinzockt.de/faq.html#spawn",
   "keywords": [
    "spawn",
@@ -244,7 +244,7 @@
  {
   "id": "home",
   "frage": "Wie viele Homes habe ich?",
-  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub und Premium haben je ein Home: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Subs stehen dafür 5 Sekunden still und haben danach 5 Minuten Abklingzeit, Premium kommt sofort hin – ohne Wartezeit und ohne Abklingzeit. Ränge",
+  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub hat ein Home, Premium hat zwei Homes: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Subs stehen dafür 5 Sekunden still und haben danach 1 Minute Abklingzeit, Premium kommt sofort hin – ohne Wartezeit, danach gilt 1 Minute Abklingzeit. Ränge",
   "url": "https://justinzockt.de/faq.html#home",
   "keywords": [
    "homes",
@@ -314,7 +314,7 @@
  {
   "id": "elytra",
   "frage": "Wo finde ich eine Elytra?",
-  "antwort": "Im End, ganz oben im Sub-Glücksrad – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender. Jeder Elytra-Fund wird allen angesagt.",
+  "antwort": "Im End, ganz selten in den Glücksrädern (Legendär) – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender. Jeder Elytra-Fund wird allen angesagt.",
   "url": "https://justinzockt.de/faq.html#elytra",
   "keywords": [
    "elytra",
@@ -327,7 +327,7 @@
  {
   "id": "welt",
   "frage": "Wie groß ist die Welt? Wann öffnen Nether und End?",
-  "antwort": "Die Weltgrenze liegt bei 10.000 Blöcken in jede Richtung (Overworld, Nether und End). Das End öffnet am 13. Januar 2027 um 14 Uhr (der Termin kann sich noch ändern). Wann der Nether öffnet, bleibt geheim: ???. Beide öffnen automatisch mit Ankündigung, den Stand siehst du auf der Startseite. Im End ist die Grenze zuerst nur 125 Blöcke groß – erst wenn der erste Enderdrache besiegt ist, wächst sie langsam (1 Block pro Sekunde) auf 10.000. Der erste Enderdrache hat 100-fache Lebenspunkte; eine Leiste oben zeigt, wie viele er noch hat. Wer mindestens 2 % des Schadens macht, bekommt 10.000 Combat-XP.",
+  "antwort": "Die Weltgrenze liegt bei 10.000 Blöcken in jede Richtung (Overworld, Nether und End). Das End öffnet am 15. Januar 2027 um 14 Uhr (der Termin kann sich noch ändern). Wann der Nether öffnet, bleibt geheim: ???. Beide öffnen automatisch mit Ankündigung, den Stand siehst du auf der Startseite. Im End ist die Grenze zuerst nur 125 Blöcke groß – erst wenn der erste Enderdrache besiegt ist, wächst sie langsam (1 Block pro Sekunde) auf 10.000. Der erste Enderdrache hat 100-fache Lebenspunkte; eine Leiste oben zeigt, wie viele er noch hat. Wer mindestens 2 % des Schadens macht, bekommt 10.000 Combat-XP. Die Locator-Bar (Punkte anderer Spieler über der Hotbar) ist auf dem Server aus.",
   "url": "https://justinzockt.de/faq.html#welt",
   "keywords": [
    "gross",
@@ -377,13 +377,14 @@
  {
   "id": "spawner",
   "frage": "Kann ich Spawner oder Loot-Truhen abbauen?",
-  "antwort": "Nein. Spawner, Trial-Spawner und Tresore sind unzerstörbar – auch durch Explosionen und Kolben. Loot-Truhen in Bauwerken kann man nicht abbauen und nichts hineinlegen; herausnehmen geht. Soll ein Spawner oder eine Loot-Truhe wirklich weg, erstelle ein Ticket in #tickets. Ein Spawner-Ei aus dem Premium-Glücksrad ändert einen normalen Spawner genau einmal.",
+  "antwort": "Nein. Spawner, Trial-Spawner und Tresore sind unzerstörbar – auch durch Explosionen und Kolben. Loot-Truhen in Bauwerken kann man nicht abbauen und nichts hineinlegen; herausnehmen geht. Sortieren mit `/invsort` oder Mittelklick geht bei Loot-Truhen nicht – auch nicht, wenn sie schon geplündert sind. Soll ein Spawner oder eine Loot-Truhe wirklich weg, erstelle ein Ticket in #tickets. Ein Spawner-Ei aus den Glücksrädern ändert einen normalen Spawner genau einmal. Einen leeren Spawner aus dem Glücksrad kannst du selbst platzieren – danach kann ihn kein Spieler mehr abbauen.",
   "url": "https://justinzockt.de/faq.html#spawner",
   "keywords": [
    "spawner",
    "loot",
    "truhen",
    "abbauen",
+   "invsort",
    "trialspawner",
    "tresor",
    "vault",
@@ -445,12 +446,38 @@
  {
   "id": "amboss",
   "frage": "Gibt es „Zu teuer“ am Amboss?",
-  "antwort": "Nein. Du zahlst einfach die hohen Level.",
+  "antwort": "Nein. Du zahlst einfach die hohen Level. Nur im Kombinier-Fenster `/kombinieren` (für eigene Verzauberungen, auch auf Bedrock) heißt es ab 40 Leveln „Zu teuer!“. Mehr auf Verzauberungen.",
   "url": "https://justinzockt.de/faq.html#amboss",
   "keywords": [
    "teuer",
    "amboss",
+   "kombinieren",
    "anvil"
+  ]
+ },
+ {
+  "id": "kombinieren",
+  "frage": "Wie kombiniere ich Timber, Telekinesis und Soulbound – auch auf Bedrock?",
+  "antwort": "Die eigenen Verzauberungen funktionieren wie normale: Im Amboss kannst du Buch + Buch (auch gemischt mit normalen Verzauberungen in einem Buch), Gegenstand + Buch und Gegenstand + gleichen Gegenstand kombinieren. Gleiche Stufe ergibt eine Stufe höher, sonst bleibt die höhere. Der Bedrock-Amboss zeigt eigene Verzauberungen nicht an – dafür gibt es `/kombinieren` (auch `/combine`, `/buchkombi`): links der Gegenstand oder ein Buch, rechts das Buch, in der Mitte die Vorschau, unten der Knopf mit den Level-Kosten (ab 40 Leveln „Zu teuer!“). Das geht auf Java und Bedrock. Ein Gegenstand mit eigener Verzauberung lässt sich nicht mehr am Zaubertisch verzaubern, der Schleifstein nimmt sie wieder weg. Mehr auf Verzauberungen.",
+  "url": "https://justinzockt.de/faq.html#kombinieren",
+  "keywords": [
+   "kombiniere",
+   "timber",
+   "telekinesis",
+   "soulbound",
+   "bedrock",
+   "kombinieren",
+   "combine",
+   "buchkombi",
+   "verzauberung",
+   "verzauberungen",
+   "buch",
+   "buecher",
+   "holzfaeller",
+   "telekinese",
+   "seelenbindung",
+   "zaubertisch",
+   "schleifstein"
   ]
  },
  {
@@ -561,6 +588,38 @@
   ]
  },
  {
+  "id": "tickets",
+  "frage": "Wie funktionieren Tickets im Discord?",
+  "antwort": "Im Kanal #tickets klickst du auf den passenden Knopf, dann öffnet sich dein eigenes, privates Ticket. Dort kannst du schreiben und auch Bilder und Links schicken – sehen können es nur du und das Team. Mit `/ticket hinzufuegen` holst du eine weitere Person ins Ticket (sie kann mitlesen und mitschreiben), mit `/ticket entfernen` nimmst du sie wieder heraus. Das dürfen das Team und der Ersteller des Tickets, aber nur direkt im Ticket und solange es offen ist.",
+  "url": "https://justinzockt.de/faq.html#tickets",
+  "keywords": [
+   "funktionieren",
+   "tickets",
+   "discord",
+   "ticket",
+   "support",
+   "hilfe",
+   "hinzufuegen",
+   "entfernen",
+   "schreiben"
+  ]
+ },
+ {
+  "id": "discordrollen",
+  "frage": "Welche Rollen bekomme ich im Discord?",
+  "antwort": "Nach dem Freischalten bekommst du automatisch die Rolle „Whitelist“ und die Rolle deiner Plattform: „Java“ oder „Bedrock“. Dazu kommen je nach Rang z. B. „Sub“ oder „Premium“. Wirst du von der Whitelist entfernt, nimmt der Bot automatisch Whitelist, Java, Bedrock, Premium, Sub und Twitch Follower weg. Wirst du wieder freigeschaltet, kommen die Rollen zurück (Premium und Sub nur, wenn du sie noch hast).",
+  "url": "https://justinzockt.de/faq.html#discordrollen",
+  "keywords": [
+   "rollen",
+   "discord",
+   "rolle",
+   "java",
+   "bedrock",
+   "whitelist",
+   "entfernt"
+  ]
+ },
+ {
   "id": "chat",
   "frage": "Warum kann ich nicht schneller schreiben?",
   "antwort": "Zum Schutz vor Spam kannst du im Chat höchstens alle 5 Sekunden eine Nachricht schreiben.",
@@ -632,7 +691,7 @@
  {
   "id": "sub",
   "frage": "Was bringt ein Twitch-Sub oder Premium?",
-  "antwort": "Vorweg: Das Spielerlebnis ist für alle vollständig – Skills, Clans, Shop, Glücksrad, Minigames, Erfolge und Events gibt es für jeden. Sub und Premium sind ein kleines Dankeschön für Unterstützung. Twitch-Subs bekommen automatisch den Sub-Rang: 1 Home, keine Abklingzeit bei `/spawn`, 50 Claims mit 5 % Rabatt, eigene Clan-Farbe (als Gründer), `/ec`, `/craft`, mobilen Amboss, Steinsäge, Schleifstein und Webstuhl, das Sub-Glücksrad, 600 JC pro Stunde und erst nach 6 Min. AFK. Premium hat zusätzlich `/tpa`, ein Home ganz ohne Wartezeit und Abklingzeit, `/signieren`, `/invsort`, kostenloses farbiges Umbenennen im Amboss, `/shop` überall, eine größere Endertruhe, das Premium-Glücksrad, 70 Claims mit 10 % Rabatt, 750 JC pro Stunde und 7:30 Min. bis AFK. Beide Ränge haben außerdem etwas mehr Glück bei seltenen Funden. Alles im Vergleich: Ränge & Vorteile, Premium kaufen: Premium.",
+  "antwort": "Vorweg: Das Spielerlebnis ist für alle vollständig – Skills, Clans, Shop, Glücksrad, Minigames, Erfolge und Events gibt es für jeden. Sub und Premium sind ein kleines Dankeschön für Unterstützung. Twitch-Subs bekommen automatisch den Sub-Rang: 1 Home, nur 1 Minute Abklingzeit bei `/spawn` und `/home`, 50 Claims mit 5 % Rabatt, eigene Clan-Farbe (als Gründer), `/ec`, `/craft`, mobilen Amboss, Steinsäge, Schleifstein und Webstuhl, das Sub-Glücksrad, 600 JC pro Stunde und erst nach 6 Min. AFK. Premium hat zusätzlich `/tpa`, 2 Homes ohne Wartezeit, `/signieren`, `/invsort`, kostenloses farbiges Umbenennen im Amboss, `/shop` überall, eine größere Endertruhe, das Premium-Glücksrad, 70 Claims mit 10 % Rabatt, 750 JC pro Stunde und 7:30 Min. bis AFK. Beide Ränge haben außerdem etwas mehr Glück bei seltenen Funden. Alles im Vergleich: Ränge & Vorteile, Premium kaufen: Premium.",
   "url": "https://justinzockt.de/faq.html#sub",
   "keywords": [
    "bringt",
@@ -640,6 +699,7 @@
    "sub",
    "premium",
    "spawn",
+   "home",
    "ec",
    "craft",
    "tpa",
@@ -657,7 +717,7 @@
  {
   "id": "premium",
   "frage": "Wie bekomme ich Premium?",
-  "antwort": "Premium kaufst du online im Premium-Shop – alle Preise, Vorteile und der Ablauf stehen auf der Seite Premium kaufen. Im Spiel zeigen dir `/kaufen` und `/premium` den Link. Premium ist ein eigener Spieler-Rang: Auch das Team hat Premium nicht automatisch.",
+  "antwort": "Premium kaufst du online im Premium-Shop – alle Preise, Vorteile und der Ablauf stehen auf der Seite Premium kaufen. Im Spiel zeigen dir `/kaufen` und `/premium` den Link. Premium ist ein eigener Spieler-Rang: Team-Mitglieder haben nicht automatisch Premium – nur, wenn sie es selbst kaufen oder geschenkt bekommen.",
   "url": "https://justinzockt.de/faq.html#premium",
   "keywords": [
    "premium",

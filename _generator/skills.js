@@ -216,9 +216,11 @@ function skillSection(id) {
   out.push(`<details><summary>XP-Werte: ${esc(s.name)} (${xp.length} Einträge)</summary><div class="details-body"><p class="muted small">Steht dort ein Bereich wie „9–12“, bekommst du zufällig einen Wert dazwischen.${unreif ? ' Unreife Pflanzen geben nur etwas, wenn sie von selbst in der Welt entstanden sind (z. B. Dorf-Felder, Netherwarzen in Festungen). Selbst oder von anderen gepflanzte unreife Pflanzen geben nichts.' : ''}</p>${table(xpHead, xp, { num: unreif ? [1, 2] : [1], label: `XP-Werte ${s.name}` })}</div></details>`);
 
   // Zufallsfund – bewusst OHNE Anteile oder Wahrscheinlichkeiten
-  const fund = s.fund.map((f) => { const [mat, range] = f.split(':'); return { mat, range }; });
-  const fundName = esc(perks.find((p) => p.typ === 'fund').name);
-  out.push(`<details><summary>Zufallsfund-Liste (${fundName})</summary><div class="details-body"><p class="muted small">Wenn die Verbesserung „${fundName}“ auslöst, bekommst du einen dieser Gegenstände.</p>${table(['Gegenstand', 'Menge'], fund.map((f) => [esc(ITEM[f.mat][1]), f.range.split('-')[0] === f.range.split('-')[1] ? f.range.split('-')[0] : f.range.replace('-', '–')]), { num: [1], label: `Zufallsfund ${s.name}` })}</div></details>`);
+  // Seit 28.11. gibt es keinen Zufallsfund mehr (keine Verbesserung mit typ "fund") -> Liste nur zeigen, wenn es ihn gibt
+  const fundPerk = perks.find((p) => p.typ === 'fund');
+  const fund = (fundPerk && s.fund ? s.fund : []).map((f) => { const [mat, range] = f.split(':'); return { mat, range }; });
+  const fundName = fundPerk ? esc(fundPerk.name) : '';
+  if (fund.length) out.push(`<details><summary>Zufallsfund-Liste (${fundName})</summary><div class="details-body"><p class="muted small">Wenn die Verbesserung „${fundName}“ auslöst, bekommst du einen dieser Gegenstände.</p>${table(['Gegenstand', 'Menge'], fund.map((f) => [esc(ITEM[f.mat][1]), f.range.split('-')[0] === f.range.split('-')[1] ? f.range.split('-')[0] : f.range.replace('-', '–')]), { num: [1], label: `Zufallsfund ${s.name}` })}</div></details>`);
   out.push('</section>');
   return out.join('\n');
 }
@@ -251,7 +253,7 @@ function body() {
       <div class="grid">
         <div class="card"><span class="icon" aria-hidden="true">🛠️</span><h3>Einfach spielen</h3><p>Abbauen, Bäume fällen, graben, ernten, angeln und Monster besiegen gibt Skill-XP für den passenden Skill.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🪙</span><h3>Coins bei jedem Level</h3><p>Jeder Aufstieg gibt <strong>${coinsPer} × neues Level</strong> Justin Coins. Level 20 bringt also 200 JC, Level 100 bringt 1.000 JC. Bis Level 100 sind das ${de(coinsTotal)} JC pro Skill.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">✨</span><h3>Jedes Level ein Upgrade</h3><p><strong>Jedes</strong> Level bringt mindestens eine neue Verbesserungs-Stufe – z. B. weniger Abnutzung, doppelte Drops oder mehr Erfahrung. Sie wirken sofort und immer.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">✨</span><h3>Jedes Level ein Upgrade</h3><p><strong>Jedes</strong> Level bringt mindestens eine neue Verbesserungs-Stufe – z. B. weniger Abnutzung, doppelte Drops oder mehr Erfahrung. Sie wirken sofort und immer. Seltene Bücher werden durch doppelte Drops nie verdoppelt.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">📊</span><h3>Anzeige über der Hotbar</h3><p>Beim Arbeiten siehst du über der Hotbar, wie viel Skill-XP du gerade sammelst – pro Skill zusammengezählt. Machst du ${Y.anzeige ? Y.anzeige['pause-sekunden'] : 5} Sekunden Pause, verschwindet die Anzeige und beginnt danach wieder bei 0.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🎁</span><h3>Gegenstände</h3><p>Bei Level 5, 15, 30, 45, 65 und 85 bekommst du Gegenstände – von Werkzeug über Diamanten bis zu Netheritplatten.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">📕</span><h3>Ein seltenes Buch</h3><p>Jeder Skill schenkt dir <strong>genau ein</strong> seltenes Verzauberungsbuch – mehr dazu unten und auf der Seite <a href="verzauberungen.html">Verzauberungen</a>.</p></div>
@@ -277,9 +279,10 @@ ${gallery}
       <h2 id="farmen">Regeln gegen Farmen</h2>
       <p>Skill-XP gibt es für echtes Spielen in der Welt. Damit niemand mit Tricks schneller levelt, gelten diese Regeln für alle:</p>
       <ul>
-        <li><strong>Wer AFK ist, bekommt keine Skill-XP.</strong></li>
+        <li><strong>Wer AFK ist, bekommt keine Skill-XP.</strong> AFK endet nur durch Maus bewegen oder Laufen, nicht durch Springen.</li>
+        <li><strong>AFK-Angeln:</strong> Wer 5 Minuten lang nur klickt, ohne sich umzuschauen oder zu laufen, bekommt beim Angeln keine Skill-XP, keine seltenen Bücher und keine seltenen Coins. Eine Minute vorher kommt ein Hinweis. Auto-Angeln (Mods oder Makros) wird erkannt.</li>
         <li><strong>Gesetzte Blöcke geben keine XP</strong> – egal wer sie gesetzt hat. Das gilt auch, wenn ein gesetzter Block (z. B. Sand oder Kies) herunterfällt oder mit einem Kolben verschoben wird. Verschobene Blöcke gelten immer als gesetzt, auch natürliche Erze.</li>
-        <li><strong>Generator-Blöcke:</strong> Stein, Bruchstein, Obsidian und Basalt, die durch Wasser und Lava entstehen, geben nie XP. Auch Schnee von Schneefall oder Schneegolems gibt keine XP.</li>
+        <li><strong>Generator-Blöcke:</strong> Stein, Bruchstein und Basalt, die durch Wasser und Lava entstehen, geben nie XP. <strong>Obsidian</strong> aus Wasser auf Lava gibt dagegen XP. Auch Schnee von Schneefall oder Schneegolems gibt keine XP.</li>
         <li><strong>Woodcutting:</strong> Bäume, die von Anfang an in der Welt standen, geben XP. Auch Bäume aus <strong>Setzlingen</strong> geben XP – egal ob sie von selbst oder mit <strong>Knochenmehl</strong> gewachsen sind. Nur selbst gesetztes Holz zählt nicht. Fällst du einen natürlichen Baum mit <a href="verzauberungen.html">Timber</a>, zählt jeder gefällte Stamm.</li>
         <li><strong>Farming:</strong> Reife Pflanzen geben den vollen Wert, egal wer sie gepflanzt hat. Mit Knochenmehl gewachsene Pflanzen zählen ganz normal. Bei Zuckerrohr, Kaktus und Bambus zählt jede Schicht – auch die darüber, die mit abbrechen –, außer Schichten, die selbst gesetzt wurden. Kürbis, Melone und Fackellilie nur, wenn sie gewachsen und nicht gesetzt sind. Unreife Pflanzen geben nur dann etwas, wenn sie von selbst in der Welt entstanden sind.</li>
         <li><strong>Züchten:</strong> In jedem Chunk gibt es eine Zuchtgrenze. Ist sie erreicht, gibt es dort keine Zucht mehr – und damit auch keine XP.</li>

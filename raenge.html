@@ -73,8 +73,8 @@
           <p class="price"><span data-info="coins_pro_stunde.sub" data-fmt="num">600</span> <small>JC / Stunde</small></p>
           <ul>
             <li>AFK erst nach <span data-info="afk_sekunden.sub" data-fmt="afk">6 Min.</span></li>
-            <li>1 Home (<code>/sethome</code>, <code>/home</code>) – 5 s Wartezeit, 5 Min. Abklingzeit</li>
-            <li>Keine Abklingzeit bei <code>/spawn</code></li>
+            <li>1 Home (<code>/sethome</code>, <code>/home</code>) – 5 s Wartezeit, 1 Min. Abklingzeit</li>
+            <li>Nur 1 Minute Abklingzeit bei <code>/spawn</code> (statt 5 Minuten)</li>
             <li>Bis zu 50 Claims, 5 % Rabatt pro Chunk</li>
             <li>192 Kisten-Sicherungen</li>
             <li>Eigene Clan-Farbe (als Clan-Gründer)</li>
@@ -94,8 +94,8 @@
           <p class="price"><span data-info="coins_pro_stunde.premium" data-fmt="num">750</span> <small>JC / Stunde</small></p>
           <ul>
             <li>AFK erst nach <span data-info="afk_sekunden.premium" data-fmt="afk">7:30 Min.</span></li>
-            <li>1 Home (<code>/sethome</code>, <code>/home</code>) – sofort, ohne Wartezeit und ohne Abklingzeit</li>
-            <li>Keine Abklingzeit bei <code>/spawn</code></li>
+            <li>2 Homes (<code>/sethome</code>, <code>/home</code>) – sofort, ohne Wartezeit (danach 1 Min. Abklingzeit)</li>
+            <li>Nur 1 Minute Abklingzeit bei <code>/spawn</code> (statt 5 Minuten)</li>
             <li>Bis zu 70 Claims, 10 % Rabatt pro Chunk</li>
             <li>256 Kisten-Sicherungen</li>
             <li>Eigene Clan-Farbe (als Clan-Gründer)</li>
@@ -106,7 +106,7 @@
             <li>Premium-Glücksrad in <code>/rewards</code> – zusätzlich zum Glücksrad für alle</li>
             <li>Premium-Rolle im Discord</li>
             <li><code>/signieren</code> – eigene Items signieren (Name, Datum, Uhrzeit)</li>
-            <li><code>/invsort</code> – Inventar oder Truhe sortieren</li>
+            <li><code>/invsort</code> – Inventar, Truhe oder Endertruhe sortieren, auch per Doppelklick auf einen leeren Platz (Loot-Truhen in Bauwerken nicht)</li>
             <li>Amboss: Umbenennen ohne XP-Kosten, mit Farben</li>
             <li><code>/shop</code> überall nutzen, nicht nur am Spawn</li>
             <li>Etwas mehr Glück bei seltenen Funden (Bücher, Coins)</li>
@@ -120,9 +120,9 @@
       <div class="table-wrap" role="region" aria-label="Vergleich der Ränge" tabindex="0"><table><thead><tr><th scope="col">Vorteil</th><th scope="col">Spieler</th><th scope="col">Sub</th><th scope="col">Premium</th></tr></thead><tbody>
 <tr><th scope="row">Justin Coins pro aktiver Stunde</th><td><span data-info="coins_pro_stunde.spieler" data-fmt="num">500</span></td><td><span data-info="coins_pro_stunde.sub" data-fmt="num">600</span></td><td><span data-info="coins_pro_stunde.premium" data-fmt="num">750</span></td></tr>
 <tr><th scope="row">AFK nach (ohne Eingabe)</th><td><span data-info="afk_sekunden.spieler" data-fmt="afk">5 Min.</span></td><td><span data-info="afk_sekunden.sub" data-fmt="afk">6 Min.</span></td><td><span data-info="afk_sekunden.premium" data-fmt="afk">7:30 Min.</span></td></tr>
-<tr><th scope="row">Homes (<code>/sethome</code>, <code>/home</code>)</th><td><span data-info="homes.spieler" data-fmt="num">0</span></td><td><span data-info="homes.sub" data-fmt="num">1</span></td><td><span data-info="homes.premium" data-fmt="num">1</span></td></tr>
-<tr><th scope="row"><code>/home</code>: Wartezeit / Abklingzeit</th><td>–</td><td>5 Sek. / 5 Min.</td><td>sofort / keine</td></tr>
-<tr><th scope="row">Abklingzeit <code>/spawn</code></th><td>5 Min.</td><td>keine</td><td>keine</td></tr>
+<tr><th scope="row">Homes (<code>/sethome</code>, <code>/home</code>)</th><td><span data-info="homes.spieler" data-fmt="num">0</span></td><td><span data-info="homes.sub" data-fmt="num">1</span></td><td><span data-info="homes.premium" data-fmt="num">2</span></td></tr>
+<tr><th scope="row"><code>/home</code>: Wartezeit / Abklingzeit</th><td>–</td><td>5 Sek. / 1 Min.</td><td>sofort / 1 Min.</td></tr>
+<tr><th scope="row">Abklingzeit <code>/spawn</code></th><td>5 Min.</td><td>1 Min.</td><td>1 Min.</td></tr>
 <tr><th scope="row">Tägliche Glücksräder (<code>/rewards</code>)</th><td>Glücksrad</td><td>Glücksrad + Sub-Rad</td><td>Glücksrad + Premium-Rad</td></tr>
 <tr><th scope="row">Claims (Chunks) höchstens</th><td><span data-info="claims.max_chunks" data-fmt="num">30</span></td><td><span data-info="claims.max_chunks_sub" data-fmt="num">50</span></td><td><span data-info="claims.max_chunks_premium" data-fmt="num">70</span></td></tr>
 <tr><th scope="row">Rabatt pro Chunk</th><td>–</td><td><span data-info="claims.rabatt_sub_prozent" data-fmt="prozent">5 %</span></td><td><span data-info="claims.rabatt_premium_prozent" data-fmt="prozent">10 %</span></td></tr>
@@ -140,7 +140,7 @@
 <tr><th scope="row">Rang in Tablist, Chat und Scoreboard</th><td>–</td><td>Sub</td><td>Premium</td></tr>
 <tr><th scope="row">Skills, Clans, Freunde, Shop, Minigames, Erfolge, Events</th><td>✅</td><td>✅</td><td>✅</td></tr>
 </tbody></table></div>
-      <p class="muted small">Wer Sub <strong>und</strong> Premium ist, bekommt von beidem das Bessere und dreht alle 3 Glücksräder. AFK heißt: Du hast eine Weile nichts gemacht. Dann zählt die Zeit nicht für Coins. Das Team (Owner, Admin, Developer, Moderator, Builder, Supporter) hat ebenfalls keine Teleport-Abklingzeit. Die Werte stellt das Team ein – Coins und AFK-Zeiten auf dieser Seite kommen direkt vom Server.</p>
+      <p class="muted small">Wer Sub <strong>und</strong> Premium ist, bekommt von beidem das Bessere und dreht alle 3 Glücksräder. AFK heißt: Du hast eine Weile nichts gemacht. Dann zählt die Zeit nicht für Coins. AFK endet, wenn du die Maus bewegst oder läufst – Springen oder Schleichen allein reicht nicht. Team-Mitglieder haben <strong>nicht automatisch Premium</strong> – nur, wenn sie es selbst kaufen oder geschenkt bekommen. Ist ein Team-Mitglied selbst Twitch-Sub, behält es die Sub-Vorteile. Für das Team gilt bei <code>/spawn</code> die normale Abklingzeit von 5 Minuten. Die Werte stellt das Team ein – Coins und AFK-Zeiten auf dieser Seite kommen direkt vom Server.</p>
 
       <h2 id="claims">Claims: Preise und Grenzen</h2>
       <div class="table-wrap" role="region" aria-label="Claim-Preise" tabindex="0"><table><thead><tr><th scope="col">Welt</th><th scope="col">Preis pro Chunk</th><th scope="col">Sub (−5 %)</th><th scope="col">Premium (−10 %)</th></tr></thead><tbody>
@@ -170,7 +170,7 @@
       <h2 id="rang-bekommen">So bekommst du den Rang</h2>
       <div class="grid-2">
         <div class="card"><span class="icon" aria-hidden="true">💜</span><h3>Sub</h3><p>Abonniere JustinZockt03 auf Twitch. Weil dein Twitch-Account beim Freischalten verbunden wurde, bekommst du den Sub-Rang <strong>automatisch</strong> – und verlierst ihn, wenn das Abo endet.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium</h3><p>Premium kannst du online im <a href="premium.html">Premium-Shop</a> kaufen. Im Spiel zeigt dir <code>/premium</code> deinen Status und den Link, <code>/kaufen</code> öffnet direkt den Shop-Link. Läuft die Zeit ab, enden Rang, Vorteile und Discord-Rolle automatisch. Das Team hat Premium <strong>nicht</strong> automatisch – Premium ist ein eigener Spieler-Rang.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium</h3><p>Premium kannst du online im <a href="premium.html">Premium-Shop</a> kaufen. Im Spiel zeigt dir <code>/premium</code> deinen Status und den Link, <code>/kaufen</code> öffnet direkt den Shop-Link. Läuft die Zeit ab, enden Rang, Vorteile und Discord-Rolle automatisch. Premium ist ein eigener Spieler-Rang: Team-Mitglieder haben Premium <strong>nicht automatisch</strong>, nur mit Kauf oder Geschenk.</p></div>
       </div>
 
       <h2 id="premium-kaufen">Premium kaufen</h2>
@@ -231,6 +231,6 @@
       <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
     </div>
   </footer>
-  <script src="main.js?v=5d2fbed7" defer></script>
+  <script src="main.js?v=382dacef" defer></script>
 </body>
 </html>

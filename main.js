@@ -303,7 +303,7 @@
   setupSearch('admin-search', '#admin-cmds tbody tr', '#admin-cmds .admin-group', 'admin-count', 'admin-none');
 
   // ---------- Minigames: Liste + Filter ----------
-  var ICONS = [['4 gewinnt', '🔴'], ['vier', '🔴'], ['tic', '❌'], ['schiffe', '🚢'], ['memory', '🧠'], ['mensch', '🎲'], ['dame', '⚪'], ['schach', '♟️'], ['barricade', '🧱'], ['kniffel', '🎲'], ['galgen', '🪢'], ['schere', '✂️'], ['blackjack', '🃏'], ['mines', '💣'], ['wordle', '🔤'], ['2048', '🔢'], ['koffer', '🧳'], ['spleef', '❄️'], ['tnt', '🧨'], ['parkour', '🏃'], ['knockback', '🥊'], ['schneeball', '☃️'], ['bogen', '🏹'], ['mlg', '💧'], ['crafting', '🛠️'], ['eisboot', '🛶'], ['reducto', '🂠'], ['zockerstadt', '🏙️'], ['kartenblitz', '⚡'], ['stapelmeister', '📚'], ['werwolf', '🐺'], ['geheimwort', '🕵️'], ['oneblock', '🟫']];
+  var ICONS = [['4 gewinnt', '🔴'], ['vier', '🔴'], ['tic', '❌'], ['schiffe', '🚢'], ['memory', '🧠'], ['mensch', '🎲'], ['dame', '⚪'], ['schach', '♟️'], ['barricade', '🧱'], ['kniffel', '🎲'], ['galgen', '🪢'], ['schere', '✂️'], ['blackjack', '🃏'], ['mines', '💣'], ['wordle', '🔤'], ['2048', '🔢'], ['koffer', '🧳'], ['spleef', '❄️'], ['tnt', '🧨'], ['parkour', '🏃'], ['jumpnrun', '🦘'], ['dropper', '🪂'], ['knockback', '🥊'], ['schneeball', '☃️'], ['bogen', '🏹'], ['mlg', '💧'], ['crafting', '🛠️'], ['eisboot', '🛶'], ['reducto', '🂠'], ['zockerstadt', '🏙️'], ['kartenblitz', '⚡'], ['stapelmeister', '📚'], ['werwolf', '🐺'], ['geheimwort', '🕵️'], ['oneblock', '🟫']];
   var iconFor = function (name) { var n = String(name).toLowerCase(); for (var i = 0; i < ICONS.length; i++) if (n.indexOf(ICONS[i][0]) !== -1) return ICONS[i][1]; return '🎮'; };
   var mgList = doc.getElementById('mg-list');
   var mgFilter = 'alle';
@@ -464,7 +464,8 @@
       return rankView(rows, function (r) { return { name: r[0], val: fmt(r[1]) }; }, [['Spieler'], [label, true]],
         function (r) { return ['<td>' + avatar(r[0]) + esc(r[0]) + '</td>', '<td class="num">' + fmt(r[1]) + '</td>']; }, function (r) { return r[0]; });
     };
-    var TIME_GAMES = /parkour|mines|speed|craft|eisboot|mlg|rennen/i;
+    // Seit 28.11.: "parkour" = neues Parkour mit Leveln (kein Zeitwert), die Zeiten hat jetzt "jumpnrun"
+    var TIME_GAMES = /jumpnrun|mines|speed|craft|eisboot|mlg|rennen/i;
     var bestFmt = function (game, id, v) {
       if (v === null || v === undefined || v === '' || v === false) return '–';
       if (typeof v === 'string') return esc(v);

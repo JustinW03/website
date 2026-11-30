@@ -11,7 +11,7 @@ const ranglisten = () => `${head('Community', 'Ranglisten', 'Wer hat die meisten
       <div class="rank-tabs rank-subtabs" role="tablist" aria-label="Unterkategorien" id="rank-subtabs" hidden></div>
       <div id="rank-out" role="tabpanel"></div>
       <noscript><p class="callout">Für die Ranglisten wird JavaScript benötigt.</p></noscript>
-      <p class="muted">Es erscheinen nur freigeschaltete Spieler. Oben stehen die besten 3 auf dem Podest, darunter die Plätze 4 bis 100 – mit Suche nach Namen. Clan-Punkte = Skill-Gesamtlevel aller Mitglieder + ihre Spielstunden; „Clan-Spielzeit“ zählt die Spielzeit aller Mitglieder zusammen. „Erfolge“ zählt erledigte Minecraft-Fortschritte und <a href="erfolge.html">JZC-Erfolge</a> (ohne Rezepte). Unter „⭐ Skills“ findest du Gesamt und jeden Skill einzeln. Minigame-Statistiken zählen <strong>automatisch</strong> für alle – unter „🎮 Minigames“ gibt es Punkte, Siege und für jedes Spiel eine eigene Rangliste („Je Spiel“). Unter „☕ Java“ stehen Minecraft-Statistiken: gesammelte XP, durchgeschlafene Nächte, abgebaute und platzierte Blöcke, ausgeteilter und erhaltener Schaden (in Herzen), Spieler-Kills, Tode durch Spieler, Mob-Kills, Sprünge, Elytra-Flugstrecke sowie gefundene seltene Bücher, Elytras und Justin Coins aus Truhen und vom Angeln. Die Minigame-Welt und der Kreativmodus zählen bei Blöcken, XP und Funden nicht mit; aktualisiert wird alle paar Minuten und beim Verlassen des Servers.</p>
+      <p class="muted">Es erscheinen nur freigeschaltete Spieler. Oben stehen die besten 3 auf dem Podest, darunter die Plätze 4 bis 100 – mit Suche nach Namen. Clan-Punkte = Skill-Gesamtlevel aller Mitglieder + ihre Spielstunden; „Clan-Spielzeit“ zählt die Spielzeit aller Mitglieder zusammen. „Erfolge“ zählt erledigte Minecraft-Fortschritte und <a href="erfolge.html">JZC-Erfolge</a> (ohne Rezepte). Unter „⭐ Skills“ findest du Gesamt und jeden Skill einzeln. Minigame-Statistiken zählen <strong>automatisch</strong> für alle – unter „🎮 Minigames“ gibt es Punkte, Siege und für jedes Spiel eine eigene Rangliste („Je Spiel“) – bei manchen Spielen mit weiteren Listen zum Auswählen, z. B. Parkour (Höchstes Level, Meiste Level geschafft, Alle 100 geschafft, Ein Versuch · Meiste Level am Stück), Dropper (Meiste Dropper am Stück, Spielstand · Höchstes Level, Spielstand · Meiste Dropper geschafft, Spielstand · Alle 100 geschafft) und JumpNRun (Meiste Siege und Schnellste Zeit je Stufe). Unter „☕ Java“ stehen Minecraft-Statistiken: gesammelte XP, durchgeschlafene Nächte, abgebaute und platzierte Blöcke, ausgeteilter und erhaltener Schaden (in Herzen), Spieler-Kills, Tode durch Spieler, Mob-Kills, Sprünge, Elytra-Flugstrecke sowie gefundene seltene Bücher, Elytras und Justin Coins aus Truhen und vom Angeln. Die Minigame-Welt und der Kreativmodus zählen bei Blöcken, XP und Funden nicht mit; aktualisiert wird alle paar Minuten und beim Verlassen des Servers.</p>
     </div>`;
 
 // ------------------------------------------------------------------ minigames
@@ -41,7 +41,8 @@ const GAMES = [
   ['Geheimwort', '4–16', 'Neu! Team Rot gegen Blau: Der Hinweisgeber gibt ein Wort und eine Zahl, das Team deckt die passenden Karten auf – aber Vorsicht vor dem Attentäter. Teams frei wählen oder zufällig verteilen', false],
   ['Spleef', '2–8', 'Grab den anderen den Schnee unter den Füßen weg', true],
   ['TNT-Run', '2–8', 'Lauf! Der Boden verschwindet unter deinen Füßen', true],
-  ['Parkour', '1–8', 'Neu: 4 Stufen mit je 10 Strecken (die Strecke wird jede Runde zufällig gelost), die sich frei nach oben schlängeln – jede Stufe höher (Ziel auf 21, 35, 53 und 75 Blöcken), von Checkpoint zu Checkpoint immer gleich schwer, ohne Zeitlimit. Beim Start fährt die Decke hoch. Bestzeit je Stufe und je Strecke, mit dem Auge (Slot 3) blendest du die anderen aus', true],
+  ['Parkour', '1–4', 'Neu! 100 Parkour-Level immer der Reihe nach, jedes ein eigener Raum mit Start, Strecke und Zielfeld (Gold mit Smaragd), jeder Spieler in seinem eigenen Feld. Leitern, Ranken, Eis, Schleim, Neo-Sprünge, Sprungfelder, Schwebe-Aufzüge, blinkende und bröckelnde Plattformen, Schieber, Drehbalken, Lichtschranken und Lava-Räume. Zwei Modi: „Spielstand“ (dein Level wird gespeichert, Fehlsprung = zurück an den Levelanfang, Lava oder rote Lichtschranke = ein Level zurück) und „Ein Versuch“ (immer ab Level 1, der erste Fehler beendet deine Runde). Beide sind endlos: Nach Level 100 geht es mit 101, 102 … weiter. Ranglisten: Höchstes Level, Meiste Level geschafft, Alle 100 geschafft, Ein Versuch · Meiste Level am Stück und Siege', true],
+  ['JumpNRun', '1–8', 'Früher „Parkour“: 4 Stufen mit je 10 Strecken (die Strecke wird jede Runde zufällig gelost), die sich frei nach oben schlängeln – jede Stufe höher, von Checkpoint zu Checkpoint immer gleich schwer, ohne Zeitlimit. Jeder Sprung ist nachgerechnet und schaffbar, über Sprüngen hängen keine Checkpoints mehr. Beim Start fährt die Decke hoch. Wer ist zuerst im Ziel? Ranglisten je Stufe: Meiste Siege und Schnellste Zeit (neue Bestzeit-Ranglisten, weil die Strecken neu sind), mit dem Auge (Slot 3) blendest du die anderen aus. Titel: „Hüpfkönig“', true],
   ['Knockback-FFA', '2–8', 'Punkte für Runterschubsen und die Krone in der Mitte – 4 Maps, jede Runde zufällig: Blumeninseln, Wolkentempel, Lavafestung, Pilzwald', true],
   ['Schneeballschlacht', '2–8', 'Punkte für jeden Treffer, Bonus fürs Ins-Wasser-Schubsen – 4 Maps, jede Runde zufällig: Eisschollen-See, Schneeburg, Gletscherspalten, Winterdorf', true],
   ['Bogen-Schießstand', '1–4', 'Triff die Ziele – je genauer, desto mehr Punkte. 4 Maps, jede Runde zufällig: Waldlichtung, Wüsten-Fort, Winterburg, Kirschgarten', true],
@@ -49,9 +50,9 @@ const GAMES = [
   ['Speed-Crafting', '1–8', 'Hunderte Werkbank-Rezepte, alle Zutaten liegen bereit – Rangliste je Item', true],
   ['Eisbootrennen', '1–16', 'Eigene 500×500-Arena für bis zu 16 Fahrer, 1 bis 10 Runden, zwei Strecken (nach jeder Runde zufällig gelost): die Große Winterrunde (rund 2.400 Blöcke mit Tannenwald, Slalom, Schikane, Weihnachtsdorf, See mit Eisinseln, Eisschlucht, Kristallfeld, Eistunnel, Gabelung und Blaueis-Geraden) und Neu: Kurvenwahn mit 41 engen S-Kurven. Schnellste Runde je Strecke. Wer feststeckt, kommt automatisch zurück auf die Strecke', true],
   ['OneBlock-Fight', '2–8', 'Neu! Jeder auf seiner eigenen Insel über dem Nichts, in der Mitte ein Zufallsblock, der endlos zufällige Items gibt. Craften, Items werfen, bauen, Brücken schlagen, angeln, kämpfen – wer fällt oder stirbt, ist raus. Der Letzte gewinnt', true],
-  ['Dropper', '1–4', 'Neu! 100 Dropper-Level immer der Reihe nach, jeder Spieler in seinem eigenen Feld. Nur ein Versuch: Wer unterwegs einen Block berührt, ist raus, die anderen spielen weiter. Nach Level 100 geht es endlos weiter mit Level 101, 102 … Ab Level 21 bewegliche Hindernisse. Rangliste „Meiste Dropper am Stück“, Siege nur mit mehreren Spielern', true],
+  ['Dropper', '1–4', 'Neu! 100 Dropper-Level immer der Reihe nach, jeder Spieler in seinem eigenen Feld. Zwei Modi: „Ein Versuch“ (Wer unterwegs einen Block berührt, ist raus, die anderen spielen weiter) und „Spielstand“ (Aufschlagen = zurück auf den Steg desselben Levels, ohne Abzug, dein Stand wird gespeichert). Beide sind endlos: Nach Level 100 geht es weiter mit Level 101, 102 … Ab Level 21 bewegliche Hindernisse. Ranglisten: Meiste Dropper am Stück (Ein Versuch), Spielstand · Höchstes Level, Spielstand · Meiste Dropper geschafft, Spielstand · Alle 100 geschafft und Siege (nur mit mehreren Spielern)', true],
 ];
-const ICONS = [['4 gewinnt', '🔴'], ['tic', '❌'], ['schiffe', '🚢'], ['memory', '🧠'], ['mensch', '🎲'], ['dame', '⚪'], ['schach', '♟️'], ['barricade', '🧱'], ['kniffel', '🎲'], ['galgen', '🪢'], ['schere', '✂️'], ['blackjack', '🃏'], ['mines', '💣'], ['wordle', '🔤'], ['2048', '🔢'], ['koffer', '🧳'], ['spleef', '❄️'], ['tnt', '🧨'], ['parkour', '🏃'], ['knockback', '🥊'], ['schneeball', '☃️'], ['bogen', '🏹'], ['mlg', '💧'], ['crafting', '🛠️'], ['eisboot', '🛶'], ['reducto', '🂠'], ['zockerstadt', '🏙️'], ['kartenblitz', '⚡'], ['stapelmeister', '📚'], ['werwolf', '🐺'], ['geheimwort', '🕵️'], ['oneblock', '🟫']];
+const ICONS = [['4 gewinnt', '🔴'], ['tic', '❌'], ['schiffe', '🚢'], ['memory', '🧠'], ['mensch', '🎲'], ['dame', '⚪'], ['schach', '♟️'], ['barricade', '🧱'], ['kniffel', '🎲'], ['galgen', '🪢'], ['schere', '✂️'], ['blackjack', '🃏'], ['mines', '💣'], ['wordle', '🔤'], ['2048', '🔢'], ['koffer', '🧳'], ['spleef', '❄️'], ['tnt', '🧨'], ['parkour', '🏃'], ['jumpnrun', '🦘'], ['dropper', '🪂'],['knockback', '🥊'], ['schneeball', '☃️'], ['bogen', '🏹'], ['mlg', '💧'], ['crafting', '🛠️'], ['eisboot', '🛶'], ['reducto', '🂠'], ['zockerstadt', '🏙️'], ['kartenblitz', '⚡'], ['stapelmeister', '📚'], ['werwolf', '🐺'], ['geheimwort', '🕵️'], ['oneblock', '🟫']];
 const iconFor = (name) => { const n = name.toLowerCase(); const hit = ICONS.find(([k]) => n.includes(k)); return hit ? hit[1] : '🎮'; };
 const gameLi = ([n, p, d, action]) => `<li class="game" data-kind="${action ? 'action' : 'tisch'}"><span class="g-ico" aria-hidden="true">${iconFor(n)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="g-meta"><span class="badge gray">👥 ${esc(p)}</span><span class="badge${action ? '' : ' green'}">${action ? 'Arena' : 'Tisch'}</span></div></li>`;
 
@@ -65,7 +66,7 @@ const minigames = () => `${head('Minigames', 'Minigame-Welt', `Eine eigene Welt 
         <li><h3>Spielfeld aussuchen</h3><p>Jeder Raum ist gleich groß und hat <strong>4 Spielfelder</strong> (eins pro Ecke, durch Glaswände getrennt). In der Raummitte stehen die <strong>4 Tische</strong> – darüber steht, ob jemand drin ist und wer. Klick auf einen Tisch = Raum erstellen oder beitreten. Sobald der Raum erstellt ist, steht das Spielfeld schon fertig aufgebaut da (Figuren, Karten, Würfel), du siehst also vor dem Start, wie es aussieht – spielbar ist es erst nach dem Start. Daneben hängt die <strong>Top 10</strong> des Spiels – ein Klick schaltet um zwischen z. B. Siegen, Punkten, Kills, Bestzeiten oder Höhe (Schleichen + Klick öffnet das Ranglisten-Menü). Das Portal in der Mitte bringt dich zurück zur Halle.</p></li>
         <li><h3>Zurück ins Survival</h3><p>Mit ${c('/minigames leave')} (oder dem Bett) geht's zurück an deinen letzten Ort – mit deinem Inventar. Läuft gerade ein Spiel, fragt dich der Server vorher, ob du wirklich gehen willst.</p></li>
       </ol>
-      <p>Kein Schaden, kein Hunger, der Chat ist für alle sichtbar und deine Spielzeit läuft weiter. Alle Spiele werden an <strong>echten Spielfeldern in der Welt</strong> gespielt (keine Inventar-Spielbretter mehr) – <strong>auch auf Bedrock</strong>: Du tippst oder schlägst einfach direkt auf das Spielfeld, Menüs brauchst du dafür nicht. <strong>Fliegen</strong> ist in der Minigame-Welt erlaubt – außer bei Eisbootrennen, MLG-Wasser, Bogen-Schießstand, Schneeballschlacht, Knockback-FFA, Parkour, TNT-Run und Spleef. Den <strong>Kreativ-</strong> und den <strong>Zuschauermodus</strong> gibt es dort für niemanden. Wer sich in einen anderen Raum teleportiert, verlässt automatisch das vorherige Spiel.</p>
+      <p>Kein Schaden, kein Hunger, der Chat ist für alle sichtbar und deine Spielzeit läuft weiter. Alle Spiele werden an <strong>echten Spielfeldern in der Welt</strong> gespielt (keine Inventar-Spielbretter mehr) – <strong>auch auf Bedrock</strong>: Du tippst oder schlägst einfach direkt auf das Spielfeld, Menüs brauchst du dafür nicht. <strong>Fliegen</strong> ist in der Minigame-Welt erlaubt – außer bei Eisbootrennen, MLG-Wasser, Bogen-Schießstand, Schneeballschlacht, Knockback-FFA, Parkour, JumpNRun, Dropper, TNT-Run und Spleef. Den <strong>Kreativ-</strong> und den <strong>Zuschauermodus</strong> gibt es dort für niemanden. Wer sich in einen anderen Raum teleportiert, verlässt automatisch das vorherige Spiel.</p>
       <div class="callout warn"><p><strong>Kein AFK-Raum, kein Fluchtweg</strong> (<a href="regeln.html#r10-8">Regel 10.8</a>): Wer AFK ist (Spieler nach ${afkH('spieler')}, Sub nach ${afkH('sub')}, Premium nach ${afkH('premium')}), bekommt einen <strong>30-Sekunden-Countdown</strong> – bewegst du dich nicht, geht es zurück ins Survival. Dein Survival-Zustand ist eingefroren: Feuer, Effekte, Leben und Hunger sind danach genau wie vorher (Herzen heilen hier nicht). Im Kampf kommst du nicht hinein. Was du hier tust (Craften, Laufen, Springen …), zählt nicht für die Minecraft-Statistiken – Minigame-Statistiken und Server-Erfolge zählen natürlich.</p></div>
 
       <h2 id="spiele">Die Spiele</h2>
@@ -84,8 +85,8 @@ const minigames = () => `${head('Minigames', 'Minigame-Welt', `Eine eigene Welt 
         <li><strong>Offener Raum:</strong> jeder darf beitreten.</li>
         <li><strong>Raum mit Passwort:</strong> nur wer das Passwort kennt – perfekt, wenn du mit einer bestimmten Person spielen willst.</li>
         <li><strong>„📣 Mitspieler suchen“</strong> postet einen Klick-Knopf in den Chat.</li>
-        <li>Viele Spiele haben Einstellungen, z. B. Runden (Eisbootrennen 1–10), Schwierigkeit (Minesweeper, Parkour). Karten und Strecken werden in allen Spielen zufällig gelost, man kann sie nicht wählen oder Modus und Brettgröße (Barricade).</li>
-        <li>Eisbootrennen hat zwei große Strecken für bis zu 16 Fahrer (nach jeder Runde zufällig gelost) – dort gibt es keine Passwort-Räume. Der Dropper hat einen Raum für bis zu 4 Spieler.</li>
+        <li>Viele Spiele haben Einstellungen, z. B. Runden (Eisbootrennen 1–10), Schwierigkeit (Minesweeper, JumpNRun), Modus „Spielstand“ oder „Ein Versuch“ (Parkour, Dropper). Karten und Strecken werden in allen Spielen zufällig gelost, man kann sie nicht wählen oder Modus und Brettgröße (Barricade).</li>
+        <li>Eisbootrennen hat zwei große Strecken für bis zu 16 Fahrer (nach jeder Runde zufällig gelost) – dort gibt es keine Passwort-Räume. Dropper und Parkour haben je einen Raum für bis zu 4 Spieler. Allein gibt es dort kein Zeitlimit; mit mehreren läuft im Modus „Spielstand“ eine Runde mit Zeit (es gewinnt, wer die meisten Level schafft), bei „Ein Versuch“ gewinnt, wer am weitesten kommt.</li>
         <li>Wer 2 Minuten nicht zieht oder den Raum verlässt, verliert. Damit das nicht aus Versehen passiert, gibt es beim Verlassen eine <strong>Sicherheitsabfrage</strong>.</li>
         <li><strong>Erste Minute:</strong> Verlässt jemand ein Spiel, das noch keine Minute läuft, wird es <strong>ohne Wertung abgebrochen</strong> – niemand verliert, niemand gewinnt (so lassen sich keine Siege oder Erfolge erschleichen).</li>
         <li><strong>Besondere Regeln:</strong> Kniffel allein ist erst ab 180 Punkten ein Sieg, 2048 nur mit der 2048-Kachel, beim Koffer gewinnt nur, wer mindestens 1 Item gepackt hat, und bei MLG-Wasser ist es unentschieden, wenn alle gleichzeitig scheitern. Wordle hat eine Tastatur auf dem Boden (Rot = löschen, Grün = abschicken) – du kannst das Wort aber auch in den Chat schreiben.</li>
@@ -165,8 +166,8 @@ const priceChips = () => `<ul class="price-chips" aria-label="Premium-Preise">${
 // Alle Premium-Vorteile – EINE Liste fuer die Premium-Karte auf raenge.html und fuer premium.html
 const PREMIUM_VORTEILE = () => [
   `AFK erst nach ${afkH('premium')}`,
-  `1 Home (${c('/sethome')}, ${c('/home')}) – sofort, ohne Wartezeit und ohne Abklingzeit`,
-  `Keine Abklingzeit bei ${c('/spawn')}`,
+  `2 Homes (${c('/sethome')}, ${c('/home')}) – sofort, ohne Wartezeit (danach 1 Min. Abklingzeit)`,
+  `Nur 1 Minute Abklingzeit bei ${c('/spawn')} (statt 5 Minuten)`,
   `Bis zu 70 Claims, 10 % Rabatt pro Chunk`,
   `256 Kisten-Sicherungen`,
   `Eigene Clan-Farbe (als Clan-Gründer)`,
@@ -177,7 +178,7 @@ const PREMIUM_VORTEILE = () => [
   `Premium-Glücksrad in ${c('/rewards')} – zusätzlich zum Glücksrad für alle`,
   `Premium-Rolle im Discord`,
   `${c('/signieren')} – eigene Items signieren (Name, Datum, Uhrzeit)`,
-  `${c('/invsort')} – Inventar oder Truhe sortieren`,
+  `${c('/invsort')} – Inventar, Truhe oder Endertruhe sortieren, auch per Doppelklick auf einen leeren Platz (Loot-Truhen in Bauwerken nicht)`,
   `Amboss: Umbenennen ohne XP-Kosten, mit Farben`,
   `${c('/shop')} überall nutzen, nicht nur am Spawn`,
   `Etwas mehr Glück bei seltenen Funden (Bücher, Coins)`,
@@ -210,8 +211,8 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
           <p class="price">${coinsH('sub')} <small>JC / Stunde</small></p>
           <ul>
             <li>AFK erst nach ${afkH('sub')}</li>
-            <li>1 Home (${c('/sethome')}, ${c('/home')}) – 5 s Wartezeit, 5 Min. Abklingzeit</li>
-            <li>Keine Abklingzeit bei ${c('/spawn')}</li>
+            <li>1 Home (${c('/sethome')}, ${c('/home')}) – 5 s Wartezeit, 1 Min. Abklingzeit</li>
+            <li>Nur 1 Minute Abklingzeit bei ${c('/spawn')} (statt 5 Minuten)</li>
             <li>Bis zu 50 Claims, 5 % Rabatt pro Chunk</li>
             <li>192 Kisten-Sicherungen</li>
             <li>Eigene Clan-Farbe (als Clan-Gründer)</li>
@@ -240,9 +241,9 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
       ${table(['Vorteil', 'Spieler', 'Sub', 'Premium'], [
         ['Justin Coins pro aktiver Stunde', coinsH('spieler'), coinsH('sub'), coinsH('premium')],
         ['AFK nach (ohne Eingabe)', afkH('spieler'), afkH('sub'), afkH('premium')],
-        [`Homes (${c('/sethome')}, ${c('/home')})`, info('homes.spieler', '0'), info('homes.sub', '1'), info('homes.premium', '1')],
-        [`${c('/home')}: Wartezeit / Abklingzeit`, '–', '5 Sek. / 5 Min.', 'sofort / keine'],
-        [`Abklingzeit ${c('/spawn')}`, '5 Min.', 'keine', 'keine'],
+        [`Homes (${c('/sethome')}, ${c('/home')})`, info('homes.spieler', '0'), info('homes.sub', '1'), info('homes.premium', '2')],
+        [`${c('/home')}: Wartezeit / Abklingzeit`, '–', '5 Sek. / 1 Min.', 'sofort / 1 Min.'],
+        [`Abklingzeit ${c('/spawn')}`, '5 Min.', '1 Min.', '1 Min.'],
         [`Tägliche Glücksräder (${c('/rewards')})`, 'Glücksrad', 'Glücksrad + Sub-Rad', 'Glücksrad + Premium-Rad'],
         ['Claims (Chunks) höchstens', info('claims.max_chunks', '30'), info('claims.max_chunks_sub', '50'), info('claims.max_chunks_premium', '70')],
         ['Rabatt pro Chunk', '–', info('claims.rabatt_sub_prozent', '5 %', 'prozent'), info('claims.rabatt_premium_prozent', '10 %', 'prozent')],
@@ -260,7 +261,7 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
         ['Rang in Tablist, Chat und Scoreboard', '–', 'Sub', 'Premium'],
         ['Skills, Clans, Freunde, Shop, Minigames, Erfolge, Events', '✅', '✅', '✅'],
       ], { label: 'Vergleich der Ränge', rowHead: true })}
-      <p class="muted small">Wer Sub <strong>und</strong> Premium ist, bekommt von beidem das Bessere und dreht alle 3 Glücksräder. AFK heißt: Du hast eine Weile nichts gemacht. Dann zählt die Zeit nicht für Coins. Das Team (Owner, Admin, Developer, Moderator, Builder, Supporter) hat ebenfalls keine Teleport-Abklingzeit. Die Werte stellt das Team ein – Coins und AFK-Zeiten auf dieser Seite kommen direkt vom Server.</p>
+      <p class="muted small">Wer Sub <strong>und</strong> Premium ist, bekommt von beidem das Bessere und dreht alle 3 Glücksräder. AFK heißt: Du hast eine Weile nichts gemacht. Dann zählt die Zeit nicht für Coins. AFK endet, wenn du die Maus bewegst oder läufst – Springen oder Schleichen allein reicht nicht. Team-Mitglieder haben <strong>nicht automatisch Premium</strong> – nur, wenn sie es selbst kaufen oder geschenkt bekommen. Ist ein Team-Mitglied selbst Twitch-Sub, behält es die Sub-Vorteile. Für das Team gilt bei ${c('/spawn')} die normale Abklingzeit von 5 Minuten. Die Werte stellt das Team ein – Coins und AFK-Zeiten auf dieser Seite kommen direkt vom Server.</p>
 
       <h2 id="claims">Claims: Preise und Grenzen</h2>
       ${table(['Welt', 'Preis pro Chunk', 'Sub (−5 %)', 'Premium (−10 %)'], [
@@ -290,7 +291,7 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
       <h2 id="rang-bekommen">So bekommst du den Rang</h2>
       <div class="grid-2">
         <div class="card"><span class="icon" aria-hidden="true">💜</span><h3>Sub</h3><p>Abonniere JustinZockt03 auf Twitch. Weil dein Twitch-Account beim Freischalten verbunden wurde, bekommst du den Sub-Rang <strong>automatisch</strong> – und verlierst ihn, wenn das Abo endet.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium</h3><p>Premium kannst du online im <a href="premium.html">Premium-Shop</a> kaufen. Im Spiel zeigt dir ${c('/premium')} deinen Status und den Link, ${c('/kaufen')} öffnet direkt den Shop-Link. Läuft die Zeit ab, enden Rang, Vorteile und Discord-Rolle automatisch. Das Team hat Premium <strong>nicht</strong> automatisch – Premium ist ein eigener Spieler-Rang.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">👑</span><h3>Premium</h3><p>Premium kannst du online im <a href="premium.html">Premium-Shop</a> kaufen. Im Spiel zeigt dir ${c('/premium')} deinen Status und den Link, ${c('/kaufen')} öffnet direkt den Shop-Link. Läuft die Zeit ab, enden Rang, Vorteile und Discord-Rolle automatisch. Premium ist ein eigener Spieler-Rang: Team-Mitglieder haben Premium <strong>nicht automatisch</strong>, nur mit Kauf oder Geschenk.</p></div>
       </div>
 
       <h2 id="premium-kaufen">Premium kaufen</h2>
@@ -441,7 +442,7 @@ const premium = () => `${head('Premium-Shop', '<span aria-hidden="true">👑</sp
 
       <h2 id="gut-zu-wissen">Gut zu wissen</h2>
       <ul>
-        <li><strong>Premium ist ein eigener Spieler-Rang.</strong> Auch Team-Mitglieder haben Premium <strong>nicht</strong> automatisch.</li>
+        <li><strong>Premium ist ein eigener Spieler-Rang.</strong> Team-Mitglieder haben Premium <strong>nicht automatisch</strong>. Kaufen sie es oder bekommen es geschenkt, haben sie es wie alle anderen.</li>
         <li><strong>Twitch-Subs</strong> bekommen den Sub-Rang automatisch über Twitch – das hat mit Premium nichts zu tun. <a href="raenge.html#rang-bekommen">So bekommst du den Rang</a></li>
         <li>Läuft die Zeit ab, enden Rang, Vorteile und Discord-Rolle automatisch.</li>
         <li>Fragen zum Kauf? Schreib ein Ticket im Discord-Kanal <strong>#tickets</strong>.</li>
