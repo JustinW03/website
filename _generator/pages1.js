@@ -410,10 +410,10 @@ const clans = () => {
     ['/clan endertruhe', 'Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern. Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt.', 'alle Mitglieder (ab 10)'],
     ['/clan aufloesen', 'Clan auflösen (mit Bestätigung, nicht rückgängig zu machen).', 'Gründer'],
   ];
-  return `${head('Gemeinsam stark', 'Clans', 'Gründe mit deinen Freunden einen Clan: eigener Tag im Chat, Clan-Chat, gemeinsame Spielzeit und eine Rangliste, in der ihr euch mit anderen Clans messt.')}
+  return `${head('Gemeinsam stark', 'Clans', 'Gründe mit deinen Freunden einen Clan: eigener Tag in der Tab-Liste, Clan-Chat, gemeinsame Spielzeit und eine Rangliste, in der ihr euch mit anderen Clans messt.')}
     <div class="wrap">
       <div class="grid">
-        <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Dein Clan-Tag</h3><p>3–4 Zeichen (A–Z, 0–9). Im Chat steht <strong>nur der Tag</strong> vor deinem Namen – in deiner Clan-Farbe. Über deinem Kopf sehen den Tag <strong>nur Mitglieder deines eigenen Clans</strong>. <strong>Tag und Name lassen sich nach der Gründung nicht mehr ändern</strong> – überleg sie dir also gut.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Dein Clan-Tag</h3><p>3–4 Zeichen (A–Z, 0–9). In der <strong>Tab-Liste</strong> und beim Beitreten/Verlassen steht der Tag vor deinem Namen – in deiner Clan-Farbe. Bei deinen Chat-Nachrichten steht er nicht. Über deinem Kopf sehen den Tag <strong>nur Mitglieder deines eigenen Clans</strong>. <strong>Tag und Name lassen sich nach der Gründung nicht mehr ändern</strong> – überleg sie dir also gut.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">👥</span><h3>Keine Größenbegrenzung</h3><p>Ein Clan kann beliebig viele Mitglieder haben. Jeder Spieler kann in genau einem Clan sein.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🏆</span><h3>Clan-Rangliste</h3><p>${c('/clan top')}: Punkte = <strong>Skill-Gesamtlevel + Spielstunden</strong> aller Mitglieder. Wird alle 5 Minuten aktualisiert.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">⏱</span><h3>Clan-Spielzeit</h3><p>Die Spielzeit aller Mitglieder wird zusammengezählt. Du siehst sie in ${c('/clan info')} und in der <a href="ranglisten.html">Clan-Spielzeit-Rangliste</a>.</p></div>
@@ -517,6 +517,7 @@ const shop = () => `${head('Handel', 'Spieler-Shop', 'Der Marktplatz der Communi
         [c('/shop'), 'Marktplatz öffnen (am Spawn, mit Premium überall)'],
         [c('/shop verkaufen <Preis> [Menge|alle]'), 'Item in der Hand zum Preis pro Stück einstellen'],
         [c('/shop meine'), 'Eigene Angebote verwalten, Rücklage abholen'],
+        [c('/shop verlauf'), 'Dein Verlauf: eine Seite mit deinen Verkäufen, eine mit deinen Käufen (fremde Verläufe sieht niemand)'],
       ], { label: 'Shop-Befehle' })}
 
       <div class="callout warn"><p><strong>Fair bleiben:</strong> Angebote müssen ehrlich sein. Irreführende Namen oder absichtlich falsche Preise, um andere zu täuschen, gelten als Betrug (<a href="regeln.html#r10-4">Regel 10.4</a>). Fehler im Shop dürfen nicht ausgenutzt werden (<a href="regeln.html#r10-1">10.1</a>). Handel gegen Echtgeld ist verboten (<a href="regeln.html#r7-2">7.2</a>).</p></div>

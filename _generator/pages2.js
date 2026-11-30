@@ -243,6 +243,7 @@ const CMDS = [
   ['shop', 'Shop', [
     ['/shop', 'Spieler-Marktplatz öffnen (am Spawn, mit Premium überall).', '', 'kaufen markt'],
     ['/shop verkaufen <Preis> [Menge|alle]', 'Item in der Hand zum Preis pro Stück einstellen.', '', 'verkaufen'],
+    ['/shop verlauf', 'Deine Verkäufe und deine Käufe (je eine Seite) – nur dein eigener Verlauf.', '', 'verlauf historie gekauft verkauft'],
     ['/shop meine', 'Eigene Angebote verwalten, nachfüllen, Preis ändern, Rücklage abholen.', '', 'angebote'],
   ]],
   ['minigames', 'Minigames', [
