@@ -244,7 +244,7 @@
  {
   "id": "home",
   "frage": "Wie viele Homes habe ich?",
-  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub hat ein Home, Premium hat zwei Homes: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Subs stehen dafür 5 Sekunden still und haben danach 1 Minute Abklingzeit, Premium kommt sofort hin – ohne Wartezeit, danach gilt 1 Minute Abklingzeit. Ränge",
+  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub hat ein Home, Premium hat zwei Homes: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Dafür stehst du 5 Sekunden still (nicht im Kampf), danach gilt 1 Minute Abklingzeit. Ränge",
   "url": "https://justinzockt.de/faq.html#home",
   "keywords": [
    "homes",
@@ -377,7 +377,7 @@
  {
   "id": "spawner",
   "frage": "Kann ich Spawner oder Loot-Truhen abbauen?",
-  "antwort": "Nein. Spawner, Trial-Spawner und Tresore sind unzerstörbar – auch durch Explosionen und Kolben. Loot-Truhen in Bauwerken kann man nicht abbauen und nichts hineinlegen; herausnehmen geht. Sortieren mit `/invsort` oder Mittelklick geht bei Loot-Truhen nicht – auch nicht, wenn sie schon geplündert sind. Soll ein Spawner oder eine Loot-Truhe wirklich weg, erstelle ein Ticket in #tickets. Ein Spawner-Ei aus den Glücksrädern ändert einen normalen Spawner genau einmal. Einen leeren Spawner aus dem Glücksrad kannst du selbst platzieren – danach kann ihn kein Spieler mehr abbauen.",
+  "antwort": "Nein. Spawner, Trial-Spawner und Tresore sind unzerstörbar – auch durch Explosionen und Kolben. Loot-Truhen in Bauwerken kann man nicht abbauen und nichts hineinlegen; herausnehmen geht. Sortieren mit `/invsort` oder Mittelklick geht bei Loot-Truhen nicht – auch nicht, wenn sie schon geplündert sind. Soll ein Spawner oder eine Loot-Truhe wirklich weg, erstelle ein Ticket in #tickets. Ein Spawner-Ei aus den Glücksrädern ändert einen normalen Spawner genau einmal. Einen leeren Spawner aus dem Glücksrad oder Adventskalender kannst du selbst platzieren. Deinen eigenen Spawner kannst nur du wieder abbauen – und nur mit Behutsamkeit (Silk Touch); er behält dabei seinen Mob. Ohne Behutsamkeit kommt eine Warnung und er bleibt stehen.",
   "url": "https://justinzockt.de/faq.html#spawner",
   "keywords": [
    "spawner",
@@ -691,7 +691,7 @@
  {
   "id": "sub",
   "frage": "Was bringt ein Twitch-Sub oder Premium?",
-  "antwort": "Vorweg: Das Spielerlebnis ist für alle vollständig – Skills, Clans, Shop, Glücksrad, Minigames, Erfolge und Events gibt es für jeden. Sub und Premium sind ein kleines Dankeschön für Unterstützung. Twitch-Subs bekommen automatisch den Sub-Rang: 1 Home, nur 1 Minute Abklingzeit bei `/spawn` und `/home`, 50 Claims mit 5 % Rabatt, eigene Clan-Farbe (als Gründer), `/ec`, `/craft`, mobilen Amboss, Steinsäge, Schleifstein und Webstuhl, das Sub-Glücksrad, 600 JC pro Stunde und erst nach 6 Min. AFK. Premium hat zusätzlich `/tpa`, 2 Homes ohne Wartezeit, `/signieren`, `/invsort`, kostenloses farbiges Umbenennen im Amboss, `/shop` überall, eine größere Endertruhe, das Premium-Glücksrad, 70 Claims mit 10 % Rabatt, 750 JC pro Stunde und 7:30 Min. bis AFK. Beide Ränge haben außerdem etwas mehr Glück bei seltenen Funden. Alles im Vergleich: Ränge & Vorteile, Premium kaufen: Premium.",
+  "antwort": "Vorweg: Das Spielerlebnis ist für alle vollständig – Skills, Clans, Shop, Glücksrad, Minigames, Erfolge und Events gibt es für jeden. Sub und Premium sind ein kleines Dankeschön für Unterstützung. Twitch-Subs bekommen automatisch den Sub-Rang: 1 Home, nur 1 Minute Abklingzeit bei `/spawn` und `/home`, 50 Claims mit 5 % Rabatt, eigene Clan-Farbe (als Gründer), `/ec`, `/craft`, mobilen Amboss, Steinsäge, Schleifstein und Webstuhl, das Sub-Glücksrad, 600 JC pro Stunde und erst nach 6 Min. AFK. Premium hat zusätzlich `/tpa`, 2 Homes, `/signieren`, `/invsort`, kostenloses farbiges Umbenennen im Amboss, `/shop` überall, eine größere Endertruhe, das Premium-Glücksrad, 70 Claims mit 10 % Rabatt, 750 JC pro Stunde und 7:30 Min. bis AFK. Beide Ränge haben außerdem etwas mehr Glück bei seltenen Funden. Alles im Vergleich: Ränge & Vorteile, Premium kaufen: Premium.",
   "url": "https://justinzockt.de/faq.html#sub",
   "keywords": [
    "bringt",
@@ -717,7 +717,7 @@
  {
   "id": "premium",
   "frage": "Wie bekomme ich Premium?",
-  "antwort": "Premium kaufst du online im Premium-Shop – alle Preise, Vorteile und der Ablauf stehen auf der Seite Premium kaufen. Im Spiel zeigen dir `/kaufen` und `/premium` den Link. Premium ist ein eigener Spieler-Rang: Team-Mitglieder haben nicht automatisch Premium – nur, wenn sie es selbst kaufen oder geschenkt bekommen.",
+  "antwort": "Premium kaufst du online im Premium-Shop – alle Preise, Vorteile und der Ablauf stehen auf der Seite Premium kaufen. Im Spiel zeigen dir `/kaufen` und `/premium` den Link. Bedrock-Spieler kaufen im eigenen Bedrock-Shop und melden sich dort mit einem Punkt vor ihrem Xbox-Namen an (z. B. `.Steve_123`). Premium ist ein eigener Spieler-Rang: Team-Mitglieder haben nicht automatisch Premium – nur, wenn sie es selbst kaufen oder geschenkt bekommen.",
   "url": "https://justinzockt.de/faq.html#premium",
   "keywords": [
    "premium",

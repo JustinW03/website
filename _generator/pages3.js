@@ -158,7 +158,7 @@ ${s.cats.map((ct) => `          <div class="card mod-card"><h3><span aria-hidden
 
 // ------------------------------------------------------------------ raenge
 // Kauf-Hinweis (Ablauf, Tebex, Rueckbuchung, MwSt.) – steht auf premium.html
-const PREMIUM_HINWEIS = `<div class="callout info"><p><strong>So läuft der Kauf:</strong> Im Shop meldest du dich mit deinem <strong>Minecraft-Namen</strong> an. Bedrock-Spieler nutzen den eigenen <a href="#bedrock-shop">Bedrock-Shop</a> (bald verfügbar) und melden sich dort mit einem <strong>Punkt vor ihrem Xbox-Namen</strong> an (z. B. <code>.Steve_123</code>, Leerzeichen als <code>_</code>) – im Spiel siehst du den Punkt nicht. Der Rang kommt automatisch auf genau diesen Account – prüfe den Namen deshalb genau. Spätestens nach ein paar Minuten ist Premium aktiv, auch wenn du offline bist.</p>
+const PREMIUM_HINWEIS = `<div class="callout info"><p><strong>So läuft der Kauf:</strong> Im Shop meldest du dich mit deinem <strong>Minecraft-Namen</strong> an. Bedrock-Spieler nutzen den eigenen <a href="#bedrock-shop">Bedrock-Shop</a> und melden sich dort mit einem <strong>Punkt vor ihrem Xbox-Namen</strong> an (z. B. <code>.Steve_123</code>, Leerzeichen als <code>_</code>) – im Spiel siehst du den Punkt nicht. Der Rang kommt automatisch auf genau diesen Account – prüfe den Namen deshalb genau. Spätestens nach ein paar Minuten ist Premium aktiv, auch wenn du offline bist.</p>
       <p>Verkäufer und Zahlungsabwickler ist <strong>Tebex</strong> (Tebex Limited) als Wiederverkäufer. Tebex stellt die Rechnung, berechnet die Steuern deines Landes und es gelten die Bedingungen von Tebex, die du beim Kauf siehst. Die Steuern kommen auf die Standardpreise drauf – den Endpreis siehst du bei Tebex vor dem Bezahlen.</p>
       <p>Wird eine Zahlung zurückgebucht oder erstattet, wird Premium sofort entfernt. Premium ist ein freiwilliger Vorteil – kein Anspruch auf bestimmte Funktionen, wenn sich der Server weiterentwickelt. Gekauftes Premium schützt nicht vor Strafen bei Regelverstößen.</p></div>`;
 // Kurze Preisliste (Startseite, raenge.html)
@@ -166,7 +166,7 @@ const priceChips = () => `<ul class="price-chips" aria-label="Premium-Preise">${
 // Alle Premium-Vorteile – EINE Liste fuer die Premium-Karte auf raenge.html und fuer premium.html
 const PREMIUM_VORTEILE = () => [
   `AFK erst nach ${afkH('premium')}`,
-  `2 Homes (${c('/sethome')}, ${c('/home')}) – sofort, ohne Wartezeit (danach 1 Min. Abklingzeit)`,
+  `2 Homes (${c('/sethome')}, ${c('/home')}) – nur 1 Minute Abklingzeit (statt 5 Minuten)`,
   `Nur 1 Minute Abklingzeit bei ${c('/spawn')} (statt 5 Minuten)`,
   `Bis zu 70 Claims, 10 % Rabatt pro Chunk`,
   `256 Kisten-Sicherungen`,
@@ -299,7 +299,7 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
         <div>
           <p><strong>Premium gibt es direkt hier auf der Website</strong> im Premium-Shop. Einführungspreise – Premium läuft für die gewählte Zeit und verlängert sich nicht von selbst, außer du wählst im Shop ausdrücklich ein Abo.</p>
           <p class="muted small">Ablauf, Bezahlung über Tebex, Mehrwertsteuer und Rückbuchungen: alles auf der <a href="premium.html#ablauf">Premium-Seite</a>.</p>
-          <div class="btn-row"><a class="btn btn-gold" href="premium.html"><span aria-hidden="true">👑</span> Zur Premium-Seite</a>${SHOP_URL ? ext(SHOP_URL, 'Direkt zum Shop', ' class="btn btn-ghost"') : ''}</div>
+          <div class="btn-row"><a class="btn btn-gold" href="premium.html"><span aria-hidden="true">👑</span> Zur Premium-Seite</a>${SHOP_URL ? ext(SHOP_URL, 'Direkt zum Shop (Java)', ' class="btn btn-ghost"') : ''}${bedrockShopBtn('📱 Bedrock-Shop', 'btn btn-ghost')}</div>
         </div>
         ${priceChips()}
       </div>
@@ -386,6 +386,7 @@ const erfolgePage = () => {
   return `${head('Erfolge', 'Alle JZC-Erfolge', `Im Fortschritte-Menü (Taste <kbd>L</kbd>) gibt es einen eigenen Reiter <strong>„JustinZocktCommunity“</strong> – mit rund ${de(total)} Erfolgen von Minigames über Skills bis zur Spielzeit.`)}
     <div class="wrap">
       <div class="callout info"><p>🏆 Jeder Erfolg erscheint mit Einblendung oben rechts. Was du schon geschafft hast, wird beim Join automatisch nachgetragen. Wer die meisten Erfolge hat (Minecraft-Fortschritte <strong>und</strong> JZC-Erfolge, ohne Rezepte), siehst du in der <a href="ranglisten.html">Rangliste „Erfolge“</a>.</p></div>
+      <div class="callout info"><p>📊 <strong>Fortschritt und was noch fehlt:</strong> Mit ${c('/erfolge')} öffnest du ein Menü mit <strong>jedem</strong> Erfolg – JZC-Erfolge und alle Minecraft-Fortschritte – und siehst überall deinen Stand, z. B. „37/100 Siege“ oder „12/22 Strukturen“. Klick auf einen Erfolg mit mehreren Teilen zeigt genau, was dir noch fehlt: Strukturen mit Fundort, Biome, Monster, Tiere, Essen, Items. Im Chat geht das mit ${c('/erfolge fehlend <was>')}, z. B. ${c('/erfolge fehlend strukturen')} oder ${c('/erfolge fehlend biome')} – und ${c('/erfolge fehlend alle')} listet alles, was dir für „Alle Erfolge“ noch fehlt. Funktioniert auch auf Bedrock.</p></div>
       <p class="muted small">Arten wie im Spiel: ${badge('task')} normaler Erfolg, ${badge('goal')} größeres Ziel, ${badge('challenge')} schwere Aufgabe.</p>
       <nav class="toc" aria-labelledby="erf-toc"><h2 id="erf-toc">Kategorien</h2><ol>${cats.map((ct, i) => `<li><a href="#e-${i + 1}">${esc(ct.title)}</a></li>`).join('')}</ol></nav>
 ${sec}
@@ -408,18 +409,18 @@ const plan = (p, i) => {
 };
 const premium = () => `${head('Premium-Shop', '<span aria-hidden="true">👑</span> Premium kaufen', 'Hol dir den Premium-Rang mit allen Extras – ganz einfach hier über die Website im Premium-Shop. Wähle 1, 6 oder 12 Monate: Je länger, desto günstiger.')}
     <div class="wrap">
-      ${jump([['#preise', '💶 Preise'], ['#vorteile', '✨ Vorteile'], ['#ablauf', '🧾 So läuft der Kauf'], ['#im-spiel', '⌨️ Im Spiel'], ['#gut-zu-wissen', 'ℹ️ Gut zu wissen']])}
+      ${jump([['#preise', '💶 Preise'], ['#bedrock-shop', '📱 Bedrock-Shop'], ['#vorteile', '✨ Vorteile'], ['#ablauf', '🧾 So läuft der Kauf'], ['#im-spiel', '⌨️ Im Spiel'], ['#gut-zu-wissen', 'ℹ️ Gut zu wissen']])}
       <h2 id="preise">Preise</h2>
       <p>Einführungspreise. <strong>Alle Preise zzgl. Steuern:</strong> Beim Bezahlen kommen auf die Standardpreise noch die Steuern deines Landes drauf (Tebex zeigt dir den Endpreis vor dem Bezahlen). Premium läuft für die gewählte Zeit und verlängert sich nicht von selbst, außer du wählst im Shop ausdrücklich ein Abo.</p>
       <div class="plans">
         ${PREMIUM_PREISE.map(plan).join('\n        ')}
       </div>
-      <div class="btn-row">${shopBtn('👑 Zum Premium-Shop', 'btn btn-gold btn-lg')}</div>
-      <p class="muted small">Der Shop öffnet sich in einem neuen Tab. Im Spiel bekommst du den Link mit ${c('/kaufen')} oder ${c('/premium')}.</p>
+      <div class="btn-row">${shopBtn('👑 Zum Premium-Shop (Java)', 'btn btn-gold btn-lg')}${bedrockShopBtn('📱 Zum Bedrock-Shop', 'btn btn-ghost btn-lg')}</div>
+      <p class="muted small">Java-Spieler kaufen im Premium-Shop, Bedrock-Spieler (Handy, Konsole, Windows) im Bedrock-Shop – gleiche Preise, gleiche Vorteile. Der Shop öffnet sich in einem neuen Tab. Im Spiel bekommst du mit ${c('/kaufen')} oder ${c('/premium')} automatisch den richtigen Link.</p>
 
       <div class="callout info" id="bedrock-shop"><p>📱 <strong>Premium für Bedrock-Spieler (Handy, Konsole, Windows):</strong> Der normale Shop prüft Java-Namen, darum kannst du deinen Bedrock-Namen dort nicht eingeben. Für dich gibt es einen <strong>eigenen Bedrock-Shop</strong> – gleiche Preise, gleiche Vorteile, du meldest dich mit einem <strong>Punkt vor deinem Xbox-Namen</strong> an, z. B. ${c('.Steve_123')} (Leerzeichen als ${c('_')}). Im Spiel bleibt dein Name ohne Punkt – der Rang kommt trotzdem richtig an.</p>
-        <p><strong>Bald verfügbar.</strong> Sobald der Bedrock-Shop offen ist, findest du ihn genau hier.</p>
-        <div class="btn-row">${bedrockShopBtn()}</div></div>
+        <p><strong>Der Bedrock-Shop ist offen!</strong> ${ext('https://justinzockt-community-bedrock.tebex.store/', 'justinzockt-community-bedrock.tebex.store')}</p>
+        <div class="btn-row">${bedrockShopBtn('📱 Zum Bedrock-Shop', 'btn btn-gold')}</div></div>
 
       <h2 id="vorteile">Das bekommst du mit Premium</h2>
       <p>Premium ist ein Dankeschön für deine Unterstützung. Alles Wichtige – Skills, Events, Minigames, Glücksrad und mehr – gibt es auch ohne Rang. Premium macht das Spielen einfach etwas bequemer:</p>
@@ -431,8 +432,8 @@ const premium = () => `${head('Premium-Shop', '<span aria-hidden="true">👑</sp
 
       <h2 id="ablauf">So läuft der Kauf</h2>
       <ol class="steps">
-        <li><h3>Shop öffnen</h3><p>Klick auf <strong>„Zum Premium-Shop“</strong> – oder gib im Spiel ${c('/kaufen')} bzw. ${c('/premium')} ein, dann bekommst du den Link.</p></li>
-        <li><h3>Mit deinem Minecraft-Namen anmelden</h3><p>Java: dein Minecraft-Name im normalen Shop. Bedrock: ein Punkt und dein Xbox-Name, z. B. ${c('.Steve_123')} (Leerzeichen als ${c('_')}), im <a href="#bedrock-shop">Bedrock-Shop</a> – bald verfügbar. Prüf den Namen genau – der Rang kommt auf genau diesen Account.</p></li>
+        <li><h3>Shop öffnen</h3><p>Java: Klick auf <strong>„Zum Premium-Shop“</strong>. Bedrock: Klick auf <strong>„Zum Bedrock-Shop“</strong>. Oder gib im Spiel ${c('/kaufen')} bzw. ${c('/premium')} ein, dann bekommst du den Link.</p></li>
+        <li><h3>Mit deinem Minecraft-Namen anmelden</h3><p>Java: dein Minecraft-Name im normalen Shop. Bedrock: ein Punkt und dein Xbox-Name, z. B. ${c('.Steve_123')} (Leerzeichen als ${c('_')}), im <a href="#bedrock-shop">Bedrock-Shop</a>. Prüf den Namen genau – der Rang kommt auf genau diesen Account.</p></li>
         <li><h3>Laufzeit wählen und bezahlen</h3><p>1, 6 oder 12 Monate auswählen und über Tebex bezahlen.</p></li>
         <li><h3>Fertig</h3><p>Spätestens nach ein paar Minuten ist Premium aktiv – auch wenn du gerade offline bist. Mit ${c('/premium')} siehst du deinen Status.</p></li>
       </ol>

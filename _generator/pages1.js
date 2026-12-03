@@ -1,6 +1,6 @@
 // Startseite, Beitreten, Regeln, Verzauberungen, Clans, Shop
 const fs = require('fs');
-const { IP, BEDROCK, VOTE_URL, BEDROCK_DNS, LINKS, esc, c, de, ext, head, table, DEF, coinsH, info, jump, shopBtn } = require('./lib.js');
+const { IP, BEDROCK, VOTE_URL, BEDROCK_DNS, LINKS, esc, c, de, ext, head, table, DEF, coinsH, info, jump, shopBtn, bedrockShopBtn } = require('./lib.js');
 const { Y } = require('./skills.js');
 const { priceChips } = require('./pages3.js');
 
@@ -80,8 +80,8 @@ const index = () => `    <section class="hero">
         <div class="premium-band">
           <div>
             <h2 id="h-premium"><span aria-hidden="true">👑</span> Premium – direkt hier kaufen</h2>
-            <p>Der besondere Spieler-Rang als Dankeschön für deine Unterstützung: 2 Homes ohne Wartezeit, ${c('/tpa')}, Endertruhe mit 54 Plätzen, ${c('/signieren')}, ${c('/invsort')}, ${c('/shop')} überall, ein eigenes Premium-Glücksrad, 70 Claims mit 10 % Rabatt und ${coinsH('premium')} JC pro Stunde. Spielen kannst du alles auch ohne Rang – Premium macht es nur ein bisschen bequemer.</p>
-            <div class="btn-row"><a class="btn btn-gold" href="premium.html">Premium ansehen <span aria-hidden="true">→</span></a>${shopBtn('Zum Premium-Shop', 'btn btn-ghost')}</div>
+            <p>Der besondere Spieler-Rang als Dankeschön für deine Unterstützung: 2 Homes, ${c('/tpa')}, Endertruhe mit 54 Plätzen, ${c('/signieren')}, ${c('/invsort')}, ${c('/shop')} überall, ein eigenes Premium-Glücksrad, 70 Claims mit 10 % Rabatt und ${coinsH('premium')} JC pro Stunde. Spielen kannst du alles auch ohne Rang – Premium macht es nur ein bisschen bequemer.</p>
+            <div class="btn-row"><a class="btn btn-gold" href="premium.html">Premium ansehen <span aria-hidden="true">→</span></a>${shopBtn('Java-Shop', 'btn btn-ghost')}${bedrockShopBtn('📱 Bedrock-Shop', 'btn btn-ghost')}</div>
           </div>
           ${priceChips()}
         </div>
@@ -105,7 +105,7 @@ const index = () => `    <section class="hero">
         <div class="grid">
           <a class="card" href="skills.html"><span class="icon" aria-hidden="true">📈</span><h3>6 Skills bis Level 100</h3><p>Mining, Woodcutting, Excavation, Farming, Fishing und Combat – jedes Level bringt Coins und ein Upgrade, dazu gibt es Items und Titel.</p><span class="more">Zu den Skills <span aria-hidden="true">→</span></span></a>
           <a class="card" href="minigames.html"><span class="icon" aria-hidden="true">🎮</span><h3>34 Minigames</h3><p>Von 4 Gewinnt und Schach bis Reducto und Eisbootrennen – jedes Spiel mit eigenem Raum, echten Spielfeldern und Statistik.</p><span class="more">Zu den Minigames <span aria-hidden="true">→</span></span></a>
-          <a class="card" href="raenge.html"><span class="icon" aria-hidden="true">💎</span><h3>Ränge: Sub &amp; Premium</h3><p>Alle spielen das volle Spiel. Twitch-Subs bekommen automatisch ein paar Extras wie ein Home, ${c('/ec')}, ${c('/craft')} und mobile Arbeitsblöcke. Premium bringt noch etwas mehr – z. B. ${c('/tpa')} und ein Home ohne Wartezeit.</p><span class="more">Alle Ränge im Vergleich <span aria-hidden="true">→</span></span></a>
+          <a class="card" href="raenge.html"><span class="icon" aria-hidden="true">💎</span><h3>Ränge: Sub &amp; Premium</h3><p>Alle spielen das volle Spiel. Twitch-Subs bekommen automatisch ein paar Extras wie ein Home, ${c('/ec')}, ${c('/craft')} und mobile Arbeitsblöcke. Premium bringt noch etwas mehr – z. B. ${c('/tpa')} und ein zweites Home.</p><span class="more">Alle Ränge im Vergleich <span aria-hidden="true">→</span></span></a>
           <a class="card" href="verzauberungen.html"><span class="icon" aria-hidden="true">📕</span><h3>Eigene Verzauberungen</h3><p>Soulbound, Telekinesis und Timber I–III. Mending gibt es nur über Skills, Events, die Glücksräder und seltene Funde.</p><span class="more">Zu den Verzauberungen <span aria-hidden="true">→</span></span></a>
           <a class="card" href="clans.html"><span class="icon" aria-hidden="true">🛡️</span><h3>Clans</h3><p>Gründe deinen Clan mit eigenem Tag und Farbe, nutze den Clan-Chat und kämpf dich in der Clan-Rangliste nach oben.</p><span class="more">Zu den Clans <span aria-hidden="true">→</span></span></a>
           <a class="card" href="shop.html"><span class="icon" aria-hidden="true">🛒</span><h3>Spieler-Shop</h3><p>Verkaufe deine Items zu deinem eigenen Preis in Justin Coins – am Spawn mit ${c('/shop')}.</p><span class="more">Zum Shop <span aria-hidden="true">→</span></span></a>
@@ -313,8 +313,8 @@ function verzauberungen() {
       <div class="grid">
         <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Nach dem Wiedereinstieg liegt er wieder <strong>auf demselben Platz</strong>: Rüstung ist wieder angezogen, das Schwert im selben Hotbar-Platz. Ist der Platz belegt, kommt er ins Inventar – ist das voll, fällt er vor deine Füße und nur du kannst ihn aufheben.</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: ${v.seelenbindung['amboss-kosten']} Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🔧</span><h3>Mending</h3><p><strong>Das echte Mending (Reparatur)</strong> – aber sehr selten.</p><p>Es gibt Mending <strong>nicht</strong> bei Dorfbewohnern, <strong>nicht</strong> in Kisten und <strong>nicht</strong> beim normalen Angeln. Nur über Skills, Events, die Glücksräder und die sehr seltenen Bücher unten.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong></p><p>Für Spitzhacke, Axt, Schaufel, Hacke oder Schere. Amboss-Kosten: ${v.telekinese['amboss-kosten']} Level.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">🌲</span><h3>Timber I–III</h3><p><strong>Fällt einen ganzen Baum auf einmal:</strong> bis zu ${v.holzfaeller['max-bloecke'].join(' / ')} Stämme (Stufe I / II / III). (Holzfäller)</p><p>Nur für Äxte. Beim <strong>Schleichen</strong> ist es aus. Bei natürlichen Bäumen zählt jeder gefällte Stamm für den Skill Woodcutting. Amboss-Kosten: ${v.holzfaeller['amboss-kosten']} Level.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong> Auch bei Zuckerrohr, Kaktus, Bambus, Seetang und Ranken: Die Teile darüber (bzw. darunter) kommen gleich mit ins Inventar.</p><p>Für Spitzhacke, Axt, Schaufel, Hacke oder Schere. Amboss-Kosten: ${v.telekinese['amboss-kosten']} Level.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🌲</span><h3>Timber I–III</h3><p><strong>Fällt einen ganzen Baum auf einmal:</strong> bis zu ${v.holzfaeller['max-bloecke'].join(' / ')} Stämme (Stufe I / II / III). (Holzfäller)</p><p>Nur für Äxte. Beim <strong>Schleichen</strong> ist es aus. <strong>Schont die Axt:</strong> beim Fällen verliert sie mit Stufe I nur 50 %, mit II nur 25 % und mit III nur 10 % der normalen Haltbarkeit. Bei natürlichen Bäumen zählt jeder gefällte Stamm für den Skill Woodcutting. Amboss-Kosten: ${v.holzfaeller['amboss-kosten']} Level.</p></div>
       </div>
 
       <h2 id="gegenstaende">Worauf geht welche Verzauberung?</h2>
@@ -369,9 +369,9 @@ function verzauberungen() {
       <h3>1. Aus den Skills – garantiert</h3>
       <p>Jeder Skill gibt dir genau ein seltenes Buch (<a href="skills.html">mehr zu Skills</a>):</p>
       ${table(['Skill', 'Level', 'Buch'], skillBooks, { label: 'Bücher aus Skills' })}
-      <h3>2. Sehr seltene Funde beim Angeln und in Kisten</h3>
-      <p>Mit viel Glück findest du beim Angeln oder in einer <strong>neu geöffneten</strong> Kiste in Bauwerken (Dungeons, Tempel, Schiffe, Festungen …) eines der Bücher. Telekinesis und Timber sind <strong>sehr selten</strong>, Soulbound und Mending sind <strong>noch seltener</strong>. Timber ist meistens Stufe I, manchmal Stufe II.</p>
-      <div class="callout info"><p>🌧️ <strong>Regen-Bonus:</strong> Bei Regen oder Gewitter hast du beim Angeln etwas mehr Glück – und Fische beißen für alle schneller.</p></div>
+      <h3>2. Sehr seltene Funde beim Angeln, in Kisten und in ominösen Tresoren</h3>
+      <p>Mit viel Glück findest du beim Angeln oder in einer <strong>neu geöffneten</strong> Kiste in Bauwerken (Dungeons, Tempel, Schiffe, Festungen …) eines der Bücher. Dasselbe gilt für <strong>ominöse Tresore</strong> in Trial Chambers, die du mit einem <strong>ominösen Prüfungsschlüssel</strong> öffnest (normale Tresore nicht), und fürs <strong>Pinseln</strong> von verdächtigem Sand und Kies. Wo es weniger zu entdecken gibt, ist die Chance höher: In <strong>häufigen Bauwerken</strong> (Dörfer, Minen, Schiffswracks, Ruinenportale …) sind die Bücher seltener, in seltenen Bauwerken (Festung, Waldanwesen, Antike Stadt, End-Stadt, Bastion) am besten. Telekinesis und Timber sind <strong>sehr selten</strong>, Soulbound und Mending sind <strong>noch seltener</strong>. Timber ist meistens Stufe I, manchmal Stufe II.</p>
+      <div class="callout info"><p>🌧️ <strong>Regen-Bonus:</strong> Bei Regen oder Gewitter hast du <strong>beim Angeln</strong> etwas mehr Glück – und Fische beißen für alle schneller. Kisten und Tresore sind vom Regen nicht betroffen. Wichtig: Beim Angeln zählt die Zeit – wer durch Skills oder Regen schneller fängt, bekommt pro Stunde nicht mehr Bücher.</p></div>
       <h3>3. Tägliche Glücksräder</h3>
       <p>In den Glücksrädern von ${c('/rewards')} stecken Telekinesis und Timber in der Stufe „Ultra selten“, Mending und Soulbound in der Stufe „Legendär“ – in jedem Rad, also auch im Rad für alle. Mehr bei den <a href="belohnungen.html#gewinne">Glücksrädern</a>.</p>
       <h3>4. Events</h3>
@@ -382,7 +382,7 @@ function verzauberungen() {
       <p>Seltene Bücher und Elytren tragen im Text den Vermerk <strong>„Gefunden von: Name, am Datum um Uhrzeit“</strong> – so sieht man immer, wer sie entdeckt hat.</p>
 
       <h2>Ansagen für Seltenes</h2>
-      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Elytren gibt es im End, ganz selten in den Glücksrädern – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
+      <p>Wer ein seltenes Buch oder eine <strong>Elytra</strong> findet, wird <strong>allen Spielern mit Sound angesagt</strong>. Fährst du im Chat mit der Maus über den Fund, siehst du das Item mit allen Details – wie im Inventar (auf Java). Elytren gibt es im End, ganz selten in den Glücksrädern – oder als „Rentier-Flügel“ beim Treue-Bonus im Adventskalender.</p>
       <p>Gefunden werden die Bücher immer <strong>einzeln</strong> (eine Verzauberung pro Buch) – kombinieren kannst du sie danach selbst. Seltene Bücher werden durch den Skill-Bonus „doppelte Drops“ <strong>nie verdoppelt</strong>.</p>
       <p class="muted small">Event-Gegenstände wie seltene Bücher dürfen gehandelt werden, aber nicht gegen Echtgeld (<a href="regeln.html#r10-7">Regel 10.7</a>).</p>
     </div>`;
@@ -491,7 +491,7 @@ const shop = () => `${head('Handel', 'Spieler-Shop', 'Der Marktplatz der Communi
       <h2>Kaufen</h2>
       <ol class="steps">
         <li><h3>Marktplatz öffnen</h3><p>Gib am Spawn ${c('/shop')} ein. Du siehst alle Angebote mit Preis pro Stück und Lagerbestand.</p></li>
-        <li><h3>Suchen &amp; sortieren</h3><p>Sortiere nach „Neueste zuerst“, „Älteste zuerst“, „Billigste zuerst“, „Teuerste zuerst“, „Name (A–Z)“, „Name (Z–A)“, „Meist gelagert“ oder „Meiste Verkäufe“ und suche nach Item-Name oder Verkäufer. Linksklick auf den Sortier-Knopf schaltet weiter, Rechtsklick zurück (auf Bedrock: antippen).</p></li>
+        <li><h3>Suchen &amp; sortieren</h3><p>Standard ist „Meist gelagert“ (das meiste auf Lager zuerst). Außerdem kannst du sortieren nach „Neueste zuerst“, „Älteste zuerst“, „Billigste zuerst“, „Teuerste zuerst“, „Name (A–Z)“, „Name (Z–A)“ oder „Meiste Verkäufe“ und suche nach Item-Name oder Verkäufer. Linksklick auf den Sortier-Knopf schaltet weiter, Rechtsklick zurück (auf Bedrock: antippen).</p></li>
         <li><h3>Menge wählen &amp; bestätigen</h3><p>Klick auf ein Angebot, wähle die Menge (feste Mengen oder eigene Menge im Chat eingeben) und bestätige. Du siehst vorher Gesamtpreis und dein Guthaben.</p></li>
       </ol>
 

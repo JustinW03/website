@@ -12,8 +12,8 @@ const BEDROCK = { host: 'bedrock.justinzockt.de', port: '15314' };
 const VOTE_URL = 'https://minecraft-serverlist.net/vote/61208';
 // Premium-Shop (Tebex). Leer lassen, solange der Shop noch nicht eingerichtet ist (dann steht dort "bald verfügbar").
 const SHOP_URL = 'https://justinzocktcommunity.tebex.store/';
-// Eigener Premium-Shop für Bedrock-Spieler (Geyser, Tebex-Typ „Minecraft: Offline“). Leer = „bald verfügbar“.
-const BEDROCK_SHOP_URL = '';
+// Eigener Premium-Shop für Bedrock-Spieler (Geyser, Tebex-Typ „Minecraft: Offline“), offen seit 2.12. Leer = „bald verfügbar“.
+const BEDROCK_SHOP_URL = 'https://justinzockt-community-bedrock.tebex.store/';
 // Premium-Preise (Einführungspreis, OHNE Streichpreis - siehe Hinweis in UPDATE-Anleitung). Ersparnis gegenüber 9,99 €/Monat.
 const PREMIUM_PREISE = [
   { dauer: '1 Monat', preis: '9,99 €', proMonat: '9,99 €', spar: 0 },

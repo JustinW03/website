@@ -18,7 +18,7 @@ const PAGES = [
   ['shop.html', 'Shop', 'Der Spieler-Shop am Spawn: kaufen, verkaufen und Angebote verwalten mit Justin Coins.', p1.shop],
   ['mods.html', 'Mods', 'Erlaubte und verbotene Mods und Clients auf der JustinZocktCommunity: Sodium, Iris, Minimaps ohne Radar – und was zum Bann führt.', p3.mods],
   ['raenge.html', 'Ränge', 'Ränge und Vorteile: Spieler, Twitch-Sub und Premium – das volle Spielerlebnis für alle, dazu Homes, Glücksräder, Claims mit Rabatt, Clan-Farbe, Coins pro Stunde, /ec, /craft, mobile Arbeitsblöcke und /tpa.', p3.raenge],
-  ['premium.html', 'Premium kaufen', `Premium für die JustinZocktCommunity kaufen: ${PREMIUM_PREISE.map((p) => p.dauer + ' ' + p.preis).join(', ')} – 2 Homes ohne Wartezeit, /tpa, /ec, /craft, /signieren, /invsort, mobile Arbeitsblöcke, Premium-Glücksrad, mehr Claims und mehr Coins.`, p3.premium],
+  ['premium.html', 'Premium kaufen', `Premium für die JustinZocktCommunity kaufen: ${PREMIUM_PREISE.map((p) => p.dauer + ' ' + p.preis).join(', ')} – 2 Homes, /tpa, /ec, /craft, /signieren, /invsort, mobile Arbeitsblöcke, Premium-Glücksrad, mehr Claims und mehr Coins.`, p3.premium],
   ['events.html', 'Events', 'Events der JustinZocktCommunity: Event-NPC am Spawn, Saison-Events, tägliche Glücksräder und Votes, Event-Regeln und Minigames.', p2.events],
   ['advent.html', 'Adventskalender', 'Der Adventskalender der JustinZocktCommunity: 24 versteckte Geschenke am Weihnachts-Spawn vom 1. bis 24. Dezember – mit Ort und Koordinaten zum Aufdecken.', p2.advent],
   ['belohnungen.html', 'Glücksräder & Votes', 'Tägliche Glücksräder mit /rewards – Glücksrad für alle, dazu Sub- und Premium-Rad – und Voten mit Tagesbonus und Vote-Erfolgen. Alles auch auf Bedrock.', p4.belohnungen],

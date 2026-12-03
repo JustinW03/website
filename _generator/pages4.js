@@ -51,7 +51,7 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
         <h2 id="h-gewinne">🎁 Was kann ich gewinnen?</h2>
         <p>Alle 3 Räder haben <strong>genau dieselben Gewinne</strong> in denselben Mengen – nur die Chancen sind verschieden: Im Sub- und Premium-Rad kommen die seltenen Stufen öfter. Im Spiel zeigt dir das Fernrohr „Mögliche Gewinne“ neben jedem Rad die komplette Liste mit Mengen.</p>
         ${table(['Stufe', 'Was drin sein kann'], RAD_STUFEN.map(([a, , b]) => [`<strong>${a}</strong>`, esc(b)]), { label: 'Gewinn-Stufen der Glücksräder', rowHead: true })}
-        <p class="muted small">Telekinesis, Timber, Mending und Soulbound sind eigene Server-Verzauberungen – mehr dazu bei den <a href="verzauberungen.html">Verzauberungen</a>. Das <strong>Spawner-Ei</strong> wirkt nur auf einen normalen Spawner (Rechtsklick, auf Bedrock antippen) und braucht Bau-Rechte. Jeder Spawner lässt sich nur <strong>einmal</strong> ändern – danach auch nicht mehr mit einem normalen Spawn-Ei. Den <strong>leeren Spawner</strong> platzierst du selbst und gibst ihm dann mit einem Spawner-Ei seinen Mob – so baust du dir eine Farm. <strong>Achtung:</strong> Einen platzierten Spawner kannst du <strong>nicht mehr abbauen</strong>, überleg dir also gut, wo er hin soll. Den <strong>Ausgetrockneten Ghast</strong> stellst du ins Wasser – daraus schlüpft ein kleiner Ghast, der zu deinem Happy Ghast heranwächst. Mit einem selbst hergestellten Geschirr kannst du auf ihm fliegen.</p>
+        <p class="muted small">Telekinesis, Timber, Mending und Soulbound sind eigene Server-Verzauberungen – mehr dazu bei den <a href="verzauberungen.html">Verzauberungen</a>. Das <strong>Spawner-Ei</strong> wirkt nur auf einen normalen Spawner (Rechtsklick, auf Bedrock antippen) und braucht Bau-Rechte. Jeder Spawner lässt sich nur <strong>einmal</strong> ändern – danach auch nicht mehr mit einem normalen Spawn-Ei. Den <strong>leeren Spawner</strong> platzierst du selbst und gibst ihm dann mit einem Spawner-Ei seinen Mob – so baust du dir eine Farm. <strong>Abbauen:</strong> Deinen selbst platzierten Spawner kannst nur du wieder abbauen – und nur mit <strong>Behutsamkeit</strong>. Er behält dabei seinen Mob und lässt sich woanders neu aufstellen. Ohne Behutsamkeit kommt eine Warnung, und er bleibt stehen. Den <strong>Ausgetrockneten Ghast</strong> stellst du ins Wasser – daraus schlüpft ein kleiner Ghast, der zu deinem Happy Ghast heranwächst. Mit einem selbst hergestellten Geschirr kannst du auf ihm fliegen.</p>
       </section>
 
       <section id="voten" aria-labelledby="h-voten">
@@ -62,7 +62,7 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
           <div class="card"><span class="icon" aria-hidden="true">🪙</span><h3>Was bekomme ich?</h3><p>Pro Vote-Seite alle 24 Stunden <strong>150 Justin Coins und 5 Erfahrungsfläschchen</strong> – dazu den <a href="#tagesbonus">Tagesbonus</a>. Hast du offline gevotet, kommt die Belohnung beim nächsten Join.</p></div>
           <div class="card"><span class="icon" aria-hidden="true">📊</span><h3>Wie oft habe ich gevotet?</h3><p>${c('/vote')} und das Vote-Feld in ${c('/rewards')} zeigen dir deine Votes von heute und insgesamt. Die fleißigsten Voter stehen in den <a href="ranglisten.html">Ranglisten</a>.</p></div>
         </div>
-        <p class="muted small">So geht’s: Auf der Serverliste deinen <strong>Minecraft-Namen</strong> eingeben und den Vote bestätigen – danach sagt der Server im Chat Danke. Das klappt genauso, wenn du auf Bedrock spielst.</p>
+        <p class="muted small">So geht’s: Auf der Serverliste deinen <strong>Minecraft-Namen</strong> eingeben (das Feld heißt dort „optional“, ist für die Belohnung aber <strong>Pflicht</strong> – genau so geschrieben wie im Spiel) und den Vote bestätigen – danach sagt der Server im Chat Danke. Ohne Namen kommt der Vote nicht an. Das klappt genauso, wenn du auf Bedrock spielst.</p>
       </section>
 
       <section id="tagesbonus" aria-labelledby="h-tagesbonus">
@@ -148,7 +148,7 @@ const CLAIM_CMDS = [
   ['/unclaim', 'Chunk freigeben. /unclaim all gibt alle frei.'],
   ['/claim', 'Zeigt nur die Hilfe – kauft nichts.'],
 ];
-const LOCK_GROUPS = 'Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Truhenboote &amp; Loren';
+const LOCK_GROUPS = 'Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Zaubertische, Truhenboote &amp; Loren';
 
 const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde', 'Sichere dein Grundstück, schütze deine Kisten und gib deinen Freunden mit einem Klick die passenden Rechte. Alles geht auch auf Bedrock.')}
     <div class="wrap">
