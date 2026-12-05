@@ -24,7 +24,7 @@ const GAMES = [
   ['Mensch ärgere Dich nicht', '2–4', 'Würfeln, rauswerfen, ärgern – alle 4 ins Ziel', false],
   ['Dame', '2', 'Der Brettklassiker – schlagen ist Pflicht', false],
   ['Schach', '2', 'Das Spiel der Könige auf einem echten Brett', false],
-  ['Barricade', '2–4', 'Mit richtigen Spielfiguren: Barrikaden versetzen – Modus 1 Figur oder alle Figuren, mehr Barrikaden, großes Brett', false],
+  ['Barricade', '2–4', 'Mit großen Spielfiguren und rot-weißen Absperrungen: Barrikaden versetzen – 7 Bretter (Normal, Groß, Schlange, Netz, Zwillinge, Labyrinth, Treppe, frei wählbar oder Zufall), Farbe frei wählbar, Modus 1 Figur oder alle Figuren, mehr Barrikaden', false],
   ['Kniffel', '1–4', 'Würfeln, halten, eintragen – am echten Würfeltisch mit großer Wertungswand. Allein ist es ab 180 Punkten ein Sieg', false],
   ['Galgenmännchen', '2–6', 'Echter Galgen, der mit jedem Fehler wächst, Buchstaben-Tastatur zum Anklicken und über 2.600 Wörter in 4 Stufen (leicht bis extrem). Bei Punktgleichstand gewinnt, wer weniger Fehler hatte', false],
   ['Schere-Stein-Papier', '2', 'Verdeckt am Pult wählen, große Auflösung in der Mitte', false],
@@ -32,24 +32,24 @@ const GAMES = [
   ['Reducto', '2–6', '16 verdeckte Karten – Reihen bilden, Feld verkleinern, wenigste Punkte gewinnen', false],
   ['Minesweeper', '1', 'Großes Minenfeld in 3 Stufen (Leicht, Mittel, Schwer) mit Bestzeit je Stufe', false],
   ['Wordle', '1–4', 'Errate das Wort in sechs Versuchen – 4 bis 7 Buchstaben, über 1.600 Wörter, mit Tastatur auf dem Boden', false],
-  ['2048', '1', 'Kachel-Wand mit Pfeil-Knöpfen am Tisch – endlos, Rangliste nach Punkten. Ein Sieg zählt erst mit der 2048-Kachel', false],
+  ['2048', '1', 'Kachel-Wand: schieben mit W/A/S/D (du bleibst sitzen) oder den Pfeil-Knöpfen am Tisch – endlos, Rangliste nach Punkten. Ein Sieg zählt erst mit der 2048-Kachel', false],
   ['Ich packe meinen Koffer', '2–6', 'Nur mit Minecraft-Items: alles in der richtigen Reihenfolge aus dem Regal wählen – ohne Hilfe im Chat. Gewinnen kann nur, wer mindestens 1 Item gepackt hat', false],
   ['Zockerstadt', '2–8', 'Neu! Das große Handels- und Grundstücksspiel in Justins Zocker-City: 40 Felder von der Noob-Gasse über Twitch- und Discord-Server bis zu Justins Zockerzimmer, mit Stream-Events, Community-Truhe und Timeout statt Gefängnis – kaufen oder einfach ablehnen, Häuser und Hotels bauen, Hypotheken, Handeln, Gefängnis und Bankrott. Spielende wählbar: klassisch bis einer übrig ist oder „erster Bankrott verliert“', false],
   ['Kartenblitz', '2–10', 'Neu! Farbe oder Zahl ablegen, mit Aussetzen, Richtungswechsel, +2, Farbwahl und +4 – bei der vorletzten Karte „Blitz!“ rufen. Wer fertig ist, gewinnt; gespielt wird, bis nur noch einer Karten hat', false],
   ['Stapelmeister', '2–6', 'Neu! Gemeinsame Stapel von 1 bis 12 aufbauen, Joker passen überall – wer zuerst seinen Vorrat los ist, gewinnt. Die anderen spielen weiter um die Plätze', false],
   ['Werwolf', '5–30', 'Neu! Am Lagerfeuer mit Erzähler: nachts wachen nur die richtigen Rollen auf, tagsüber wird diskutiert und abgestimmt. Seherin, Hexe, Jäger, Amor, Beschützer und viele mehr – die Rollen-Verteilung wird nach Spielerzahl berechnet und ist anpassbar', false],
   ['Geheimwort', '4–16', 'Neu! Team Rot gegen Blau: Der Hinweisgeber gibt ein Wort und eine Zahl, das Team deckt die passenden Karten auf – aber Vorsicht vor dem Attentäter. Teams frei wählen oder zufällig verteilen', false],
-  ['Spleef', '2–8', 'Grab den anderen den Schnee unter den Füßen weg', true],
-  ['TNT-Run', '2–8', 'Lauf! Der Boden verschwindet unter deinen Füßen', true],
+  ['Spleef', '2–8', 'Grab den anderen den Schnee unter den Füßen weg – 7 Formen (Kreis, Quadrat, Raute, Kreuz, Donut, Achteck, Blume), 1 Runde oder auf Zeit (3–15 Minuten, Sieger nach Rundensiegen oder Kills)', true],
+  ['TNT-Run', '2–8', 'Lauf! Der Boden verschwindet unter deinen Füßen – 1 bis 6 Ebenen einstellbar', true],
   ['Parkour', '1–4', 'Neu! 100 Parkour-Level immer der Reihe nach, jedes ein eigener Raum mit Start, Strecke und Zielfeld (Gold mit Smaragd), jeder Spieler in seinem eigenen Feld. Leitern, Ranken, Eis, Schleim, Neo-Sprünge, Sprungfelder, Schwebe-Aufzüge, blinkende und bröckelnde Plattformen, Schieber, Drehbalken, Lichtschranken und Lava-Räume. Zwei Modi: „Spielstand“ (dein Level wird gespeichert, Fehlsprung = zurück an den Levelanfang, Lava oder rote Lichtschranke = ein Level zurück) und „Ein Versuch“ (immer ab Level 1, der erste Fehler beendet deine Runde). Beide sind endlos: Nach Level 100 geht es mit 101, 102 … weiter. Ranglisten: Höchstes Level, Meiste Level geschafft, Alle 100 geschafft, Ein Versuch · Meiste Level am Stück und Siege', true],
   ['JumpNRun', '1–8', 'Früher „Parkour“: 4 Stufen mit je 10 Strecken (die Strecke wird jede Runde zufällig gelost), die sich frei nach oben schlängeln – jede Stufe höher, von Checkpoint zu Checkpoint immer gleich schwer, ohne Zeitlimit. Jeder Sprung ist nachgerechnet und schaffbar, über Sprüngen hängen keine Checkpoints mehr. Beim Start fährt die Decke hoch. Wer ist zuerst im Ziel? Ranglisten je Stufe: Meiste Siege und Schnellste Zeit (neue Bestzeit-Ranglisten, weil die Strecken neu sind), mit dem Auge (Slot 3) blendest du die anderen aus. Titel: „Hüpfkönig“', true],
-  ['Knockback-FFA', '2–8', 'Punkte für Runterschubsen und die Krone in der Mitte – 4 Maps, jede Runde zufällig: Blumeninseln, Wolkentempel, Lavafestung, Pilzwald', true],
+  ['Knockback-FFA', '2–8', 'Punkte für Runterschubsen und die Krone in der Mitte – 5 bis 100 Punkte zum Sieg, Größe Stufe 1–5 (37×37 bis 63×63), 8 Maps, jede Runde zufällig: Blumeninseln, Wolkentempel, Lavafestung, Pilzwald, Endinseln, Eisgipfel, Wüstenoase, Korallenriff', true],
   ['Schneeballschlacht', '2–8', 'Punkte für jeden Treffer, Bonus fürs Ins-Wasser-Schubsen – 4 Maps, jede Runde zufällig: Eisschollen-See, Schneeburg, Gletscherspalten, Winterdorf', true],
   ['Bogen-Schießstand', '1–4', 'Triff die Ziele – je genauer, desto mehr Punkte. 4 Maps, jede Runde zufällig: Waldlichtung, Wüsten-Fort, Winterburg, Kirschgarten', true],
   ['MLG-Wasser', '1–8', 'Alle fallen gleichzeitig – rette dich mit dem Wassereimer. Jede Runde 4 Blöcke höher (ab 100 sogar 8) – ohne feste Grenze: bis zur Bauhöhe (rund 250 Blöcke) und dort endlos weiter, bis keiner mehr übrig ist (in der Rangliste zählt das als 250 ×2, ×3 …) – ab 32 Blöcken gibt es eine kurze Pause: Alle schauen von oben zu, wie sich die Decke öffnet, der Leuchtturm fährt durch das Loch nach oben und wächst danach mit. Nach dem Spiel schließt sich alles wieder. Scheitern alle gleichzeitig, ist es unentschieden', true],
   ['Speed-Crafting', '1–8', 'Hunderte Werkbank-Rezepte, alle Zutaten liegen bereit – Rangliste je Item', true],
   ['Eisbootrennen', '1–16', 'Eigene 500×500-Arena für bis zu 16 Fahrer, 1 bis 10 Runden, zwei Strecken (nach jeder Runde zufällig gelost): die Große Winterrunde (rund 2.400 Blöcke mit Tannenwald, Slalom, Schikane, Weihnachtsdorf, See mit Eisinseln, Eisschlucht, Kristallfeld, Eistunnel, Gabelung und Blaueis-Geraden) und Neu: Kurvenwahn mit 41 engen S-Kurven. Schnellste Runde je Strecke. Wer feststeckt, kommt automatisch zurück auf die Strecke', true],
-  ['OneBlock-Fight', '2–8', 'Neu! Jeder auf seiner eigenen Insel über dem Nichts, in der Mitte ein Zufallsblock, der endlos zufällige Items gibt. Craften, Items werfen, bauen, Brücken schlagen, angeln, kämpfen – wer fällt oder stirbt, ist raus. Der Letzte gewinnt', true],
+  ['OneBlock-Fight', '2–8', 'Neu! Jeder auf seiner eigenen Insel über dem Nichts, in der Mitte ein Zufallsblock, der endlos zufällige Items gibt. Craften, Items werfen, bauen, Brücken schlagen, angeln, kämpfen – wer fällt oder stirbt, ist raus. Der Letzte gewinnt. In der Mitte die Schatz-Insel mit besseren Items (auch Elytra), Feuerkugeln zum Werfen, Schneebälle mit Rückstoß, 5 Maps', true],
   ['Dropper', '1–4', 'Neu! 100 Dropper-Level immer der Reihe nach, jeder Spieler in seinem eigenen Feld. Zwei Modi: „Ein Versuch“ (Wer unterwegs einen Block berührt, ist raus, die anderen spielen weiter) und „Spielstand“ (Aufschlagen = zurück auf den Steg desselben Levels, ohne Abzug, dein Stand wird gespeichert). Beide sind endlos: Nach Level 100 geht es weiter mit Level 101, 102 … Ab Level 21 bewegliche Hindernisse. Ranglisten: Meiste Dropper am Stück (Ein Versuch), Spielstand · Höchstes Level, Spielstand · Meiste Dropper geschafft, Spielstand · Alle 100 geschafft und Siege (nur mit mehreren Spielern)', true],
 ];
 const ICONS = [['4 gewinnt', '🔴'], ['tic', '❌'], ['schiffe', '🚢'], ['memory', '🧠'], ['mensch', '🎲'], ['dame', '⚪'], ['schach', '♟️'], ['barricade', '🧱'], ['kniffel', '🎲'], ['galgen', '🪢'], ['schere', '✂️'], ['blackjack', '🃏'], ['mines', '💣'], ['wordle', '🔤'], ['2048', '🔢'], ['koffer', '🧳'], ['spleef', '❄️'], ['tnt', '🧨'], ['parkour', '🏃'], ['jumpnrun', '🦘'], ['dropper', '🪂'],['knockback', '🥊'], ['schneeball', '☃️'], ['bogen', '🏹'], ['mlg', '💧'], ['crafting', '🛠️'], ['eisboot', '🛶'], ['reducto', '🂠'], ['zockerstadt', '🏙️'], ['kartenblitz', '⚡'], ['stapelmeister', '📚'], ['werwolf', '🐺'], ['geheimwort', '🕵️'], ['oneblock', '🟫']];
@@ -87,8 +87,10 @@ const minigames = () => `${head('Minigames', 'Minigame-Welt', `Eine eigene Welt 
         <li><strong>„📣 Mitspieler suchen“</strong> postet einen Klick-Knopf in den Chat.</li>
         <li>Viele Spiele haben Einstellungen, z. B. Runden (Eisbootrennen 1–10), Schwierigkeit (Minesweeper, JumpNRun), Modus „Spielstand“ oder „Ein Versuch“ (Parkour, Dropper). Karten und Strecken werden in allen Spielen zufällig gelost, man kann sie nicht wählen oder Modus und Brettgröße (Barricade).</li>
         <li>Eisbootrennen hat zwei große Strecken für bis zu 16 Fahrer (nach jeder Runde zufällig gelost) – dort gibt es keine Passwort-Räume. Dropper und Parkour haben je einen Raum für bis zu 4 Spieler. Allein gibt es dort kein Zeitlimit; mit mehreren läuft im Modus „Spielstand“ eine Runde mit Zeit (es gewinnt, wer die meisten Level schafft), bei „Ein Versuch“ gewinnt, wer am weitesten kommt.</li>
+        <li><strong>Zuschauen:</strong> Wer in Spleef, TNT-Run oder OneBlock-Fight ausscheidet, ist ab der Stelle, an der er rausgeflogen ist, im <strong>Zuschauer-Modus</strong> und kann frei herumfliegen und das Spiel ansehen (nur im eigenen Spielraum). Nach der Runde geht es automatisch zurück.</li>
+        <li><strong>Punkte über dem Kopf:</strong> In fast jedem Spiel steht über deinem Namen deine aktuelle Punktzahl (Punkte, Kills, Paare, Level, Platz …) – so sieht jeder, wer vorne liegt. Wer andere ausgeblendet hat (JumpNRun), sieht auch deren Anzeige nicht.</li>
+        <li><strong>Punkte nach Platz:</strong> Spielen 3 oder mehr mit, gibt es für die Rangliste Punkte nach Platzierung: 1. Platz 3, 2. Platz 2, 3. Platz 1 (Spleef, TNT-Run, OneBlock-Fight, Knockback-FFA, Schneeballschlacht, Bogenschießen, Eisbootrennen, JumpNRun).</li>
         <li>Wer 2 Minuten nicht zieht oder den Raum verlässt, verliert. Damit das nicht aus Versehen passiert, gibt es beim Verlassen eine <strong>Sicherheitsabfrage</strong>.</li>
-        <li><strong>Erste Minute:</strong> Verlässt jemand ein Spiel, das noch keine Minute läuft, wird es <strong>ohne Wertung abgebrochen</strong> – niemand verliert, niemand gewinnt (so lassen sich keine Siege oder Erfolge erschleichen).</li>
         <li><strong>Besondere Regeln:</strong> Kniffel allein ist erst ab 180 Punkten ein Sieg, 2048 nur mit der 2048-Kachel, beim Koffer gewinnt nur, wer mindestens 1 Item gepackt hat, und bei MLG-Wasser ist es unentschieden, wenn alle gleichzeitig scheitern. Wordle hat eine Tastatur auf dem Boden (Rot = löschen, Grün = abschicken) – du kannst das Wort aber auch in den Chat schreiben.</li>
       </ul>
 
@@ -101,12 +103,12 @@ const minigames = () => `${head('Minigames', 'Minigame-Welt', `Eine eigene Welt 
       </ul>
 
       <h2 id="mg-stats">Statistiken</h2>
-      <p>Die Statistik zählt <strong>automatisch</strong> für alle Spieler – eine Anmeldung ist nicht mehr nötig. Gezählt werden: Lieblingsspiel, gespielt, gewonnen, verloren, unentschieden, Siegquote, beste Siegesserie, Punkte (Sieg 3, Unentschieden 1), Minigame-Spielzeit und Bestzeiten. Anzeigen im Kompass unter „📊 Meine Statistiken“ (als Menü) oder mit ${c('/minigames stats')}, Gesamt-Rangliste im Kompass oder mit ${c('/minigames top [Spiel]')} und auf der <a href="ranglisten.html">Ranglisten-Seite</a> – dort auch je Spiel.</p>
+      <p>Die Statistik zählt <strong>automatisch</strong> für alle Spieler – eine Anmeldung ist nicht mehr nötig. Gezählt werden: Lieblingsspiel, gespielt, gewonnen, verloren, unentschieden, Siegquote, beste Siegesserie, Punkte (Sieg 3, Unentschieden 1; in Spielen mit 3 oder mehr Spielern nach Platz: 1. Platz 3, 2. Platz 2, 3. Platz 1), Minigame-Spielzeit und Bestzeiten. Anzeigen im Kompass unter „📊 Meine Statistiken“ (als Menü) oder mit ${c('/minigames stats')}, Gesamt-Rangliste über alle Minigames (umschaltbar: meiste Siege, meiste Spiele, beste Siegesserie, längste Spielzeit, meiste Punkte) im Kompass, als <strong>Siegerpodest in der Mitte der Spawn-Halle</strong> ( anklicken = nächste Liste, Schleichen + Klick = Menü) oder mit ${c('/minigames top [Spiel]')} und auf der <a href="ranglisten.html">Ranglisten-Seite</a> – dort auch je Spiel.</p>
       <h2 id="mg-titel">🏅 Minigame-Titel</h2>
       <p>Für jedes Spiel gibt es einen eigenen Titel – zum Beispiel „Schach-Meister“, „Kniffel-König“ oder „Eis-Rennfahrer“. Du bekommst ihn nach <strong>1.000 gewerteten Siegen</strong> in diesem Spiel und wählst ihn im Kompass unter „🏅 Titel“.</p>
       <ul>
         <li><strong>Allein</strong> zählen nur erfolgreich beendete Runden, die du nicht verlassen hast.</li>
-        <li><strong>Mit anderen</strong> muss das Spiel eine Mindestdauer haben. Verlässt jemand nach mindestens <strong>1 Minute</strong>, zählen Sieg und Niederlage trotzdem. Unentschieden zählen nicht.</li>
+        <li><strong>Mit anderen</strong> zählt jeder echte Sieg – egal wie kurz die Runde war (z. B. Spleef). Verlässt ein Gegner das Spiel, zählen Sieg und Niederlage trotzdem. Unentschieden zählen nicht.</li>
         <li>Gegen Spieler aus demselben Netz zählen keine Titel-Siege. Gegen dieselben Gegner kannst du so oft spielen, wie du willst.</li>
       </ul>
       <div class="callout warn"><p><strong>Fair bleiben:</strong> Absichtliches Verlieren lassen, Absprachen zum Punkte-Schieben oder Ausnutzen von Fehlern sind verboten (<a href="regeln.html#r10-1">Regel 10.1</a>). Als Strafe ist auch eine <strong>Minigame-Sperre</strong> möglich.</p></div>
@@ -168,6 +170,7 @@ const PREMIUM_VORTEILE = () => [
   `AFK erst nach ${afkH('premium')}`,
   `2 Homes (${c('/sethome')}, ${c('/home')}) – nur 1 Minute Abklingzeit (statt 5 Minuten)`,
   `Nur 1 Minute Abklingzeit bei ${c('/spawn')} (statt 5 Minuten)`,
+  `Nur 1 Sekunde Wartezeit bei ${c('/spawn')} und ${c('/home')} (statt 5 Sekunden) – wie bei allen nur ruhig auf festem Boden, nicht im Fallen, in Wasser oder Lava`,
   `Bis zu 70 Claims, 10 % Rabatt pro Chunk`,
   `256 Kisten-Sicherungen`,
   `Eigene Clan-Farbe (als Clan-Gründer)`,
@@ -242,8 +245,8 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
         ['Justin Coins pro aktiver Stunde', coinsH('spieler'), coinsH('sub'), coinsH('premium')],
         ['AFK nach (ohne Eingabe)', afkH('spieler'), afkH('sub'), afkH('premium')],
         [`Homes (${c('/sethome')}, ${c('/home')})`, info('homes.spieler', '0'), info('homes.sub', '1'), info('homes.premium', '2')],
-        [`${c('/home')}: Wartezeit / Abklingzeit`, '–', '5 Sek. / 1 Min.', 'sofort / 1 Min.'],
-        [`Abklingzeit ${c('/spawn')}`, '5 Min.', '1 Min.', '1 Min.'],
+        [`${c('/home')}: Wartezeit / Abklingzeit`, '–', '5 Sek. / 1 Min.', '1 Sek. / 1 Min.'],
+        [`${c('/spawn')}: Wartezeit / Abklingzeit`, '5 Sek. / 5 Min.', '5 Sek. / 1 Min.', '1 Sek. / 1 Min.'],
         [`Tägliche Glücksräder (${c('/rewards')})`, 'Glücksrad', 'Glücksrad + Sub-Rad', 'Glücksrad + Premium-Rad'],
         ['Claims (Chunks) höchstens', info('claims.max_chunks', '30'), info('claims.max_chunks_sub', '50'), info('claims.max_chunks_premium', '70')],
         ['Rabatt pro Chunk', '–', info('claims.rabatt_sub_prozent', '5 %', 'prozent'), info('claims.rabatt_premium_prozent', '10 %', 'prozent')],

@@ -44,7 +44,7 @@
       <div class="page-head wrap">
         <span class="eyebrow">Übersicht</span>
         <h1>Alle Spieler-Befehle</h1>
-        <p class="lead">Alle 132 Befehle für Spieler auf einen Blick – einfach oben suchen. Werte in &lt;spitzen Klammern&gt; musst du ausfüllen, Werte in [eckigen Klammern] sind optional.</p>
+        <p class="lead">Alle 133 Befehle für Spieler auf einen Blick – einfach oben suchen. Werte in &lt;spitzen Klammern&gt; musst du ausfüllen, Werte in [eckigen Klammern] sind optional.</p>
       </div>
     </div>
     <div class="wrap">
@@ -52,12 +52,12 @@
         <label for="cmd-search" class="sr-only">Befehle durchsuchen</label>
         <span aria-hidden="true">🔎</span>
         <input id="cmd-search" type="search" placeholder="Suchen, z. B. home, clan, coins …" autocomplete="off">
-        <span class="cmd-count" id="cmd-count" aria-live="polite">132 von 132</span>
+        <span class="cmd-count" id="cmd-count" aria-live="polite">133 von 133</span>
       </div>
       <div class="callout info"><p>⌨️ <strong>Tipp:</strong> Jeder Befehl geht auch als <code>/justin &lt;befehl&gt;</code> – zum Beispiel <code>/playtime</code> oder <code>/justin playtime</code>. Und jeder <code>/justin</code>-Befehl geht auch ohne /justin, z. B. <code>/live</code> oder <code>/skill</code>. Drück im Chat die <kbd>Tab</kbd>-Taste: Dann siehst du alle Befehle, die du nutzen darfst.</p></div>
       <nav class="skill-nav jump-nav" aria-label="Befehls-Gruppen"><a href="#allgemein">Allgemein &amp; Infos</a><a href="#chat">Chat &amp; Ruhe</a><a href="#coins">Justin Coins &amp; Spielzeit</a><a href="#teleport">Teleport, Home &amp; PvP</a><a href="#claims">Claims &amp; Kistenschutz</a><a href="#freunde">Freunde</a><a href="#skills">Skills</a><a href="#clans">Clans &amp; Nachrichten</a><a href="#vorteile">Sub- &amp; Premium-Vorteile</a><a href="#shop">Shop</a><a href="#minigames">Minigames</a><a href="#events">Events</a><a href="#twitch">Twitch-Chat (im Stream)</a></nav>
       <p class="callout no-results" id="no-results">Kein Befehl gefunden. Versuch es mit einem anderen Wort.</p>
-      <div class="callout info"><p>💬 <strong>Chat:</strong> Du kannst höchstens alle <strong><span data-info="chat.cooldown_sekunden" data-fmt="dauer">5 Sekunden</span></strong> eine Nachricht schreiben (Spam-Schutz). Bei <code>/spawn</code> musst du <span data-info="teleport.warmup_sekunden" data-fmt="dauer">5 Sekunden</span> stillstehen, danach gilt <span data-info="teleport.cooldown_sekunden" data-fmt="dauer">5 Minuten</span> Abklingzeit (Sub und Premium: nur 1 Minute). Bei <code>/home</code> gelten auch 5 Sekunden Wartezeit und danach 1 Minute Abklingzeit. Befehle mit <span class="badge purple">Sub/Premium</span> oder <span class="badge gold">Premium</span> gibt es nur mit diesem Rang – mehr auf <a href="raenge.html">Ränge &amp; Vorteile</a>.</p></div>
+      <div class="callout info"><p>💬 <strong>Chat:</strong> Du kannst höchstens alle <strong><span data-info="chat.cooldown_sekunden" data-fmt="dauer">5 Sekunden</span></strong> eine Nachricht schreiben (Spam-Schutz). Bei <code>/spawn</code> musst du <span data-info="teleport.warmup_sekunden" data-fmt="dauer">5 Sekunden</span> stillstehen, danach gilt <span data-info="teleport.cooldown_sekunden" data-fmt="dauer">5 Minuten</span> Abklingzeit (Sub und Premium: nur 1 Minute). Bei <code>/home</code> gelten auch 5 Sekunden Wartezeit und danach 1 Minute Abklingzeit. Premium wartet bei <code>/spawn</code> und <code>/home</code> nur 1 Sekunde. Teleportieren geht nur ruhig auf festem Boden – nicht im Fallen, im Void, in Wasser oder Lava. Befehle mit <span class="badge purple">Sub/Premium</span> oder <span class="badge gold">Premium</span> gibt es nur mit diesem Rang – mehr auf <a href="raenge.html">Ränge &amp; Vorteile</a>.</p></div>
       <section class="cmd-group" id="allgemein" aria-labelledby="g-allgemein">
         <h2 id="g-allgemein">Allgemein &amp; Infos</h2>
         <p class="muted small">Glücksräder und Voten ausführlich: <a href="belohnungen.html">Glücksräder &amp; Votes</a>.</p>
@@ -100,9 +100,9 @@
       </section>
       <section class="cmd-group" id="teleport" aria-labelledby="g-teleport">
         <h2 id="g-teleport">Teleport, Home &amp; PvP</h2>
-        <div class="cmd" data-keys="teleport"><div><code>/spawn</code></div><p>Zum Spawn: 5 Sekunden stillstehen (nicht im Kampf), danach 5 Minuten Abklingzeit (Sub und Premium: nur 1 Minute).</p></div>
+        <div class="cmd" data-keys="teleport"><div><code>/spawn</code></div><p>Zum Spawn: 5 Sekunden stillstehen (Premium: 1 Sekunde, nicht im Kampf), danach 5 Minuten Abklingzeit (Sub und Premium: nur 1 Minute). Nur ruhig auf festem Boden: im Fallen, im Void, in Wasser oder Lava und beim Gleiten geht kein Teleport, jede Bewegung bricht ab.</p></div>
         <div class="cmd" data-keys="zuhause Sub/Premium"><div><code>/sethome</code><span class="badge purple">Sub/Premium</span></div><p>Dein Home setzen (nicht am Spawn). Sub hat 1 Home, Premium 2 Homes.</p></div>
-        <div class="cmd" data-keys="zuhause teleport Sub/Premium"><div><code>/home</code><span class="badge purple">Sub/Premium</span></div><p>Zu deinem Home: 5 Sekunden stillstehen (nicht im Kampf), danach 1 Minute Abklingzeit. Mit Premium auch /home 2.</p></div>
+        <div class="cmd" data-keys="zuhause teleport Sub/Premium"><div><code>/home</code><span class="badge purple">Sub/Premium</span></div><p>Zu deinem Home: 5 Sekunden stillstehen (Premium: 1 Sekunde, nicht im Kampf), danach 1 Minute Abklingzeit. Mit Premium auch /home 2. Nur ruhig auf festem Boden: im Fallen, im Void, in Wasser oder Lava und beim Gleiten geht kein Teleport, jede Bewegung bricht ab.</p></div>
         <div class="cmd" data-keys="teleport anfrage Premium"><div><code>/tpa &lt;Spieler&gt;</code><span class="badge gold">Premium</span></div><p>Teleport-Anfrage an einen Spieler schicken.</p></div>
         <div class="cmd" data-keys="teleport annehmen bedrock ja"><div><code>/tpaccept</code><span class="alias">auch: /tpyes</span></div><p>Eine Teleport-Anfrage annehmen. Ohne Namen = die neueste Anfrage. Bedrock: einfach &lt;strong&gt;ja&lt;/strong&gt; oder &lt;strong&gt;nein&lt;/strong&gt; in den Chat schreiben.</p></div>
         <div class="cmd" data-keys="teleport ablehnen"><div><code>/tpdeny</code><span class="alias">auch: /tpno</span></div><p>Eine Teleport-Anfrage ablehnen.</p></div>
@@ -179,7 +179,7 @@
         <h2 id="g-vorteile">Sub- &amp; Premium-Vorteile</h2>
         <div class="cmd" data-keys="endertruhe enderchest Sub/Premium"><div><code>/ec</code><span class="badge purple">Sub/Premium</span></div><p>Mobile Endertruhe öffnen – überall.</p></div>
         <div class="cmd" data-keys="werkbank crafting Sub/Premium"><div><code>/craft</code><span class="badge purple">Sub/Premium</span></div><p>Mobile Werkbank öffnen – überall.</p></div>
-        <div class="cmd" data-keys="zuhause Sub/Premium"><div><code>/sethome + /home</code><span class="badge purple">Sub/Premium</span></div><p>Eigene Homes: Sub 1, Premium 2. 5 Sekunden Wartezeit und nur 1 Minute Abklingzeit.</p></div>
+        <div class="cmd" data-keys="zuhause Sub/Premium"><div><code>/sethome + /home</code><span class="badge purple">Sub/Premium</span></div><p>Eigene Homes: Sub 1, Premium 2. Wartezeit 5 Sekunden (Premium: 1 Sekunde) und nur 1 Minute Abklingzeit.</p></div>
         <div class="cmd" data-keys="signatur unterschrift Premium"><div><code>/signieren &lt;Text&gt;</code><span class="badge gold">Premium</span><span class="alias">auch: /sign</span></div><p>Das Item in deiner Hand signieren – mit deinem Rang, Namen, Datum und Uhrzeit (Farben wie &amp;c erlaubt, /signieren entfernen nimmt deine Signatur wieder ab).</p></div>
         <div class="cmd" data-keys="sortieren ordnen truhe Premium"><div><code>/invsort</code><span class="badge gold">Premium</span><span class="alias">auch: /sortieren</span></div><p>Inventar sortieren (Hotbar und Rüstung bleiben). Schaust du dabei auf eine Truhe, ein Fass, eine Shulkerkiste oder deine Endertruhe, wird die sortiert. Sortiert wird nach Art: Waffen, Werkzeuge, Rüstung, Munition, Tränke und Bücher, Essen, Erze und Wertvolles, Mob-Drops, Pflanzen, Holz, Naturblöcke, Baublöcke, Redstone, Nutzblöcke, Deko, Sonstiges – gleiche Sorten (z. B. alle Eichen-Teile oder alle Wollfarben) liegen zusammen, bestes Werkzeug zuerst. Noch schneller: Doppelklick (Java auch Mittelklick) auf einen leeren Platz – im Inventar, in der offenen Truhe oder in der Endertruhe. Loot-Truhen in Bauwerken (Dungeon, Schiff, Tempel, Festung …) lassen sich nicht sortieren – auch nicht, wenn sie schon geplündert sind.</p></div>
         <div class="cmd" data-keys="amboss umbenennen Sub/Premium"><div><code>/anvil</code><span class="badge purple">Sub/Premium</span><span class="alias">auch: /amboss</span></div><p>Mobiler Amboss – überall (nicht in der Minigame-Welt).</p></div>
@@ -201,10 +201,11 @@
         <div class="cmd" data-keys="spiele welt"><div><code>/minigames join</code><span class="alias">auch: /mg join</span></div><p>In die Minigame-Welt (dein Inventar wird gespeichert und kommt beim Verlassen zurück).</p></div>
         <div class="cmd" data-keys="zurück"><div><code>/minigames leave</code><span class="alias">auch: /mg leave</span></div><p>Zurück an deinen letzten Ort in der Survival-Welt.</p></div>
         <div class="cmd" data-keys="statistik"><div><code>/minigames stats [Name]</code></div><p>Statistiken im Chat (zählen automatisch): Lieblingsspiel, Siege, Niederlagen, Siegquote, Serien, Spielzeit. Im Kompass als Menü.</p></div>
-        <div class="cmd" data-keys="rangliste"><div><code>/minigames top [Spiel]</code></div><p>Minigame-Rangliste (Punkte: Sieg 3, Unentschieden 1).</p></div>
+        <div class="cmd" data-keys="rangliste"><div><code>/minigames top [Spiel]</code></div><p>Minigame-Rangliste (Punkte: Sieg 3, Unentschieden 1, ab 3 Spielern nach Platz 3/2/1).</p></div>
         <div class="cmd" data-keys="regeln hilfe"><div><code>/minigames anleitung &lt;Spiel&gt;</code></div><p>Anleitung eines Spiels als Buch.</p></div>
         <div class="cmd" data-keys="raum"><div><code>/minigames beitreten &lt;Nr&gt; [Passwort]</code></div><p>Einem Raum beitreten.</p></div>
         <div class="cmd" data-keys="mitspieler"><div><code>/minigames suchen</code></div><p>Im Chat Mitspieler für deinen Raum suchen.</p></div>
+        <div class="cmd" data-keys="farbe"><div><code>/minigames farbe</code></div><p>Farbe wählen (Mensch ärgere Dich nicht, Barricade) – im wartenden Raum.</p></div>
         <div class="cmd" data-keys="menü sortieren"><div><code>Kompass (Slot 1)</code></div><p>In der Minigame-Welt: alle Spiele (sortierbar nach Name, Kategorie, Beliebtheit, Art, Spielerzahl; filterbar nach Kategorie), Teleport in die Spielräume, Räume, Anleitungen, Statistik- und Ranglisten-Menü.</p></div>
       </section>
       <section class="cmd-group" id="events" aria-labelledby="g-events">

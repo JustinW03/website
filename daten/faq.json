@@ -244,7 +244,7 @@
  {
   "id": "home",
   "frage": "Wie viele Homes habe ich?",
-  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub hat ein Home, Premium hat zwei Homes: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Dafür stehst du 5 Sekunden still (nicht im Kampf), danach gilt 1 Minute Abklingzeit. Ränge",
+  "antwort": "Ohne Rang gibt es kein Home – dafür bringen dich `/spawn` und dein Bett zurück. Sub hat ein Home, Premium hat zwei Homes: `/sethome` setzt es (nicht am Spawn), `/home` bringt dich hin. Dafür stehst du 5 Sekunden still (Premium: 1 Sekunde, nicht im Kampf, nicht im Fallen, in Wasser oder Lava), danach gilt 1 Minute Abklingzeit. Ränge",
   "url": "https://justinzockt.de/faq.html#home",
   "keywords": [
    "homes",
@@ -661,7 +661,7 @@
  {
   "id": "minigametitel",
   "frage": "Gibt es Titel für Minigames?",
-  "antwort": "Ja: Wer in einem Minigame 1.000 gewertete Siege schafft, bekommt den Titel dieses Spiels (auswählen im Kompass unter „🏅 Titel“). Allein zählen nur erfolgreich beendete Runden ohne Verlassen; mit anderen gilt eine Mindestdauer, und verlässt ein Gegner nach mindestens 1 Minute, zählt der Sieg trotzdem. Mehr auf Minigames.",
+  "antwort": "Ja: Wer in einem Minigame 1.000 gewertete Siege schafft, bekommt den Titel dieses Spiels (auswählen im Kompass unter „🏅 Titel“). Allein zählen nur erfolgreich beendete Runden ohne Verlassen; mit anderen zählt jeder echte Sieg, egal wie kurz die Runde war, und verlässt ein Gegner das Spiel, zählt der Sieg trotzdem. Mehr auf Minigames.",
   "url": "https://justinzockt.de/faq.html#minigametitel",
   "keywords": [
    "titel",
