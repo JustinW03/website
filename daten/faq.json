@@ -779,6 +779,19 @@
   ]
  },
  {
+  "id": "premium-erstattung",
+  "frage": "Bekomme ich Geld zurück, wenn ich Premium nicht mehr nutze?",
+  "antwort": "Nein, nicht anteilig. Premium wird direkt nach dem Kauf für die ganze gewählte Laufzeit freigeschaltet und läuft weiter, auch wenn du Pause machst oder den Server verlässt – kommst du zurück, ist es sofort wieder da. Nicht genutzte Zeit wird nicht zurückgezahlt. Wird eine Zahlung zurückgebucht, endet Premium sofort. Gab es ein Problem beim Kauf (falscher Name, Rang nicht angekommen, doppelt bezahlt), schreib ein Ticket im Discord – wir kümmern uns darum. Deine gesetzlichen Rechte bleiben unberührt. Mehr: Premium kaufen.",
+  "url": "https://justinzockt.de/faq.html#premium-erstattung",
+  "keywords": [
+   "geld",
+   "zurueck",
+   "premium",
+   "mehr",
+   "nutze"
+  ]
+ },
+ {
   "id": "geburtstag",
   "frage": "Wie trage ich meinen Geburtstag ein?",
   "antwort": "Am einfachsten: Schreib dein Datum in den Discord-Kanal #geburtstage, z. B. 12.03. oder 12. März – der Bot trägt es ein und antwortet dir. Genauso gehen dort der Knopf „🎂 Geburtstag eintragen“ und der Discord-Befehl /geburtstag. Im Spiel schreibst du `/geburtstag eintragen <Tag> <Monat>` (z. B. `/geburtstag eintragen 12 3`) – das klappt auch ohne verbundenes Discord; verbindest du es später, wird der Eintrag übernommen. Im Kanal darf jeder schreiben, also auch gratulieren. Ein Jahr oder dein Alter wird nicht gespeichert. Eintragen geht nur einmal; vertippt? Dann per Ticket in #tickets ändern lassen. An deinem Geburtstag gratuliert dir der Bot im Kanal (29. Februar: in Nicht-Schaltjahren am 28. Februar). Ist dein Discord mit Minecraft verknüpft, sehen alle Spieler beim Joinen deinen Geburtstag und können dir freiwillig ein Geschenk machen. Mit `/geburtstag` siehst du alle Geburtstage, mit `/geburtstag geschenke` öffnest du deine Geschenke – sie bleiben gespeichert, bis du sie abholst.",
