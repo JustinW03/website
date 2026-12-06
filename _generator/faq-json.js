@@ -47,6 +47,9 @@ const EXTRA = {
   tickets: ['ticket', 'tickets', 'support', 'hilfe', 'hinzufuegen', 'entfernen', 'schreiben'],
   discordrollen: ['rolle', 'rollen', 'discord', 'java', 'bedrock', 'whitelist', 'entfernt'],
   clanraenge: ['clan', 'aeltester', 'leiter', 'gruender', 'befoerdern', 'degradieren', 'rang'],
+  clanhome: ['clanhome', 'clan', 'home', 'heim', 'sethome', 'zwanzig', '20'],
+  clanfreigabe: ['clan', 'kiste', 'kisten', 'claim', 'claims', 'freigeben', 'zugriff', 'teilen'],
+  clandiscord: ['clan', 'discord', 'kanal', 'kanaele', 'voice', 'rolle'],
 };
 
 const STOP = new Set(('wie was wo wann wer warum wieso weshalb welche welcher welches welchen kann koennen konnte darf duerfen muss '

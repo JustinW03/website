@@ -673,6 +673,57 @@
   ]
  },
  {
+  "id": "clanhome",
+  "frage": "Gibt es ein Clan-Home?",
+  "antwort": "Ja – ab 20 Mitgliedern. Nur der Gründer setzt es mit `/clan sethome` (nicht am Spawn, nicht in fremden Claims). Alle Mitglieder kommen mit `/clan home` hin (5 Sekunden stillstehen, 5 Sekunden Abklingzeit, nicht im Kampf). Sinkt der Clan auf 19 oder weniger, ist es gesperrt, bis ihr wieder 20 seid. Mehr auf Clans.",
+  "url": "https://justinzockt.de/faq.html#clanhome",
+  "keywords": [
+   "clan",
+   "home",
+   "clanhome",
+   "heim",
+   "sethome",
+   "zwanzig",
+   "20"
+  ]
+ },
+ {
+  "id": "clanfreigabe",
+  "frage": "Kann ich einem ganzen Clan Zugriff auf meine Kisten und Claims geben?",
+  "antwort": "Ja: `/claim bearbeiten` bzw. `/lock bearbeiten` öffnen, Knopf „🛡 Clans“, Clan auswählen und die Stufe festlegen. Die Freigabe gilt für alle aktuellen Mitglieder des Clans – wer austritt, verliert sie sofort.",
+  "url": "https://justinzockt.de/faq.html#clanfreigabe",
+  "keywords": [
+   "ganzen",
+   "clan",
+   "zugriff",
+   "kisten",
+   "claims",
+   "geben",
+   "claim",
+   "lock",
+   "kiste",
+   "freigeben",
+   "teilen"
+  ]
+ },
+ {
+  "id": "clandiscord",
+  "frage": "Bekommt mein Clan eigene Discord-Kanäle?",
+  "antwort": "Ja, automatisch: einen Bereich mit #clan-chat-TAG und Clan Voice (TAG) plus Clan-Rolle. Die Rolle bekommt jedes Clan-Mitglied, das seinen Discord mit `/verbinden` verknüpft hat. Die Serverregeln gelten auch dort.",
+  "url": "https://justinzockt.de/faq.html#clandiscord",
+  "keywords": [
+   "bekommt",
+   "clan",
+   "eigene",
+   "discord",
+   "kanaele",
+   "verbinden",
+   "kanal",
+   "voice",
+   "rolle"
+  ]
+ },
+ {
   "id": "clanraenge",
   "frage": "Welche Ränge gibt es im Clan?",
   "antwort": "Gründer > Leiter > Ältester > Mitglied. Älteste dürfen einladen und Mitglieder entfernen, Leiter zusätzlich Älteste entfernen und Mitglieder zum Ältesten befördern. Befördern und degradieren geht mit `/clan befoerdern <Spieler> [stufe]` und `/clan degradieren <Spieler> [stufe]`. Den Clan-Tag über dem Kopf sehen nur Mitglieder des eigenen Clans. Mehr auf Clans.",

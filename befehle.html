@@ -44,7 +44,7 @@
       <div class="page-head wrap">
         <span class="eyebrow">Übersicht</span>
         <h1>Alle Spieler-Befehle</h1>
-        <p class="lead">Alle 133 Befehle für Spieler auf einen Blick – einfach oben suchen. Werte in &lt;spitzen Klammern&gt; musst du ausfüllen, Werte in [eckigen Klammern] sind optional.</p>
+        <p class="lead">Alle 138 Befehle für Spieler auf einen Blick – einfach oben suchen. Werte in &lt;spitzen Klammern&gt; musst du ausfüllen, Werte in [eckigen Klammern] sind optional.</p>
       </div>
     </div>
     <div class="wrap">
@@ -52,7 +52,7 @@
         <label for="cmd-search" class="sr-only">Befehle durchsuchen</label>
         <span aria-hidden="true">🔎</span>
         <input id="cmd-search" type="search" placeholder="Suchen, z. B. home, clan, coins …" autocomplete="off">
-        <span class="cmd-count" id="cmd-count" aria-live="polite">133 von 133</span>
+        <span class="cmd-count" id="cmd-count" aria-live="polite">138 von 138</span>
       </div>
       <div class="callout info"><p>⌨️ <strong>Tipp:</strong> Jeder Befehl geht auch als <code>/justin &lt;befehl&gt;</code> – zum Beispiel <code>/playtime</code> oder <code>/justin playtime</code>. Und jeder <code>/justin</code>-Befehl geht auch ohne /justin, z. B. <code>/live</code> oder <code>/skill</code>. Drück im Chat die <kbd>Tab</kbd>-Taste: Dann siehst du alle Befehle, die du nutzen darfst.</p></div>
       <nav class="skill-nav jump-nav" aria-label="Befehls-Gruppen"><a href="#allgemein">Allgemein &amp; Infos</a><a href="#chat">Chat &amp; Ruhe</a><a href="#coins">Justin Coins &amp; Spielzeit</a><a href="#teleport">Teleport, Home &amp; PvP</a><a href="#claims">Claims &amp; Kistenschutz</a><a href="#freunde">Freunde</a><a href="#skills">Skills</a><a href="#clans">Clans &amp; Nachrichten</a><a href="#vorteile">Sub- &amp; Premium-Vorteile</a><a href="#shop">Shop</a><a href="#minigames">Minigames</a><a href="#events">Events</a><a href="#twitch">Twitch-Chat (im Stream)</a></nav>
@@ -157,11 +157,16 @@
       </section>
       <section class="cmd-group" id="clans" aria-labelledby="g-clans">
         <h2 id="g-clans">Clans &amp; Nachrichten</h2>
+        <div class="cmd" data-keys="menü einladen"><div><code>/clan</code></div><p>Clan-Menü: Einladungen annehmen/ablehnen, Spieler einladen (auch offline), Mitglieder, Clan-Home, Chat, Endertruhe.</p></div>
         <div class="cmd"><div><code>/clan hilfe</code><span class="alias">auch: /clans</span></div><p>Alle Clan-Befehle im Spiel.</p></div>
         <div class="cmd" data-keys="gründen erstellen"><div><code>/clan gruenden &lt;TAG&gt; &lt;Name&gt;</code></div><p>Clan gründen (Tag 3–4 Zeichen A–Z/0–9).</p></div>
         <div class="cmd" data-keys="spielzeit"><div><code>/clan info [TAG]</code></div><p>Infos zu deinem oder einem anderen Clan – mit gemeinsamer Spielzeit.</p></div>
         <div class="cmd" data-keys="rangliste"><div><code>/clan top</code></div><p>Rangliste der Clans (Skill-Gesamtlevel + Spielstunden).</p></div>
-        <div class="cmd"><div><code>/clan einladen &lt;Spieler&gt;</code></div><p>Spieler einladen (Gründer, Leiter, Ältester; gilt 5 Minuten).</p></div>
+        <div class="cmd" data-keys="offline"><div><code>/clan einladen &lt;Spieler&gt;</code></div><p>Spieler einladen (Gründer, Leiter, Ältester) – auch offline: online gilt sie 5 Minuten, offline 7 Tage.</p></div>
+        <div class="cmd"><div><code>/clan einladungen</code></div><p>Deine offenen Clan-Einladungen.</p></div>
+        <div class="cmd" data-keys="heim teleport"><div><code>/clan home</code></div><p>Zum Clan-Home (ab 20 Mitgliedern, 5 s Abklingzeit, nicht im Kampf).</p></div>
+        <div class="cmd" data-keys="home setzen"><div><code>/clan sethome</code></div><p>Clan-Home setzen (nur Gründer, ab 20 Mitgliedern).</p></div>
+        <div class="cmd"><div><code>/clan delhome</code></div><p>Clan-Home löschen (Gründer).</p></div>
         <div class="cmd"><div><code>/clan beitreten &lt;TAG&gt;</code></div><p>Einladung annehmen.</p></div>
         <div class="cmd"><div><code>/clan ablehnen &lt;TAG&gt;</code></div><p>Einladung ablehnen.</p></div>
         <div class="cmd"><div><code>/clan verlassen</code></div><p>Clan verlassen.</p></div>

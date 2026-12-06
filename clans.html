@@ -56,7 +56,7 @@
         <div class="card"><span class="icon" aria-hidden="true">💬</span><h3>Clan-Chat</h3><p><code>/cc &lt;Nachricht&gt;</code> oder dauerhaft umschalten mit <code>/clan chat</code>. Andere Clans erreichst du mit <code>/clan msg &lt;TAG&gt;</code>.</p></div>
       </div>
 
-      <nav class="skill-nav jump-nav" aria-label="Auf dieser Seite"><a href="#c-raenge">Ränge im Clan</a><a href="#c-befehle">Alle Clan-Befehle</a><a href="#c-farben">Clan-Farben</a><a href="#c-msg">Private Nachrichten</a></nav>
+      <nav class="skill-nav jump-nav" aria-label="Auf dieser Seite"><a href="#c-raenge">Ränge im Clan</a><a href="#c-befehle">Alle Clan-Befehle</a><a href="#c-farben">Clan-Farben</a><a href="#c-home">Clan-Home</a><a href="#c-discord">Discord-Kanäle</a><a href="#c-stats">Statistik</a><a href="#c-msg">Private Nachrichten</a></nav>
       <h2 id="c-raenge">Ränge im Clan</h2>
       <p>Die Reihenfolge: <strong>Gründer &gt; Leiter &gt; Ältester &gt; Mitglied</strong>. Den eigenen Rang kann niemand selbst ändern.</p>
       <div class="table-wrap" role="region" aria-label="Clan-Ränge" tabindex="0"><table><thead><tr><th scope="col">Rang</th><th scope="col">Darf</th></tr></thead><tbody>
@@ -71,7 +71,12 @@
 <tr><td><code>/clan gruenden &lt;TAG&gt; &lt;Name&gt;</code></td><td>Clan gründen. Der Tag hat 3–4 Zeichen (A–Z, 0–9), der Name bis zu 32 Zeichen. Beispiel: /clan gruenden JZC Justins Crew</td><td>Alle</td></tr>
 <tr><td><code>/clan info [TAG]</code></td><td>Infos zu deinem oder einem anderen Clan: Gründer, Punkte, gemeinsame Spielzeit, Mitglieder (wer online ist).</td><td>Alle</td></tr>
 <tr><td><code>/clan top</code></td><td>Rangliste der Clans.</td><td>Alle</td></tr>
-<tr><td><code>/clan einladen &lt;Spieler&gt;</code></td><td>Spieler einladen. Die Einladung gilt 5 Minuten.</td><td>Gründer, Leiter, Ältester</td></tr>
+<tr><td><code>/clan</code></td><td>Clan-Menü: Einladungen annehmen oder ablehnen, Spieler einladen (online, Freunde oder per Name – auch offline), Mitglieder, Clan-Home, Clan-Chat, Endertruhe.</td><td>Alle</td></tr>
+<tr><td><code>/clan einladen &lt;Spieler&gt;</code></td><td>Spieler einladen – auch wenn er offline ist. Online gilt die Einladung 5 Minuten, offline 7 Tage (er sieht sie beim nächsten Login).</td><td>Gründer, Leiter, Ältester</td></tr>
+<tr><td><code>/clan einladungen</code></td><td>Deine offenen Clan-Einladungen anzeigen.</td><td>Alle</td></tr>
+<tr><td><code>/clan home</code></td><td>Zum Clan-Home teleportieren (ab 20 Mitgliedern, 5 Sekunden stillstehen, 5 Sekunden Abklingzeit, nicht im Kampf).</td><td>Mitglieder</td></tr>
+<tr><td><code>/clan sethome</code></td><td>Clan-Home an deiner Position setzen (ab 20 Mitgliedern, nicht am Spawn oder in fremden Claims).</td><td>Gründer</td></tr>
+<tr><td><code>/clan delhome</code></td><td>Clan-Home löschen.</td><td>Gründer</td></tr>
 <tr><td><code>/clan beitreten &lt;TAG&gt;</code></td><td>Einladung annehmen (oder im Chat auf den Knopf klicken).</td><td>Eingeladene</td></tr>
 <tr><td><code>/clan ablehnen &lt;TAG&gt;</code></td><td>Einladung ablehnen.</td><td>Eingeladene</td></tr>
 <tr><td><code>/clan verlassen</code></td><td>Clan verlassen. Als Gründer musst du die Rolle vorher übertragen; als letztes Mitglied löst du den Clan auf.</td><td>Mitglieder</td></tr>
@@ -145,7 +150,18 @@
         <p><strong>Regeln &amp; Datenschutz:</strong> Clan-Chat und private Nachrichten unterliegen denselben Regeln wie der normale Chat. Der <strong>automatische Filter gilt überall</strong>. Zur Moderation werden diese Nachrichten <strong>gespeichert</strong> und können vom Owner eingesehen werden (<a href="regeln.html#r10-6">Regel 10.6</a>, <a href="datenschutz.html">Datenschutz</a>).</p>
         <p>Clan-Tags und -Namen dürfen nicht beleidigend sein und keine Werbung enthalten – das Team darf unpassende Clans auflösen. Clan-Kriege nur im Rahmen der PvP-Regeln (<a href="regeln.html#r10-5">Regel 10.5</a>).</p>
       </div>
-      <div class="callout info"><p>🏠 <strong>Claims für den Clan:</strong> Jedes Mitglied claimt mit seinem eigenen Limit. Clan-Mitglieder bekommen <strong>nicht automatisch</strong> Zugriff auf deine Claims und Kisten – das entscheidest du selbst: über <code>/freunde</code>, als Mitglied in <code>/claim bearbeiten</code> oder in <code>/lock bearbeiten</code>. Preise, Rollen und Flags: <a href="claims.html">Claims &amp; Kistenschutz</a>.</p></div>
+      <div class="callout info"><p>🏠 <strong>Claims und Kisten für den Clan:</strong> Jedes Mitglied claimt mit seinem eigenen Limit. Clan-Mitglieder bekommen <strong>nicht automatisch</strong> Zugriff auf deine Claims und Kisten – das entscheidest du selbst: über <code>/freunde</code>, einzeln als Mitglied oder für einen <strong>ganzen Clan</strong> in <code>/claim bearbeiten</code> bzw. <code>/lock bearbeiten</code> (Knopf <strong>„🛡 Clans“</strong>: Clan auswählen, Stufe festlegen). Eine Clan-Freigabe gilt für alle aktuellen Mitglieder – auch neue, und wer den Clan verlässt, verliert sie sofort. Wird der Clan aufgelöst, verschwindet die Freigabe. Preise, Rollen und Flags: <a href="claims.html">Claims &amp; Kistenschutz</a>.</p></div>
+      <h2 id="c-home">🏠 Clan-Home (ab 20 Mitgliedern)</h2>
+      <ul>
+        <li>Hat ein Clan <strong>mindestens 20 Mitglieder</strong>, darf der <strong>Gründer</strong> mit <code>/clan sethome</code> ein Clan-Home setzen (nicht am Spawn, nicht in fremden Claims).</li>
+        <li>Alle Mitglieder teleportieren sich mit <code>/clan home</code> dorthin: 5 Sekunden stillstehen, danach <strong>5 Sekunden Abklingzeit</strong>, nicht im Kampf.</li>
+        <li>Sinkt der Clan auf <strong>19 oder weniger</strong>, ist das Clan-Home gesperrt – der Punkt bleibt gespeichert und funktioniert wieder, sobald ihr erneut 20 seid.</li>
+        <li>Zweitaccounts oder Fake-Mitglieder, um die 20 zu erreichen, sind verboten (<a href="regeln.html">Regeln 10.9</a>).</li>
+      </ul>
+      <h2 id="c-discord">💬 Eigene Discord-Kanäle</h2>
+      <p>Jeder Clan bekommt auf dem Discord automatisch einen eigenen Bereich direkt unter „Minecraft“: <strong>#clan-chat-TAG</strong> und <strong>Clan Voice (TAG)</strong>, dazu eine Rolle mit dem Clan-Namen. Wer im Clan ist und seinen Discord mit <code>/verbinden</code> verknüpft hat, bekommt die Rolle automatisch – wer den Clan verlässt oder entfernt wird, verliert sie. Wird der Clan aufgelöst, werden Rolle und Kanäle gelöscht. Nur eigene Clan-Mitglieder sehen ihre Kanäle; der Owner kann zur Moderation alle einsehen. <strong>Die Serverregeln gelten auch dort.</strong></p>
+      <h2 id="c-stats">📊 Clan-Statistik</h2>
+      <p><code>/clan info</code> zeigt neben Punkten und Spielzeit jetzt auch: Clan-Alter, Ø Spielzeit pro Mitglied, PvP-Kills, Tode, Grundstücke, Minigame-Siege und Votes aller Mitglieder zusammen.</p>
     </div>
   </main>
   <footer class="site-footer">
