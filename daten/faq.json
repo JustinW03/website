@@ -135,7 +135,7 @@
  {
   "id": "vote",
   "frage": "Kann ich für den Server voten?",
-  "antwort": "Ja – mit `/vote` oder direkt auf der Serverliste. Pro Vote-Seite bekommst du alle 24 Stunden 150 Justin Coins und 5 Erfahrungsfläschchen plus einen Tagesbonus, der jeden Wochentag anders ist. Votest du offline, kommt die Belohnung beim nächsten Join. Für 1, 10 und 100 Votes gibt es Erfolge. Alles dazu: Glücksräder & Votes.",
+  "antwort": "Ja – mit `/vote` oder direkt auf minecraft-serverlist.net und minecraft-server.eu. Pro Vote-Seite bekommst du alle 24 Stunden 150 Justin Coins und 5 Erfahrungsfläschchen plus einen Tagesbonus, der jeden Wochentag anders ist. Votest du offline, kommt die Belohnung beim nächsten Join. Für 1, 10 und 100 Votes gibt es Erfolge. Alles dazu: Glücksräder & Votes.",
   "url": "https://justinzockt.de/faq.html#vote",
   "keywords": [
    "server",

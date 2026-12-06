@@ -10,6 +10,7 @@ const IP = 'play.justinzockt.de';
 const BEDROCK = { host: 'bedrock.justinzockt.de', port: '15314' };
 // Serverlisten-Vote (Platzhalter: auf die eigene Server-Seite der Serverliste aendern)
 const VOTE_URL = 'https://minecraft-serverlist.net/vote/61208';
+const VOTE_URL2 = 'https://minecraft-server.eu/vote/index/23D05';
 // Premium-Shop (Tebex). Leer lassen, solange der Shop noch nicht eingerichtet ist (dann steht dort "bald verfügbar").
 const SHOP_URL = 'https://justinzocktcommunity.tebex.store/';
 // Eigener Premium-Shop für Bedrock-Spieler (Geyser, Tebex-Typ „Minecraft: Offline“), offen seit 2.12. Leer = „bald verfügbar“.
@@ -204,4 +205,4 @@ const jump = (list, label = 'Auf dieser Seite') => `<nav class="skill-nav jump-n
 const shopBtn = (text = 'Zum Premium-Shop', cls = 'btn btn-gold') => (SHOP_URL ? ext(SHOP_URL, text, ` class="${cls}"`) : '<span class="badge gold">Der Shop ist bald verfügbar</span>');
 const bedrockShopBtn = (text = '📱 Zum Bedrock-Shop', cls = 'btn btn-ghost') => (BEDROCK_SHOP_URL ? ext(BEDROCK_SHOP_URL, text, ` class="${cls}"`) : '<span class="badge gold">Bald verfügbar</span>');
 
-module.exports = { IP, BEDROCK, VOTE_URL, SHOP_URL, BEDROCK_SHOP_URL, bedrockShopBtn, PREMIUM_PREISE, BEDROCK_DNS, LINKS, NAV, NAV_GROUPS, jump, shopBtn, esc, c, de, ext, page, head, table, info, DEF, afkText, coinsH, afkH };
+module.exports = { IP, BEDROCK, VOTE_URL, VOTE_URL2, SHOP_URL, BEDROCK_SHOP_URL, bedrockShopBtn, PREMIUM_PREISE, BEDROCK_DNS, LINKS, NAV, NAV_GROUPS, jump, shopBtn, esc, c, de, ext, page, head, table, info, DEF, afkText, coinsH, afkH };

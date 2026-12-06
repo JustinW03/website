@@ -2,7 +2,7 @@
 // Quellen: justincore rewards.yml + rewards/*.java, config.yml (vote.*, claims.*, chests.*, freunde.*),
 // protect/ClaimFlag.java, protect/ProtectMenu.java, protect/LockAccess.java, command/ClaimCommands.java, social/Friends.java.
 // WICHTIG: Bei Gewinnen nur Stufen nennen – NIE Prozente, Gewichte oder Chancen.
-const { VOTE_URL, esc, c, head, table, info, jump } = require('./lib.js');
+const { VOTE_URL, VOTE_URL2, esc, c, head, table, info, jump } = require('./lib.js');
 
 // ------------------------------------------------------------------ Glücksräder & Votes
 const TAGESBONUS = [
@@ -21,7 +21,7 @@ const RAD_STUFEN = [
   ['Ultra selten', 'gold', 'ein Schwerer Kern (Heavy Core), ein Dreizack, ein Netheritbarren, ein Telekinesis-Buch, ein Timber-Buch oder ein Ausgetrockneter Ghast (daraus wird dein Happy Ghast)'],
   ['Legendär', 'red', 'eine Elytra, ein Mending-Buch, ein Soulbound-Buch oder ein Spawner-Ei für Lohen'],
 ];
-const voteBtn = (text = 'Jetzt voten') => `<a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>${text}<span class="sr-only"> (öffnet in neuem Tab)</span></a>`;
+const voteBtn = (text = 'Jetzt voten') => `<a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>${text}: minecraft-serverlist.net<span class="sr-only"> (öffnet in neuem Tab)</span></a><a class="btn btn-primary" href="${VOTE_URL2}" target="_blank" rel="noopener noreferrer">${text}: minecraft-server.eu<span class="sr-only"> (öffnet in neuem Tab)</span></a>`;
 
 const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit ${c('/rewards')} drehst du jeden Tag gratis dein Glücksrad – und mit einem Vote holst du dir Coins und einen Tagesbonus. Alles geht auch auf Bedrock.`)}
     <div class="wrap">
@@ -58,7 +58,7 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
         <h2 id="h-voten">🗳️ Für den Server voten</h2>
         <p>Mit einem Vote hilfst du der Community, gefunden zu werden – und bekommst selbst etwas dafür.</p>
         <div class="grid">
-          <div class="card"><span class="icon" aria-hidden="true">🗳️</span><h3>Wo vote ich?</h3><p>Auf der Serverliste – über den Knopf hier, mit ${c('/vote')} im Spiel oder über den Vote-Knopf in ${c('/rewards')}. Im Spiel kannst du den Link einfach anklicken.</p><div class="btn-row">${voteBtn()}</div></div>
+          <div class="card"><span class="icon" aria-hidden="true">🗳️</span><h3>Wo vote ich?</h3><p>Auf zwei Serverlisten: <strong>minecraft-serverlist.net</strong> und <strong>minecraft-server.eu</strong> – jede zählt einzeln, also gibt es die Belohnung zweimal am Tag. Über die Knöpfe hier, mit ${c('/vote')} im Spiel oder über den Vote-Knopf in ${c('/rewards')}. Im Spiel kannst du den Link einfach anklicken.</p><div class="btn-row">${voteBtn()}</div></div>
           <div class="card"><span class="icon" aria-hidden="true">🪙</span><h3>Was bekomme ich?</h3><p>Pro Vote-Seite alle 24 Stunden <strong>150 Justin Coins und 5 Erfahrungsfläschchen</strong> – dazu den <a href="#tagesbonus">Tagesbonus</a>. Hast du offline gevotet, kommt die Belohnung beim nächsten Join.</p></div>
           <div class="card"><span class="icon" aria-hidden="true">📊</span><h3>Wie oft habe ich gevotet?</h3><p>${c('/vote')} und das Vote-Feld in ${c('/rewards')} zeigen dir deine Votes von heute und insgesamt. Die fleißigsten Voter stehen in den <a href="ranglisten.html">Ranglisten</a>.</p></div>
         </div>

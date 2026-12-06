@@ -1,6 +1,6 @@
 // Startseite, Beitreten, Regeln, Verzauberungen, Clans, Shop
 const fs = require('fs');
-const { IP, BEDROCK, VOTE_URL, BEDROCK_DNS, LINKS, esc, c, de, ext, head, table, DEF, coinsH, info, jump, shopBtn, bedrockShopBtn } = require('./lib.js');
+const { IP, BEDROCK, VOTE_URL, VOTE_URL2, BEDROCK_DNS, LINKS, esc, c, de, ext, head, table, DEF, coinsH, info, jump, shopBtn, bedrockShopBtn } = require('./lib.js');
 const { Y } = require('./skills.js');
 const { priceChips } = require('./pages3.js');
 
@@ -140,7 +140,7 @@ const index = () => `    <section class="hero">
         <h2 id="h-voten">🎡 Glücksräder &amp; Votes</h2>
         <div class="grid">
           <a class="card" href="belohnungen.html#rewards" id="rewards"><span class="icon" aria-hidden="true">🎡</span><h3>Tägliche Glücksräder</h3><p>Jeden Tag gratis drehen mit ${c('/rewards')} – Coins bei jedem Dreh und Gewinne bis Legendär. Subs und Premium bekommen ein Extra-Rad dazu.</p><span class="more">Zu den Glücksrädern <span aria-hidden="true">→</span></span></a>
-          <div class="card"><span class="icon" aria-hidden="true">🗳️</span><h3>Für den Server voten</h3><p>Pro Vote-Seite alle 24 Stunden <strong>150 Justin Coins und 5 Erfahrungsfläschchen</strong> – dazu ein Tagesbonus, der jeden Tag wechselt. <a href="belohnungen.html#voten">So votest du</a></p><div class="btn-row"><a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>Jetzt voten<span class="sr-only"> (öffnet in neuem Tab)</span></a></div></div>
+          <div class="card"><span class="icon" aria-hidden="true">🗳️</span><h3>Für den Server voten</h3><p>Pro Vote-Seite alle 24 Stunden <strong>150 Justin Coins und 5 Erfahrungsfläschchen</strong> – dazu ein Tagesbonus, der jeden Tag wechselt. <a href="belohnungen.html#voten">So votest du</a></p><div class="btn-row"><a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>Voten: Seite 1<span class="sr-only"> (minecraft-serverlist.net, öffnet in neuem Tab)</span></a><a class="btn btn-ghost" href="${VOTE_URL2}" target="_blank" rel="noopener noreferrer">Voten: Seite 2<span class="sr-only"> (minecraft-server.eu, öffnet in neuem Tab)</span></a></div></div>
           <div class="card"><span class="icon" aria-hidden="true">🛠️</span><h3>Wartung</h3><p class="callout warn" data-wartung hidden>🛠️ <strong>Gerade läuft eine Wartung.</strong> Schau im Discord, wann es weitergeht.</p><p>Bei Updates schaltet das Team den <strong>Wartungsmodus</strong> ein. Dann kann nur das Team auf den Server, und in der Serverliste steht „Wartung“. Wann es weitergeht, steht im ${ext(LINKS.discord, 'Discord')}.</p></div>
         </div>
       </div>
