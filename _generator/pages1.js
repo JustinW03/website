@@ -93,7 +93,7 @@ const index = () => `    <section class="hero">
         <h2 id="h-start">In 3 Schritten auf den Server</h2>
         <ol class="steps">
           <li><h3>Discord beitreten</h3><p>Tritt dem ${ext(LINKS.discord, 'Discord-Server')} bei und akzeptiere die Regeln.</p></li>
-          <li><h3>Twitch verbinden &amp; folgen</h3><p>Verbinde im Kanal #freischalten deinen Twitch-Account und folge ${ext(LINKS.twitch, 'JustinZockt03')}.</p></li>
+          <li><h3>Twitch verbinden &amp; folgen</h3><p>Verbinde im Kanal #freischalten deinen Twitch-Account und folge ${ext(LINKS.twitch, 'JustinZockt03')}. Kein Twitch? Dann auf „Kein Twitch?“ klicken – das geht per Ticket.</p></li>
           <li><h3>Code holen &amp; eingeben</h3><p>Verbinde dich mit ${c(IP)} (Java) oder ${c(BEDROCK.host)}, Port ${c(BEDROCK.port)} (Bedrock) – du siehst einen persönlichen Code. Den gibst du im Discord ein, fertig. <a href="beitreten.html">Ausführliche Anleitung →</a></p></li>
         </ol>
       </div>
@@ -214,7 +214,7 @@ const beitreten = () => `${head('Whitelist', 'So kommst du auf den Server', 'Der
       <ol class="steps">
         <li><h3>Discord-Server beitreten</h3><p>Tritt dem ${ext(LINKS.discord, 'Discord der JustinZocktCommunity')} bei. Du musst Mitglied bleiben – wer den Discord verlässt, fliegt sofort von der Whitelist.</p></li>
         <li><h3>Regeln lesen und akzeptieren</h3><p>Lies im Kanal <strong>#regeln</strong> die <a href="regeln.html">Serverregeln</a> und klick auf <strong>„Gelesen und akzeptiert“</strong>. Damit stimmst du auch der Datenverarbeitung nach <a href="regeln.html#r8">Punkt 8</a> zu.</p></li>
-        <li><h3>Twitch verbinden</h3><p>Klick im Kanal <strong>#freischalten</strong> auf <strong>Freischalten</strong> → <strong>Twitch verbinden</strong> und bestätige den angezeigten Code auf <strong>twitch.tv/activate</strong>. Dabei wird <strong>kein Passwort</strong> übertragen – nur dein Twitch-Name.</p></li>
+        <li><h3>Twitch verbinden</h3><p>Klick im Kanal <strong>#freischalten</strong> auf <strong>Freischalten</strong> → <strong>Twitch verbinden</strong> und bestätige den angezeigten Code auf <strong>twitch.tv/activate</strong>. Dabei wird <strong>kein Passwort</strong> übertragen – nur dein Twitch-Name. <strong>Kein Twitch?</strong> Dann klick auf <strong>„Kein Twitch?“</strong>, trag Java oder Bedrock und deinen Minecraft-Namen ein – es öffnet sich ein Ticket, und sobald Justin bestätigt hat, geht es dort mit <strong>„Weiter zur Freischaltung“</strong> ohne Twitch weiter.</p></li>
         <li><h3>JustinZockt03 auf Twitch folgen</h3><p>Der Bot prüft, ob du ${ext(LINKS.twitch, 'JustinZockt03')} folgst. Falls nicht, bekommst du einen Link zum Folgen und einen Knopf „Erneut prüfen“. Wer später entfolgt, wird automatisch wieder von der Whitelist entfernt.</p></li>
         <li><h3>Mit dem Server verbinden und Code holen</h3><p><strong>Java:</strong> Füge in Minecraft unter Mehrspieler den Server ${c(IP)} hinzu und verbinde dich. <strong>Bedrock:</strong> Verbinde dich mit ${c(BEDROCK.host)}, Port ${c(BEDROCK.port)} – wie das auf deinem Gerät geht, steht <a href="#bedrock">weiter unten</a>. Du wirst noch abgewiesen und siehst auf dem Bildschirm deinen <strong>persönlichen Code</strong> (z. B. ${c('MK3-LZD')}).</p>
           <div class="ip-box"><span class="ip" id="ip2">${IP}</span><button class="btn btn-primary copy-btn" type="button" data-copy="${IP}" aria-describedby="ip2">📋 Kopieren</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p></li>
@@ -293,6 +293,7 @@ ${body}
           <li><strong>Zucht:</strong> Pro Chunk gibt es eine Grenze für Dorfbewohner und Tiere, damit es keine Lag-Farmen gibt. Ist sie erreicht, steht „Keine Zucht mehr hier.“</li>
           <li><strong>Dorfbewohner</strong>, die von Zombies getötet werden, werden immer zu Zombie-Dorfbewohnern.</li>
           <li><strong>Volles Dorfbewohner-Inventar:</strong> Dorfbewohner haben nur 8 Plätze. Ist das voll (meist mit Samen), heben sie kein Brot und keine Kartoffeln mehr auf. Der Server räumt volle Inventare automatisch auf (überzählige Samen weg, Essen bleibt). Mit Essen oder Samen in der Hand einen Dorfbewohner anschauen zeigt, wie viel Platz er noch hat.</li>
+          <li><strong>Dorfbewohner aus Spawn-Eiern</strong> heben genauso Essen auf wie normale. Das repariert der Server automatisch.</li>
           <li><strong>Außenposten:</strong> Dort spawnen nicht endlos Plünderer nach. Ab 6 Plünderern in der Nähe kommt keiner mehr dazu.</li>
           <li><strong>Angeln:</strong> Mit der Angel kann man keine Spieler heranziehen oder stören.</li>
           <li><strong>Items</strong> am Boden verschwinden erst nach 5 Minuten.</li>
