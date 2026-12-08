@@ -2,7 +2,7 @@
 const ASSET_V = (() => {
   const fs = require('fs'), path = require('path'), crypto = require('crypto');
   const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, '..', f))).digest('hex').slice(0, 8); } catch (e) { return '1'; } };
-  return { css: h('style.css'), js: h('main.js') };
+  return { css: h('style.css'), js: h('main.js'), spieler: h('spieler.js') };
 })();
 // Gemeinsame Bausteine: Kopf, Fuß, Hilfsfunktionen
 const IP = 'play.justinzockt.de';
@@ -45,6 +45,7 @@ const NAV_GROUPS = [
     ['events.html', 'Events'],
     ['belohnungen.html', 'Glücksräder &amp; Votes'],
     ['ranglisten.html', 'Ranglisten'],
+    ['spieler.html', 'Spielerstats'],
     ['clans.html', 'Clans'],
     ['claims.html', 'Claims &amp; Kisten'],
     ['shop.html', 'Shop'],
@@ -55,6 +56,7 @@ const NAV_GROUPS = [
     ['mods.html', 'Mods'],
     ['verzauberungen.html', 'Verzauberungen'],
     ['team.html', 'Team &amp; Bewerbung'],
+    ['kontakt.html', 'Kontakt'],
   ] },
 ];
 
@@ -115,6 +117,7 @@ function footer() {
             <li><a href="befehle.html">Alle Befehle</a></li>
             <li><a href="faq.html">Häufige Fragen</a></li>
             <li><a href="team.html#bewerben">Bewerben</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </div>
         <div>
@@ -135,13 +138,13 @@ function footer() {
           </ul>
         </div>
       </div>
-      <nav class="footer-links" aria-label="Wichtige Links"><a class="fl-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a><a href="regeln.html">Regeln</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <nav class="footer-links" aria-label="Wichtige Links"><a class="fl-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a><a href="regeln.html">Regeln</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
       <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
     </div>
   </footer>`;
 }
 
-function page({ file, title, desc, body, noindex = false }) {
+function page({ file, title, desc, body, noindex = false, scripts = [] }) {
   const full = file === 'index.html' ? 'JustinZocktCommunity – Minecraft-Server von JustinZockt03' : `${title} – JustinZocktCommunity`;
   return `<!DOCTYPE html>
 <html lang="de" class="no-js">
@@ -165,7 +168,8 @@ function page({ file, title, desc, body, noindex = false }) {
 ${body}
   </main>
   ${footer()}
-  <script src="main.js?v=${ASSET_V.js}" defer></script>
+  <script src="main.js?v=${ASSET_V.js}" defer></script>${scripts.map((f) => `
+  <script src="${f}?v=${ASSET_V[f.replace('.js', '')] || '1'}" defer></script>`).join('')}
 </body>
 </html>
 `;

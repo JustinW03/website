@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielerstats – JustinZocktCommunity</title>
+  <meta name="description" content="Spielerstats der JustinZocktCommunity: alle Statistiken aller Spieler durchsuchen und sortieren, mit eigenem Profil für jeden Spieler – automatisch aktualisiert.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spielerstats – JustinZocktCommunity">
+  <meta property="og:description" content="Spielerstats der JustinZocktCommunity: alle Statistiken aller Spieler durchsuchen und sortieren, mit eigenem Profil für jeden Spieler – automatisch aktualisiert.">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff1f3d'/%3E%3Cpath d='M16 5 6 10.5 16 16l10-5.5z' fill='%23fff'/%3E%3Cpath d='M16 16v11L6 21.5v-11z' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=df7d18ad">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="progress" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="JustinZocktCommunity – Startseite">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z" opacity=".25"/><path fill="#fff" d="M12 3 4 7.5 12 12l8-4.5z"/><path fill="#fff" d="M12 12v9l-8-4.5v-9z" opacity=".7"/></svg></span>
+        <span>JustinZocktCommunity<small>Minecraft-Server</small></span>
+      </a>
+      <a class="header-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span> <span class="nav-toggle-text">Menü</span></button>
+      <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="beitreten.html">Beitreten</a></li>
+          <li><a href="regeln.html">Regeln</a></li>
+          <li><a href="raenge.html">Ränge</a></li>
+          <li class="nav-premium-li"><a class="nav-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a></li>
+          <li class="has-sub is-current"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-spielen">Spielen</button><ul class="sub" id="nav-spielen"><li><a href="skills.html">Skills</a></li><li><a href="erfolge.html">Erfolge</a></li><li><a href="minigames.html">Minigames</a></li><li><a href="events.html">Events</a></li><li><a href="belohnungen.html">Glücksräder &amp; Votes</a></li><li><a href="ranglisten.html">Ranglisten</a></li><li><a href="spieler.html" aria-current="page">Spielerstats</a></li><li><a href="clans.html">Clans</a></li><li><a href="claims.html">Claims &amp; Kisten</a></li><li><a href="shop.html">Shop</a></li></ul></li>
+          <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-hilfe">Hilfe</button><ul class="sub" id="nav-hilfe"><li><a href="befehle.html">Befehle</a></li><li><a href="faq.html">FAQ</a></li><li><a href="mods.html">Mods</a></li><li><a href="verzauberungen.html">Verzauberungen</a></li><li><a href="team.html">Team &amp; Bewerbung</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></li>
+          <li data-season="advent" hidden><a class="nav-advent" href="advent.html">🎄 Advent</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt" tabindex="-1">
+    <div class="page-hero">
+      <div class="page-head wrap">
+        <span class="eyebrow">Community</span>
+        <h1>Spielerstats</h1>
+        <p class="lead">Alle Statistiken aller Spieler – durchsuchbar und sortierbar. Jeder freigeschaltete Spieler hat automatisch sein eigenes Profil. Die Werte kommen etwa alle 15 Minuten vom Server.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="muted" id="ps-stand" aria-live="polite">Lade Spielerstats …</p>
+      <noscript><p class="callout">Für die Spielerstats wird JavaScript benötigt.</p></noscript>
+      <div id="ps-list">
+        <div class="ps-controls">
+          <div class="search" role="search">
+            <label for="ps-name" class="sr-only">Spieler suchen</label>
+            <span aria-hidden="true">🔎</span>
+            <input id="ps-name" type="search" placeholder="Spieler suchen …" autocomplete="off">
+          </div>
+          <div class="search" role="search">
+            <label for="ps-statsuche" class="sr-only">Statistik suchen</label>
+            <span aria-hidden="true">📊</span>
+            <input id="ps-statsuche" type="search" placeholder="Statistik suchen, z. B. Tode, Mining, Sprünge …" autocomplete="off">
+          </div>
+        </div>
+        <div class="ps-stats" id="ps-stats" role="tablist" aria-label="Statistik wählen"></div>
+        <p class="ps-sortline"><button type="button" class="btn btn-ghost btn-sm" id="ps-dir" aria-live="polite">⬇ Höchste zuerst</button> <span class="muted" id="ps-count"></span></p>
+        <div id="ps-table"></div>
+      </div>
+      <div id="ps-profile" hidden></div>
+      <p class="muted small">Es erscheinen nur freigeschaltete Spieler, nur mit Namen und Spielwerten (keine Koordinaten, Konten oder Strafen). Klick auf einen Namen öffnet sein Profil – den Link kannst du teilen. Minigame-Welt und Kreativmodus zählen bei Blöcken, XP und Funden nicht mit.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Server</h2>
+          <p>JustinZocktCommunity – der Minecraft-Community-Server von JustinZockt03.<br>Java: <code>play.justinzockt.de</code><br>Bedrock: <code>bedrock.justinzockt.de</code> · Port <code>15314</code></p>
+          <p class="small">Hilfe, Meldungen, Entbannung und Bewerbungen: Discord-Kanal <strong>#tickets</strong>.</p>
+        </div>
+        <div>
+          <h2>Infos</h2>
+          <ul>
+            <li><a href="beitreten.html">So kommst du auf den Server</a></li>
+            <li><a href="beitreten.html#bedrock">Bedrock (Handy, Konsole, Windows)</a></li>
+            <li><a href="belohnungen.html">Glücksräder &amp; Votes</a></li>
+            <li><a href="claims.html">Claims, Kisten &amp; Freunde</a></li>
+            <li><a href="regeln.html">Serverregeln</a></li>
+            <li><a href="mods.html">Erlaubte &amp; verbotene Mods</a></li>
+            <li><a href="raenge.html">Ränge &amp; Vorteile</a></li>
+            <li><a href="premium.html">👑 Premium kaufen</a></li>
+            <li><a href="befehle.html">Alle Befehle</a></li>
+            <li><a href="faq.html">Häufige Fragen</a></li>
+            <li><a href="team.html#bewerben">Bewerben</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="https://discord.gg/uaaWsNEyZH" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+            <li><a href="https://twitch.tv/JustinZockt03" target="_blank" rel="noopener noreferrer">Twitch<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/@justinzockt03live" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+            <li><a href="https://www.youtube.com/@JustinZockt03" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Rechtliches</h2>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+            <li><a href="admin.html">Admin-Bereich</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Wichtige Links"><a class="fl-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a><a href="regeln.html">Regeln</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
+    </div>
+  </footer>
+  <script src="main.js?v=382dacef" defer></script>
+  <script src="spieler.js?v=37337da6" defer></script>
+</body>
+</html>

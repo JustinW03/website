@@ -690,7 +690,7 @@
  {
   "id": "clanfreigabe",
   "frage": "Kann ich einem ganzen Clan Zugriff auf meine Kisten und Claims geben?",
-  "antwort": "Ja: `/claim bearbeiten` bzw. `/lock bearbeiten` öffnen, Knopf „🛡 Clans“, Clan auswählen und die Stufe festlegen. Die Freigabe gilt für alle aktuellen Mitglieder des Clans – wer austritt, verliert sie sofort.",
+  "antwort": "Ja, für deinen eigenen Clan (andere Clans nicht): `/claim bearbeiten` bzw. `/lock bearbeiten` öffnen, Knopf „🛡 Mein Clan“, Stufe festlegen. Mit „🔁 Für alle übernehmen“ gilt sie automatisch für alle deine Truhen bzw. Grundstücke, auch für neue – einzeln Eingestelltes bleibt. Die Freigabe gilt für alle aktuellen Mitglieder – wer austritt, verliert sie sofort.",
   "url": "https://justinzockt.de/faq.html#clanfreigabe",
   "keywords": [
    "ganzen",

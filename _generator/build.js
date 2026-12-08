@@ -6,6 +6,7 @@ const p1 = require('./pages1.js');
 const p2 = require('./pages2.js');
 const p3 = require('./pages3.js');
 const p4 = require('./pages4.js');
+const p5 = require('./pages5.js');
 const OUT = 'C:/Users/kunde/JustinZocktCommunity-Server/website';
 const PAGES = [
   ['index.html', 'Start', 'Minecraft-Community-Server von JustinZockt03 für Java und Bedrock: Adresse play.justinzockt.de, Live-Status, Skills, Clans, Shop, Events, Voten und Regeln.', p1.index],
@@ -28,12 +29,14 @@ const PAGES = [
   ['team.html', 'Team', 'Ränge und Team-Rechte der JustinZocktCommunity.', p2.team],
   ['minigames.html', 'Minigames', `Die Minigame-Welt: ${p3.GAMES.length} Spiele von 4 Gewinnt bis OneBlock-Fight, Räume mit Passwort, automatische Statistiken und Ranglisten.`, p3.minigames],
   ['ranglisten.html', 'Ranglisten', 'Ranglisten der Community: Coins, Spielzeit, Skills, Erfolge, Clans, Clan-Spielzeit, Minecraft-Statistiken, Tode und jedes Minigame – automatisch aktualisiert.', p3.ranglisten],
+  ['spieler.html', 'Spielerstats', 'Spielerstats der JustinZocktCommunity: alle Statistiken aller Spieler durchsuchen und sortieren, mit eigenem Profil für jeden Spieler – automatisch aktualisiert.', p5.spieler, false, ['spieler.js']],
+  ['kontakt.html', 'Kontakt', 'Kontakt zur JustinZocktCommunity: Kontaktformular und E-Mail an das Team.', p5.kontakt],
   ['datenschutz.html', 'Datenschutz', 'Datenschutzhinweise für Minecraft-Server, Discord-Bot und Website.', p2.datenschutz],
   ['impressum.html', 'Impressum', 'Impressum der JustinZocktCommunity-Website.', p2.impressum],
   ['admin.html', 'Admin-Bereich', 'Admin-Bereich: Server-Dashboard und Befehlsreferenz für das Team.', p2.admin, true],
 ];
-for (const [file, title, desc, fn, noindex] of PAGES) {
-  fs.writeFileSync(path.join(OUT, file), page({ file, title, desc, body: fn(), noindex: !!noindex }), 'utf8');
+for (const [file, title, desc, fn, noindex, scripts] of PAGES) {
+  fs.writeFileSync(path.join(OUT, file), page({ file, title, desc, body: fn(), noindex: !!noindex, scripts: scripts || [] }), 'utf8');
   console.log('geschrieben', file);
 }
 

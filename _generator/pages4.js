@@ -218,7 +218,7 @@ const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde'
         <div class="grid">
           <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Name als Leiste</h3><p>Oben am Bildschirm zeigt eine Leiste (BossBar), in wessen Claim du gerade bist – mit Namen, falls er einen hat. Ausschalten: ${c('/claim anzeige aus')}, wieder an: ${c('/claim anzeige an')}.</p></div>
           <div class="card"><span class="icon" aria-hidden="true">✨</span><h3>Grenzen sehen</h3><p>${c('/claim show')} zeigt 10 Sekunden lang die Claims in deiner Nähe mit farbigen Blöcken und Partikeln: <strong>grün</strong> = deins, <strong>gelb</strong> = du hast Rechte, <strong>rot</strong> = fremd, <strong>weiß</strong> = frei.</p></div>
-          <div class="card"><span class="icon" aria-hidden="true">🚪</span><h3>Beim Betreten</h3><p>Betrittst du einen Claim, gibt es eine kurze Meldung, einen leisen Ton und einen leuchtenden Rand. Beim Kauf leuchtet der Chunk orange.</p></div>
+          <div class="card"><span class="icon" aria-hidden="true">🚪</span><h3>Beim Betreten</h3><p>Betrittst du einen Claim, gibt es eine kurze Meldung. Einen leisen Ton und einen leuchtenden Rand dazu kannst du mit ${c('/claim effekte an')} einschalten (Standard: aus). Beim Kauf leuchtet der Chunk orange.</p></div>
         </div>
       </section>
 
@@ -243,7 +243,7 @@ const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde'
           <li><strong>Freunde in deinen Kisten:</strong> Kein Zugriff, Nur reinlegen, Nur rausnehmen oder Reinlegen &amp; rausnehmen.</li>
           <li><strong>Freunde in deinen Claims:</strong> Keine Rechte (Besucher), Benutzen oder Bauen.</li>
           <li>Am Anfang haben Freunde <strong>keine</strong> Rechte – du entscheidest. Für einzelne Kisten und Claims kannst du es trotzdem anders einstellen.</li>
-          <li>Anfragen verfallen nach 7 Tagen. Du kannst bis zu 100 Freunde haben.</li>
+          <li>Anfragen verfallen nach 7 Tagen. Freunde kannst du beliebig viele haben (im Menü auf mehreren Seiten).</li>
         </ul>
       </section>
 

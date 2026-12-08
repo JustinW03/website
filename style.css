@@ -742,3 +742,41 @@ mark { background: rgba(255, 209, 102, .3); color: #fff; border-radius: 3px; pad
 @media (max-width: 600px) { .pod-skin { width: 2.2rem; } }
 .podium li { overflow: hidden; }
 .podium .p1::before { z-index: 1; }
+
+/* 8.12.: Spielerstats (spieler.html) */
+.ps-controls { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ps-controls .search { position: static; margin: .4rem 0; }
+.ps-group { margin: .6rem 0; }
+.ps-group summary { cursor: pointer; font-weight: 800; color: var(--muted); padding: .3rem 0; }
+.ps-gtitle { font-size: .95rem; color: var(--muted); margin: .4rem 0; }
+.ps-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-chip { font: inherit; font-size: .88rem; font-weight: 700; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); color: var(--text); cursor: pointer; }
+.ps-chip:hover, .ps-chip:focus-visible { border-color: rgb(var(--red-rgb) / .7); }
+.ps-chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.ps-sortline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 1rem 0 .4rem; }
+.ps-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.ps-head { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--card-2); font-weight: 800; font-size: .8rem; overflow: hidden; flex: none; }
+.ps-head img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.ps-title .ps-head { width: 40px; height: 40px; vertical-align: middle; margin-right: 8px; }
+.ps-hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ps-skin { width: 90px; height: auto; image-rendering: pixelated; }
+.ps-card h2 { font-size: 1.1rem; margin-top: 0; }
+.ps-card th[scope=row] { text-align: left; font-weight: 600; }
+.ps-wide { grid-column: 1 / -1; }
+tr[hidden] { display: none; }
+
+/* 8.12.: Kontaktformular */
+.kontakt-form { display: flex; flex-direction: column; gap: .35rem; }
+.kontakt-form label { font-weight: 700; margin-top: .5rem; }
+.kontakt-form input[type=text], .kontakt-form input[type=email], .kontakt-form select, .kontakt-form textarea { font: inherit; color: var(--text); background: var(--card-2); border: 1px solid var(--line-2); border-radius: 10px; padding: .6rem .8rem; }
+.kontakt-form input:focus, .kontakt-form select:focus, .kontakt-form textarea:focus { outline: none; border-color: rgb(var(--red-rgb) / .7); box-shadow: 0 0 0 3px rgb(var(--red-rgb) / .16); }
+.kontakt-form .check { font-weight: 400; display: flex; gap: .5rem; align-items: flex-start; }
+.kontakt-form .check input { margin-top: .3rem; }
+.kontakt-form button { margin-top: .8rem; align-self: flex-start; }
+.kontakt-form .req { color: var(--red); }
+.kontakt-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.k-ok { display: none; }
+.k-ok:target { display: block; }
+.btn-sm { padding: .4rem .85rem; font-size: .88rem; }
+.ps-cards { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.ps-card td.num { white-space: nowrap; }

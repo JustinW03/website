@@ -12,7 +12,7 @@
   <meta property="og:description" content="Clans gründen, Ränge (Gründer, Leiter, Ältester, Mitglied), Clan-Chat, Clan-Rangliste und private Nachrichten.">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff1f3d'/%3E%3Cpath d='M16 5 6 10.5 16 16l10-5.5z' fill='%23fff'/%3E%3Cpath d='M16 16v11L6 21.5v-11z' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=083e3358">
+  <link rel="stylesheet" href="style.css?v=df7d18ad">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -32,8 +32,8 @@
           <li><a href="regeln.html">Regeln</a></li>
           <li><a href="raenge.html">Ränge</a></li>
           <li class="nav-premium-li"><a class="nav-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a></li>
-          <li class="has-sub is-current"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-spielen">Spielen</button><ul class="sub" id="nav-spielen"><li><a href="skills.html">Skills</a></li><li><a href="erfolge.html">Erfolge</a></li><li><a href="minigames.html">Minigames</a></li><li><a href="events.html">Events</a></li><li><a href="belohnungen.html">Glücksräder &amp; Votes</a></li><li><a href="ranglisten.html">Ranglisten</a></li><li><a href="clans.html" aria-current="page">Clans</a></li><li><a href="claims.html">Claims &amp; Kisten</a></li><li><a href="shop.html">Shop</a></li></ul></li>
-          <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-hilfe">Hilfe</button><ul class="sub" id="nav-hilfe"><li><a href="befehle.html">Befehle</a></li><li><a href="faq.html">FAQ</a></li><li><a href="mods.html">Mods</a></li><li><a href="verzauberungen.html">Verzauberungen</a></li><li><a href="team.html">Team &amp; Bewerbung</a></li></ul></li>
+          <li class="has-sub is-current"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-spielen">Spielen</button><ul class="sub" id="nav-spielen"><li><a href="skills.html">Skills</a></li><li><a href="erfolge.html">Erfolge</a></li><li><a href="minigames.html">Minigames</a></li><li><a href="events.html">Events</a></li><li><a href="belohnungen.html">Glücksräder &amp; Votes</a></li><li><a href="ranglisten.html">Ranglisten</a></li><li><a href="spieler.html">Spielerstats</a></li><li><a href="clans.html" aria-current="page">Clans</a></li><li><a href="claims.html">Claims &amp; Kisten</a></li><li><a href="shop.html">Shop</a></li></ul></li>
+          <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="nav-hilfe">Hilfe</button><ul class="sub" id="nav-hilfe"><li><a href="befehle.html">Befehle</a></li><li><a href="faq.html">FAQ</a></li><li><a href="mods.html">Mods</a></li><li><a href="verzauberungen.html">Verzauberungen</a></li><li><a href="team.html">Team &amp; Bewerbung</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></li>
           <li data-season="advent" hidden><a class="nav-advent" href="advent.html">🎄 Advent</a></li>
         </ul>
       </nav>
@@ -88,7 +88,7 @@
 <tr><td><code>/clan degradieren &lt;Spieler&gt; [aeltester|mitglied]</code></td><td>Eine Stufe tiefer: Leiter → Ältester (nur Gründer), Ältester → Mitglied (Gründer oder Leiter).</td><td>Gründer, Leiter</td></tr>
 <tr><td><code>/clan uebertragen &lt;Spieler&gt;</code></td><td>Gründerrolle abgeben (mit Sicherheitsabfrage). Der alte Gründer wird Leiter.</td><td>Gründer</td></tr>
 <tr><td><code>/clan farbe &lt;Farbe&gt;</code></td><td>Farbe des Clan-Tags ändern (Standard: weiß): benannte Farbe oder #RRGGBB (Sub/Premium), Farbverlauf #RRGGBB:#RRGGBB (nur Premium). Siehe Farbwähler unten.</td><td>Gründer (Sub/Premium)</td></tr>
-<tr><td><code>/clan endertruhe</code></td><td>Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern. Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt.</td><td>alle Mitglieder (ab 10)</td></tr>
+<tr><td><code>/clan endertruhe</code></td><td>Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern. Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt. Mit Premium kannst du sie sortieren: Doppelklick (Java auch Mittelklick) auf einen leeren Platz oder /invsort clan.</td><td>alle Mitglieder (ab 10)</td></tr>
 <tr><td><code>/clan aufloesen</code></td><td>Clan auflösen (mit Bestätigung, nicht rückgängig zu machen).</td><td>Gründer</td></tr>
 </tbody></table></div>
       <p>Eine Übersicht bekommst du im Spiel auch mit <code>/clan hilfe</code>.</p>
@@ -150,7 +150,7 @@
         <p><strong>Regeln &amp; Datenschutz:</strong> Clan-Chat und private Nachrichten unterliegen denselben Regeln wie der normale Chat. Der <strong>automatische Filter gilt überall</strong>. Zur Moderation werden diese Nachrichten <strong>gespeichert</strong> und können vom Owner eingesehen werden (<a href="regeln.html#r10-6">Regel 10.6</a>, <a href="datenschutz.html">Datenschutz</a>).</p>
         <p>Clan-Tags und -Namen dürfen nicht beleidigend sein und keine Werbung enthalten – das Team darf unpassende Clans auflösen. Clan-Kriege nur im Rahmen der PvP-Regeln (<a href="regeln.html#r10-5">Regel 10.5</a>).</p>
       </div>
-      <div class="callout info"><p>🏠 <strong>Claims und Kisten für den Clan:</strong> Jedes Mitglied claimt mit seinem eigenen Limit. Clan-Mitglieder bekommen <strong>nicht automatisch</strong> Zugriff auf deine Claims und Kisten – das entscheidest du selbst: über <code>/freunde</code>, einzeln als Mitglied oder für einen <strong>ganzen Clan</strong> in <code>/claim bearbeiten</code> bzw. <code>/lock bearbeiten</code> (Knopf <strong>„🛡 Clans“</strong>: Clan auswählen, Stufe festlegen). Eine Clan-Freigabe gilt für alle aktuellen Mitglieder – auch neue, und wer den Clan verlässt, verliert sie sofort. Wird der Clan aufgelöst, verschwindet die Freigabe. Preise, Rollen und Flags: <a href="claims.html">Claims &amp; Kistenschutz</a>.</p></div>
+      <div class="callout info"><p>🏠 <strong>Claims und Kisten für den Clan:</strong> Jedes Mitglied claimt mit seinem eigenen Limit. Clan-Mitglieder bekommen <strong>nicht automatisch</strong> Zugriff auf deine Claims und Kisten – das entscheidest du selbst: über <code>/freunde</code>, einzeln als Mitglied oder für <strong>deinen eigenen Clan</strong> in <code>/claim bearbeiten</code> bzw. <code>/lock bearbeiten</code> (Knopf <strong>„🛡 Mein Clan“</strong>: Stufe festlegen). Mit <strong>„🔁 Für alle übernehmen“</strong> gilt die Stufe automatisch für <strong>alle</strong> deine Truhen bzw. Grundstücke – auch für neue –, ohne jede einzeln zu ändern. Andere Clans kann man nicht freigeben. Eine Clan-Freigabe gilt für alle aktuellen Mitglieder – auch neue, und wer den Clan verlässt, verliert sie sofort. Wird der Clan aufgelöst, verschwindet die Freigabe. Preise, Rollen und Flags: <a href="claims.html">Claims &amp; Kistenschutz</a>.</p></div>
       <h2 id="c-home">🏠 Clan-Home (ab 20 Mitgliedern)</h2>
       <ul>
         <li>Hat ein Clan <strong>mindestens 20 Mitglieder</strong>, darf der <strong>Gründer</strong> mit <code>/clan sethome</code> ein Clan-Home setzen (nicht am Spawn, nicht in fremden Claims).</li>
@@ -186,6 +186,7 @@
             <li><a href="befehle.html">Alle Befehle</a></li>
             <li><a href="faq.html">Häufige Fragen</a></li>
             <li><a href="team.html#bewerben">Bewerben</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </div>
         <div>
@@ -206,7 +207,7 @@
           </ul>
         </div>
       </div>
-      <nav class="footer-links" aria-label="Wichtige Links"><a class="fl-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a><a href="regeln.html">Regeln</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <nav class="footer-links" aria-label="Wichtige Links"><a class="fl-premium" href="premium.html"><span aria-hidden="true">👑</span> Premium</a><a href="regeln.html">Regeln</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
       <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
     </div>
   </footer>

@@ -181,7 +181,7 @@ const PREMIUM_VORTEILE = () => [
   `Premium-Glücksrad in ${c('/rewards')} – zusätzlich zum Glücksrad für alle`,
   `Premium-Rolle im Discord`,
   `${c('/signieren')} – eigene Items signieren (Name, Datum, Uhrzeit)`,
-  `${c('/invsort')} – Inventar, Truhe oder Endertruhe sortieren, auch per Doppelklick auf einen leeren Platz (Loot-Truhen in Bauwerken nicht)`,
+  `${c('/invsort')} – Inventar, Truhe, Endertruhe oder Clan-Endertruhe sortieren, auch per Doppelklick auf einen leeren Platz – das eigene Inventar auch in Werkbank, Shop und anderen Menüs (Loot-Truhen in Bauwerken nicht)`,
   `Amboss: Umbenennen ohne XP-Kosten, mit Farben`,
   `${c('/shop')} überall nutzen, nicht nur am Spawn`,
   `Etwas mehr Glück bei seltenen Funden (Bücher, Coins)`,
