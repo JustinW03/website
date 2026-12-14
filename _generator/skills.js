@@ -110,7 +110,7 @@ function effect(pk, r, skillId) {
     case 'zwillinge': return `+${v} % Zwillings-Bonus beim Züchten`;
     case 'lebensraub': return `${v} % des Schadens an Monstern heilt dich`;
     case 'schmelze': return `+${v} % Schmelz-Bonus (Erze direkt als Barren)`;
-    case 'nachpflanzen': return skillId === 'holz' ? 'Setzling wird automatisch nachgepflanzt' : 'Pflanzen werden automatisch nachgepflanzt';
+    case 'nachpflanzen': return skillId === 'holz' ? 'Setzling wird automatisch nachgepflanzt' : 'Pflanzen werden automatisch nachgepflanzt (nur wenn du mit einer Hacke erntest)';
     default: return v;
   }
 }
@@ -141,6 +141,7 @@ function skillSection(id) {
   const perks = Object.values(s.verbesserungen);
   const items = s.gegenstaende;
   const book = s.buch;
+  const extraB = s['extra-buecher'] || {};
   const out = [];
   out.push(`<section id="${id}" aria-labelledby="h-${id}">
   <div class="skill-head"><span class="big" aria-hidden="true">${ICON[id]}</span><div><h2 id="h-${id}">${esc(s.name)} <small class="muted">(${DE_NAME[id]})</small></h2><p>${esc(s.beschreibung)}</p></div></div>`);
@@ -148,6 +149,7 @@ function skillSection(id) {
   // Kennzahlen
   out.push(`<div class="kv">
     <div><b>${BOOK[book.art]}${book.art === 'holzfaeller' ? ' ' + ROMAN[book.stufe] : ''}</b><span>Seltenes Buch bei Level ${book.level}</span></div>
+    ${Object.entries(extraB).map(([lv, art]) => `<div><b>${BOOK[art]}</b><span>Seltenes Buch bei Level ${lv}</span></div>`).join('')}
     <div><b>${perks.length}</b><span>passive Verbesserungen</span></div>
     <div><b>${Object.keys(items).length}×</b><span>Gegenstände (Level ${Object.keys(items).join(', ')})</span></div>
     <div><b>${de(coinsTotal)} JC</b><span>Coins bis Level 100</span></div>
@@ -163,11 +165,12 @@ function skillSection(id) {
 
   // Meilensteine
   const ms = [];
-  const levels = new Set([...Object.keys(items).map(Number), book.level, ...Object.keys(s.titel).map(Number)]);
+  const levels = new Set([...Object.keys(items).map(Number), book.level, ...Object.keys(extraB).map(Number), ...Object.keys(s.titel).map(Number)]);
   [...levels].sort((a, b) => a - b).forEach((lv) => {
     const parts = [];
     if (items[lv]) parts.push(items[lv].map(itemText).join(', '));
     if (book.level === lv) parts.push(`<span class="badge">📕 Buch: ${BOOK[book.art]}${book.art === 'holzfaeller' ? ' ' + ROMAN[book.stufe] : ''}</span>`);
+    if (extraB[lv]) parts.push(`<span class="badge">📕 Buch: ${BOOK[extraB[lv]]}</span>`);
     if (s.titel[lv]) parts.push(`Titel ${titleHtml(s.titel[lv]).html}`);
     if (lv === L['max-level']) parts.push('<span class="badge">🏆 Meister-Trophäe</span>');
     if (ansage.includes(lv)) parts.push('<span class="badge gray">📣 Ansage an alle</span>');
@@ -189,9 +192,10 @@ function skillSection(id) {
     });
     if (items[lv]) parts.push('🎁 ' + items[lv].map(itemText).join(', '));
     if (book.level === lv) parts.push(`📕 Buch: ${BOOK[book.art]}${book.art === 'holzfaeller' ? ' ' + ROMAN[book.stufe] : ''}`);
+    if (extraB[lv]) parts.push(`📕 Buch: ${BOOK[extraB[lv]]}`);
     if (s.titel[lv]) parts.push(`🏷️ Titel ${titleHtml(s.titel[lv]).html}`);
     if (lv === L['max-level']) parts.push('🏆 Meister-Trophäe');
-    const special = items[lv] || book.level === lv || s.titel[lv];
+    const special = items[lv] || book.level === lv || extraB[lv] || s.titel[lv];
     rows.push({ cls: special ? 'hl' : '', cells: [String(lv), `${de(coinsPer * lv)} JC`, parts.length ? parts.join('<br>') : '<span class="muted">nur Coins</span>'] });
   }
   out.push(`<details><summary>Alle 99 Level-Aufstiege von ${esc(s.name)} anzeigen</summary><div class="details-body">${table(['Level', 'Coins', 'Was du zusätzlich bekommst'], rows, { num: [1], label: `Alle Level ${s.name}` })}</div></details>`);
@@ -241,7 +245,9 @@ function body() {
 
   const books = ids.map((id) => {
     const s = Y.skills[id];
-    return [`${ICON[id]} ${esc(s.name)}`, String(s.buch.level), `${BOOK[s.buch.art]}${s.buch.art === 'holzfaeller' ? ' ' + ROMAN[s.buch.stufe] : ''}`];
+    const ex = Object.entries(s['extra-buecher'] || {});
+    return [`${ICON[id]} ${esc(s.name)}`, [...ex.map(([lv]) => lv), String(s.buch.level)].join(' · '),
+      [...ex.map(([, art]) => BOOK[art]), `${BOOK[s.buch.art]}${s.buch.art === 'holzfaeller' ? ' ' + ROMAN[s.buch.stufe] : ''}`].join(' · ')];
   });
 
   return `${head('Fortschritt', 'Skills', `Sechs Skills, Level 1 bis 100. Du spielst ganz normal – und bekommst bei <strong>jedem</strong> Level automatisch etwas. Nichts kaufen, keine Punkte verteilen, keine Abklingzeiten.`)}
@@ -256,7 +262,7 @@ function body() {
         <div class="card"><span class="icon" aria-hidden="true">✨</span><h3>Jedes Level ein Upgrade</h3><p><strong>Jedes</strong> Level bringt mindestens eine neue Verbesserungs-Stufe – z. B. weniger Abnutzung, doppelte Drops oder mehr Erfahrung. Sie wirken sofort und immer. Seltene Bücher werden durch doppelte Drops nie verdoppelt.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">📊</span><h3>Anzeige über der Hotbar</h3><p>Beim Arbeiten siehst du über der Hotbar, wie viel Skill-XP du gerade sammelst – pro Skill zusammengezählt. Machst du ${Y.anzeige ? Y.anzeige['pause-sekunden'] : 5} Sekunden Pause, verschwindet die Anzeige und beginnt danach wieder bei 0.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🎁</span><h3>Gegenstände</h3><p>Bei Level 5, 15, 30, 45, 65 und 85 bekommst du Gegenstände – von Werkzeug über Diamanten bis zu Netheritplatten.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">📕</span><h3>Ein seltenes Buch</h3><p>Jeder Skill schenkt dir <strong>genau ein</strong> seltenes Verzauberungsbuch – mehr dazu unten und auf der Seite <a href="verzauberungen.html">Verzauberungen</a>.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">📕</span><h3>Drei seltene Bücher</h3><p>Jeder Skill schenkt dir <strong>Mending</strong> (Level 45), <strong>Soulbound</strong> (Level 55) und ein weiteres seltenes Verzauberungsbuch – mehr dazu unten und auf der Seite <a href="verzauberungen.html">Verzauberungen</a>.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Titel &amp; Trophäe</h3><p>Bei Level 25, 50, 75 und 100 gibt es einen Titel für den Chat, bei Level 100 zusätzlich die <strong>Meister-Trophäe</strong>. Bei diesen Leveln wird es allen Spielern mit Sound angesagt.</p></div>
       </div>
       <div class="callout info"><p><strong>Wichtig:</strong> Es gibt <strong>keine Punkte</strong>, nichts zu kaufen und <strong>keine aktiven Fähigkeiten</strong> oder Abklingzeiten. Alles kommt automatisch, sobald du das Level erreichst. Deinen Titel wählst du im Skill-Menü unter „Titel wählen“ – er erscheint dann in eckigen Klammern vor deinem Namen im Chat. Das Menü funktioniert auch auf Bedrock (Handy, Konsole) mit einfachem Antippen.</p></div>

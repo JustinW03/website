@@ -15,9 +15,9 @@ const TAGESBONUS = [
   ['Sonntag', '1 Goldener Apfel, 4 Smaragde oder 8 Erfahrungsfläschchen'],
 ];
 const RAD_STUFEN = [
-  ['Gewöhnlich', 'gray', 'Coins, Kohle, Eisen-, Kupfer- und Goldbarren, Redstone, Lapislazuli, Holzstämme, Baublöcke, Essen, Erfahrungsfläschchen, Enderperlen, Pfeile, Diamanten, ein verzaubertes Buch, ein Prüfungsschlüssel (Trial Key), eine Schmiedevorlage oder Glowstonestaub'],
-  ['Selten', 'info', 'Erzblöcke (Eisen, Gold, Lapis, Redstone, Kohle), Smaragde, Goldene Äpfel, Lohenstaub, Magmacreme, Netherwarzen oder ein Spawner-Ei für Tiere (Huhn, Kuh, Schwein, Schaf, Kaninchen)'],
-  ['Sehr selten', 'purple', 'viele Coins, ein Verzauberter Goldener Apfel, ein Totem der Unsterblichkeit, ein Diamantblock, eine Shulkerkiste, Lohenruten, ein Spawner-Ei für Monster (Zombie, Skelett, Spinne, Höhlenspinne, Creeper) oder ein leerer Spawner'],
+  ['Gewöhnlich', 'gray', 'Coins, Kohle, Eisen-, Kupfer- und Goldbarren, Redstone, Lapislazuli, Holzstämme, Baublöcke, Essen, Erfahrungsfläschchen, Enderperlen, Pfeile, Diamanten, ein verzaubertes Buch, ein Prüfungsschlüssel (Trial Key), eine Schmiedevorlage oder Obsidian'],
+  ['Selten', 'info', 'Erzblöcke (Eisen, Gold, Lapis, Redstone, Kohle), Smaragde, Goldene Äpfel, Goldene Karotten, ein Sattel, ein Goldblock oder ein Spawner-Ei für Tiere (Huhn, Kuh, Schwein, Schaf, Kaninchen)'],
+  ['Sehr selten', 'purple', 'viele Coins, ein Verzauberter Goldener Apfel, ein Totem der Unsterblichkeit, ein Diamantblock, eine Shulkerkiste, eine Netheritplatte, ein Spawner-Ei für Monster (Zombie, Skelett, Spinne, Höhlenspinne, Creeper) oder ein leerer Spawner'],
   ['Ultra selten', 'gold', 'ein Schwerer Kern (Heavy Core), ein Dreizack, ein Netheritbarren, ein Telekinesis-Buch, ein Timber-Buch oder ein Ausgetrockneter Ghast (daraus wird dein Happy Ghast)'],
   ['Legendär', 'red', 'eine Elytra, ein Mending-Buch, ein Soulbound-Buch oder ein Spawner-Ei für Lohen'],
 ];
@@ -245,6 +245,14 @@ const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde'
           <li>Am Anfang haben Freunde <strong>keine</strong> Rechte – du entscheidest. Für einzelne Kisten und Claims kannst du es trotzdem anders einstellen.</li>
           <li>Anfragen verfallen nach 7 Tagen. Freunde kannst du beliebig viele haben (im Menü auf mehreren Seiten).</li>
         </ul>
+      </section>
+
+      <section id="haustiere" aria-labelledby="h-haustiere">
+        <h2 id="h-haustiere">🐾 Haustier-Schutz</h2>
+        <p>Gezähmte Tiere (Hunde, Katzen, Papageien, Pferde, Esel, Lamas, Kamele …) gehören ihrem Besitzer. Auch ein <strong>Happy Ghast</strong> hat einen Besitzer: wer den Ausgetrockneten Ghast gesetzt hat, aus dem er geschlüpft ist. Andere Spieler können sie nicht reiten, verletzen, hinsetzen oder aufstehen lassen, füttern, färben, anleinen, scheren oder ihr Inventar öffnen.</p>
+        <p><strong>Wichtig mit PvP:</strong> Verletzen und töten geht nur, wenn <strong>beide</strong> PvP an haben: der Besitzer und der Angreifer. Hat einer von beiden PvP aus, ist das Tier geschützt. Mit <code>/pvp on</code> sind also auch deine Tiere für andere PvP-Spieler angreifbar – aber nur, solange du online bist. Bist du offline, sind deine Tiere immer geschützt. Reiten, Anleinen, Färben und der Rest bleiben für Fremde immer gesperrt.</p>
+        <p><strong>Freunde eintragen:</strong> Schleiche und klicke dein Tier mit <strong>leerer Hand</strong> rechts an. Im Menü trägst du Spieler ein (online per Klick oder per Name). Freunde dürfen reiten, füttern, anleinen, hinsetzen usw. – töten können sie das Tier nicht.</p>
+        <p>Wird ein Haustier getötet oder stirbt es durch Lava, Feuer, TNT oder Ähnliches, bekommt das Team immer eine Meldung.</p>
       </section>
 
       <section id="kisten" aria-labelledby="h-kisten">

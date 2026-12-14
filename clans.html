@@ -12,7 +12,7 @@
   <meta property="og:description" content="Clans gründen, Ränge (Gründer, Leiter, Ältester, Mitglied), Clan-Chat, Clan-Rangliste und private Nachrichten.">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff1f3d'/%3E%3Cpath d='M16 5 6 10.5 16 16l10-5.5z' fill='%23fff'/%3E%3Cpath d='M16 16v11L6 21.5v-11z' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=df7d18ad">
+  <link rel="stylesheet" href="style.css?v=3d2a9f26">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -51,7 +51,7 @@
       <div class="grid">
         <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Dein Clan-Tag</h3><p>3–4 Zeichen (A–Z, 0–9). In der <strong>Tab-Liste</strong> und beim Beitreten/Verlassen steht der Tag vor deinem Namen – in deiner Clan-Farbe. Bei deinen Chat-Nachrichten steht er nicht. Über deinem Kopf sehen den Tag <strong>nur Mitglieder deines eigenen Clans</strong>. <strong>Tag und Name lassen sich nach der Gründung nicht mehr ändern</strong> – überleg sie dir also gut.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">👥</span><h3>Keine Größenbegrenzung</h3><p>Ein Clan kann beliebig viele Mitglieder haben. Jeder Spieler kann in genau einem Clan sein.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">🏆</span><h3>Clan-Rangliste</h3><p><code>/clan top</code>: Punkte = <strong>Skill-Gesamtlevel + Spielstunden</strong> aller Mitglieder. Wird alle 5 Minuten aktualisiert.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🏆</span><h3>Clan-Rangliste</h3><p><code>/clan top</code>: Punkte = <strong>Skill-Gesamtlevel + Spielstunden</strong> aller Mitglieder. Wird alle 5 Minuten aktualisiert. Im Menü siehst du alle Clans, ein Klick zeigt Mitglieder, Spielzeit und Statistik – ohne eigenen Clan kannst du dich dort gleich bewerben.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">⏱</span><h3>Clan-Spielzeit</h3><p>Die Spielzeit aller Mitglieder wird zusammengezählt. Du siehst sie in <code>/clan info</code> und in der <a href="ranglisten.html">Clan-Spielzeit-Rangliste</a>.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">💬</span><h3>Clan-Chat</h3><p><code>/cc &lt;Nachricht&gt;</code> oder dauerhaft umschalten mit <code>/clan chat</code>. Andere Clans erreichst du mit <code>/clan msg &lt;TAG&gt;</code>.</p></div>
       </div>
@@ -70,7 +70,7 @@
       <div class="table-wrap" role="region" aria-label="Clan-Befehle" tabindex="0"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th><th scope="col">Wer</th></tr></thead><tbody>
 <tr><td><code>/clan gruenden &lt;TAG&gt; &lt;Name&gt;</code></td><td>Clan gründen. Der Tag hat 3–4 Zeichen (A–Z, 0–9), der Name bis zu 32 Zeichen. Beispiel: /clan gruenden JZC Justins Crew</td><td>Alle</td></tr>
 <tr><td><code>/clan info [TAG]</code></td><td>Infos zu deinem oder einem anderen Clan: Gründer, Punkte, gemeinsame Spielzeit, Mitglieder (wer online ist).</td><td>Alle</td></tr>
-<tr><td><code>/clan top</code></td><td>Rangliste der Clans.</td><td>Alle</td></tr>
+<tr><td><code>/clan top</code></td><td>Rangliste der Clans als Menü – Klick auf einen Clan zeigt Mitglieder und Statistik.</td><td>Alle</td></tr>
 <tr><td><code>/clan</code></td><td>Clan-Menü: Einladungen annehmen oder ablehnen, Spieler einladen (online, Freunde oder per Name – auch offline), Mitglieder, Clan-Home, Clan-Chat, Endertruhe.</td><td>Alle</td></tr>
 <tr><td><code>/clan einladen &lt;Spieler&gt;</code></td><td>Spieler einladen – auch wenn er offline ist. Online gilt die Einladung 5 Minuten, offline 7 Tage (er sieht sie beim nächsten Login).</td><td>Gründer, Leiter, Ältester</td></tr>
 <tr><td><code>/clan einladungen</code></td><td>Deine offenen Clan-Einladungen anzeigen.</td><td>Alle</td></tr>
@@ -79,6 +79,8 @@
 <tr><td><code>/clan delhome</code></td><td>Clan-Home löschen.</td><td>Gründer</td></tr>
 <tr><td><code>/clan beitreten &lt;TAG&gt;</code></td><td>Einladung annehmen (oder im Chat auf den Knopf klicken).</td><td>Eingeladene</td></tr>
 <tr><td><code>/clan ablehnen &lt;TAG&gt;</code></td><td>Einladung ablehnen.</td><td>Eingeladene</td></tr>
+<tr><td><code>/clan bewerben &lt;TAG&gt; [Nachricht]</code></td><td>Bei einem Clan bewerben – Tag ohne Klammern, z. B. /clan bewerben ABC Hi, ich baue gern! Gründer, Leiter und Älteste bekommen eine Nachricht mit Ja/Nein. Du erfährst das Ergebnis sofort oder beim nächsten Login (Bewerbungen gelten 7 Tage, höchstens 3 gleichzeitig).</td><td>Spieler ohne Clan</td></tr>
+<tr><td><code>/clan bewerbungen</code></td><td>Offene Bewerbungen ansehen und mit Ja/Nein entscheiden (auch: /clan bewerbung &lt;Spieler&gt; ja|nein).</td><td>Gründer, Leiter, Älteste</td></tr>
 <tr><td><code>/clan verlassen</code></td><td>Clan verlassen. Als Gründer musst du die Rolle vorher übertragen; als letztes Mitglied löst du den Clan auf.</td><td>Mitglieder</td></tr>
 <tr><td><code>/cc &lt;Nachricht&gt;</code></td><td>Nachricht in den Clan-Chat (auch /clanchat).</td><td>Mitglieder</td></tr>
 <tr><td><code>/clan chat</code></td><td>Deinen normalen Chat auf Clan-Chat umschalten (an/aus).</td><td>Mitglieder</td></tr>
@@ -88,7 +90,7 @@
 <tr><td><code>/clan degradieren &lt;Spieler&gt; [aeltester|mitglied]</code></td><td>Eine Stufe tiefer: Leiter → Ältester (nur Gründer), Ältester → Mitglied (Gründer oder Leiter).</td><td>Gründer, Leiter</td></tr>
 <tr><td><code>/clan uebertragen &lt;Spieler&gt;</code></td><td>Gründerrolle abgeben (mit Sicherheitsabfrage). Der alte Gründer wird Leiter.</td><td>Gründer</td></tr>
 <tr><td><code>/clan farbe &lt;Farbe&gt;</code></td><td>Farbe des Clan-Tags ändern (Standard: weiß): benannte Farbe oder #RRGGBB (Sub/Premium), Farbverlauf #RRGGBB:#RRGGBB (nur Premium). Siehe Farbwähler unten.</td><td>Gründer (Sub/Premium)</td></tr>
-<tr><td><code>/clan endertruhe</code></td><td>Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern. Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt. Mit Premium kannst du sie sortieren: Doppelklick (Java auch Mittelklick) auf einen leeren Platz oder /invsort clan.</td><td>alle Mitglieder (ab 10)</td></tr>
+<tr><td><code>/clan endertruhe</code></td><td>Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern, ab 30 Mitgliedern die große mit 6 Reihen (54 Plätze, wie die Premium-Endertruhe). Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt. Mit Premium kannst du sie sortieren: Doppelklick (Java auch Mittelklick) auf einen leeren Platz oder /invsort clan.</td><td>alle Mitglieder (ab 10)</td></tr>
 <tr><td><code>/clan aufloesen</code></td><td>Clan auflösen (mit Bestätigung, nicht rückgängig zu machen).</td><td>Gründer</td></tr>
 </tbody></table></div>
       <p>Eine Übersicht bekommst du im Spiel auch mit <code>/clan hilfe</code>.</p>
@@ -211,6 +213,6 @@
       <p class="footer-note">© <span data-year>2026</span> JustinZocktCommunity. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit Mojang oder Microsoft verbunden.</p>
     </div>
   </footer>
-  <script src="main.js?v=382dacef" defer></script>
+  <script src="main.js?v=7a569629" defer></script>
 </body>
 </html>

@@ -223,6 +223,15 @@
     }
   }
 
+  var maintWhen = function (ms) {
+    try { return new Date(ms).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return new Date(ms).toLocaleString('de-DE'); }
+  };
+  var maintIn = function (ms) {
+    var m = Math.max(1, Math.ceil((ms - Date.now()) / 60000)), t = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+    return 'in ' + (t ? t + ' Tg. ' + h + ' Std.' : h ? h + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '') : m + ' Min.');
+  };
+
   // ---------- Live-Status (api.mcsrvstat.us) ----------
   var statusBox = doc.getElementById('server-status');
   if (statusBox) {
@@ -236,6 +245,16 @@
       setText(meta, 'Die Status-Abfrage hat nicht geklappt. Schau im Discord vorbei oder versuche es später nochmal.');
       setOnline('?');
     };
+    // Wartung: Endzeit aus daten/info.json. Ist sie vorbei und der Server noch nicht wieder da, bleibt "Wartung" ohne Zeit stehen.
+    var showMaint = function (w) {
+      dot.className = 'dot maint';
+      setText(line, '🛠️ Wartungsarbeiten');
+      var bis = w && Number(w.bis) || 0;
+      setText(meta, bis > Date.now() ? 'Wieder da: ' + maintWhen(bis) + ' Uhr (' + maintIn(bis) + ')' : 'Wieder da: Ende offen – Infos gibt es im Discord.');
+      setOnline(0);
+      if (list) { list.innerHTML = ''; list.hidden = true; }
+    };
+    var maintInfo = loadJson('daten/info.json').then(function (j) { return j && j.wartung && j.wartung.aktiv ? j.wartung : null; }).catch(function () { return null; });
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (controller) controller.abort(); }, 8000);
     fetch('https://api.mcsrvstat.us/3/' + encodeURIComponent(host), controller ? { signal: controller.signal } : {})
@@ -248,6 +267,11 @@
           setText(line, 'Server ist gerade offline');
           setText(meta, 'Vielleicht ein Neustart oder Wartung – Infos gibt es im Discord.');
           setOnline(0);
+          maintInfo.then(function (w) { if (w) showMaint(w); });
+          return;
+        }
+        if (/Wartung/.test(JSON.stringify([d.version || '', d.protocol || '', d.motd || '']))) {
+          maintInfo.then(showMaint);
           return;
         }
         dot.className = 'dot on';
@@ -269,7 +293,7 @@
           list.hidden = list.children.length === 0;
         }
       })
-      .catch(function () { clearTimeout(timer); fail(); });
+      .catch(function () { clearTimeout(timer); fail(); maintInfo.then(function (w) { if (w) showMaint(w); }); });
   }
 
   // ---------- Suche (Befehle + Mods) ----------
@@ -398,7 +422,11 @@
     }
     if (d.dimensionen) $$('[data-portal]').forEach(function (el) { renderPortal(el, d.dimensionen[el.getAttribute('data-portal')]); });
     // Wartungsmodus und Vote-Link (Link nur, wenn der Server einen https-Link kennt)
-    $$('[data-wartung]').forEach(function (el) { el.hidden = !(d.wartung && d.wartung.aktiv); });
+    $$('[data-wartung]').forEach(function (el) {
+      el.hidden = !(d.wartung && d.wartung.aktiv);
+      var zeit = $('[data-wartung-zeit]', el), bis = d.wartung && Number(d.wartung.bis) || 0;
+      if (zeit && bis > Date.now()) zeit.textContent = 'Wieder da: ' + maintWhen(bis) + ' Uhr (' + maintIn(bis) + ').';
+    });
     var vl = d.vote && Array.isArray(d.vote.links) && d.vote.links[0] && d.vote.links[0].url;
     if (vl && /^https:\/\//.test(vl)) $$('[data-vote-link]').forEach(function (a) { a.href = vl; });
   }

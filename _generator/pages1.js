@@ -141,7 +141,7 @@ const index = () => `    <section class="hero">
         <div class="grid">
           <a class="card" href="belohnungen.html#rewards" id="rewards"><span class="icon" aria-hidden="true">🎡</span><h3>Tägliche Glücksräder</h3><p>Jeden Tag gratis drehen mit ${c('/rewards')} – Coins bei jedem Dreh und Gewinne bis Legendär. Subs und Premium bekommen ein Extra-Rad dazu.</p><span class="more">Zu den Glücksrädern <span aria-hidden="true">→</span></span></a>
           <div class="card"><span class="icon" aria-hidden="true">🗳️</span><h3>Für den Server voten</h3><p>Pro Vote-Seite alle 24 Stunden <strong>150 Justin Coins und 5 Erfahrungsfläschchen</strong> – dazu ein Tagesbonus, der jeden Tag wechselt. <a href="belohnungen.html#voten">So votest du</a></p><div class="btn-row"><a class="btn btn-primary" href="${VOTE_URL}" target="_blank" rel="noopener noreferrer" data-vote-link>Voten: Seite 1<span class="sr-only"> (minecraft-serverlist.net, öffnet in neuem Tab)</span></a><a class="btn btn-ghost" href="${VOTE_URL2}" target="_blank" rel="noopener noreferrer">Voten: Seite 2<span class="sr-only"> (minecraft-server.eu, öffnet in neuem Tab)</span></a></div></div>
-          <div class="card"><span class="icon" aria-hidden="true">🛠️</span><h3>Wartung</h3><p class="callout warn" data-wartung hidden>🛠️ <strong>Gerade läuft eine Wartung.</strong> Schau im Discord, wann es weitergeht.</p><p>Bei Updates schaltet das Team den <strong>Wartungsmodus</strong> ein. Dann kann nur das Team auf den Server, und in der Serverliste steht „Wartung“. Wann es weitergeht, steht im ${ext(LINKS.discord, 'Discord')}.</p></div>
+          <div class="card"><span class="icon" aria-hidden="true">🛠️</span><h3>Wartung</h3><p class="callout warn" data-wartung hidden>🛠️ <strong>Gerade läuft eine Wartung.</strong> <span data-wartung-zeit>Schau im Discord, wann es weitergeht.</span></p><p>Bei Updates schaltet das Team den <strong>Wartungsmodus</strong> ein. Dann kann nur das Team auf den Server, und in der Serverliste steht „Wartung“ – mit Uhrzeit, wenn schon feststeht, wann es weitergeht. Infos gibt es auch im ${ext(LINKS.discord, 'Discord')}.</p></div>
         </div>
       </div>
     </section>
@@ -316,7 +316,7 @@ function verzauberungen() {
       <div class="grid">
         <div class="card"><span class="icon" aria-hidden="true">👻</span><h3>Soulbound</h3><p><strong>Der Gegenstand bleibt beim Tod erhalten.</strong> (Seelenbindung)</p><p>Nach dem Wiedereinstieg liegt er wieder <strong>auf demselben Platz</strong>: Rüstung ist wieder angezogen, das Schwert im selben Hotbar-Platz. Ist der Platz belegt, kommt er ins Inventar – ist das voll, fällt er vor deine Füße und nur du kannst ihn aufheben.</p><p>Für Ausrüstung: Rüstung, Werkzeug, Waffe. Amboss-Kosten: ${v.seelenbindung['amboss-kosten']} Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🔧</span><h3>Mending</h3><p><strong>Das echte Mending (Reparatur)</strong> – aber sehr selten.</p><p>Es gibt Mending <strong>nicht</strong> bei Dorfbewohnern, <strong>nicht</strong> in Kisten und <strong>nicht</strong> beim normalen Angeln. Nur über Skills, Events, die Glücksräder und die sehr seltenen Bücher unten.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong> Auch bei Zuckerrohr, Kaktus, Bambus, Seetang und Ranken: Die Teile darüber (bzw. darunter) kommen gleich mit ins Inventar.</p><p>Für Spitzhacke, Axt, Schaufel, Hacke oder Schere. Amboss-Kosten: ${v.telekinese['amboss-kosten']} Level.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🧲</span><h3>Telekinesis</h3><p><strong>Drops und Erfahrung landen direkt in deinem Inventar.</strong> Auch bei Zuckerrohr, Kaktus, Bambus, Seetang und Ranken: Die Teile darüber (bzw. darunter) kommen gleich mit ins Inventar.</p><p><strong>Waffen:</strong> Drops und Erfahrung getöteter Mobs kommen direkt zu dir, auch bei Schüssen aus der Ferne. <strong>Angel:</strong> Fang und Erfahrung ohne Aufsammeln. <strong>Pinsel:</strong> Funde aus verdächtigem Sand und Kies. Ist dein Inventar voll, fällt der Rest auf den Boden. Beute getöteter Spieler und der Enderdrache sind ausgenommen.</p><p>Für Werkzeuge, Waffen, Angel und Pinsel. Amboss-Kosten: ${v.telekinese['amboss-kosten']} Level.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">🌲</span><h3>Timber I–III</h3><p><strong>Fällt einen ganzen Baum auf einmal:</strong> bis zu ${v.holzfaeller['max-bloecke'].join(' / ')} Stämme (Stufe I / II / III). (Holzfäller)</p><p>Nur für Äxte. Beim <strong>Schleichen</strong> ist es aus. <strong>Schont die Axt:</strong> beim Fällen verliert sie mit Stufe I nur 50 %, mit II nur 25 % und mit III nur 10 % der normalen Haltbarkeit. Bei natürlichen Bäumen zählt jeder gefällte Stamm für den Skill Woodcutting. Amboss-Kosten: ${v.holzfaeller['amboss-kosten']} Level.</p></div>
       </div>
 
@@ -335,12 +335,15 @@ function verzauberungen() {
           <li><strong>Werkzeuge:</strong> Spitzhacken, Äxte, Schaufeln und Hacken (alle Materialien), Schere, Feuerzeug, Pinsel, Angel, Karottenrute, Wirrpilzrute</li>
           <li><strong>Sonstiges:</strong> Schild, Elytra</li>
         </ul></div>
-        <div class="card"><h3>🧲 Telekinesis</h3><p>Nur Abbau-Werkzeuge:</p><ul>
+        <div class="card"><h3>🧲 Telekinesis</h3><p>Werkzeuge, Waffen, Angel und Pinsel:</p><ul>
           <li><strong>Spitzhacken:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
           <li><strong>Äxte:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
           <li><strong>Schaufeln:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
           <li><strong>Hacken:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
-          <li><strong>Schere</strong></li>
+          <li><strong>Schwerter:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
+          <li><strong>Speere:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
+          <li><strong>Fernkampf:</strong> Bogen, Armbrust, Dreizack</li>
+          <li><strong>Streitkolben, Schere, Angel, Pinsel</strong></li>
         </ul></div>
         <div class="card"><h3>🌲 Timber I–III</h3><p>Nur Äxte:</p><ul>
           <li><strong>Äxte:</strong> Holz, Stein, Kupfer, Eisen, Gold, Diamant, Netherit</li>
@@ -397,7 +400,7 @@ const clans = () => {
   const cmds = [
     ['/clan gruenden <TAG> <Name>', 'Clan gründen. Der Tag hat 3–4 Zeichen (A–Z, 0–9), der Name bis zu 32 Zeichen. Beispiel: /clan gruenden JZC Justins Crew', 'Alle'],
     ['/clan info [TAG]', 'Infos zu deinem oder einem anderen Clan: Gründer, Punkte, gemeinsame Spielzeit, Mitglieder (wer online ist).', 'Alle'],
-    ['/clan top', 'Rangliste der Clans.', 'Alle'],
+    ['/clan top', 'Rangliste der Clans als Menü – Klick auf einen Clan zeigt Mitglieder und Statistik.', 'Alle'],
     ['/clan', 'Clan-Menü: Einladungen annehmen oder ablehnen, Spieler einladen (online, Freunde oder per Name – auch offline), Mitglieder, Clan-Home, Clan-Chat, Endertruhe.', 'Alle'],
     ['/clan einladen <Spieler>', 'Spieler einladen – auch wenn er offline ist. Online gilt die Einladung 5 Minuten, offline 7 Tage (er sieht sie beim nächsten Login).', 'Gründer, Leiter, Ältester'],
     ['/clan einladungen', 'Deine offenen Clan-Einladungen anzeigen.', 'Alle'],
@@ -406,6 +409,8 @@ const clans = () => {
     ['/clan delhome', 'Clan-Home löschen.', 'Gründer'],
     ['/clan beitreten <TAG>', 'Einladung annehmen (oder im Chat auf den Knopf klicken).', 'Eingeladene'],
     ['/clan ablehnen <TAG>', 'Einladung ablehnen.', 'Eingeladene'],
+    ['/clan bewerben <TAG> [Nachricht]', 'Bei einem Clan bewerben – Tag ohne Klammern, z. B. /clan bewerben ABC Hi, ich baue gern! Gründer, Leiter und Älteste bekommen eine Nachricht mit Ja/Nein. Du erfährst das Ergebnis sofort oder beim nächsten Login (Bewerbungen gelten 7 Tage, höchstens 3 gleichzeitig).', 'Spieler ohne Clan'],
+    ['/clan bewerbungen', 'Offene Bewerbungen ansehen und mit Ja/Nein entscheiden (auch: /clan bewerbung <Spieler> ja|nein).', 'Gründer, Leiter, Älteste'],
     ['/clan verlassen', 'Clan verlassen. Als Gründer musst du die Rolle vorher übertragen; als letztes Mitglied löst du den Clan auf.', 'Mitglieder'],
     ['/cc <Nachricht>', 'Nachricht in den Clan-Chat (auch /clanchat).', 'Mitglieder'],
     ['/clan chat', 'Deinen normalen Chat auf Clan-Chat umschalten (an/aus).', 'Mitglieder'],
@@ -415,7 +420,7 @@ const clans = () => {
     ['/clan degradieren <Spieler> [aeltester|mitglied]', 'Eine Stufe tiefer: Leiter → Ältester (nur Gründer), Ältester → Mitglied (Gründer oder Leiter).', 'Gründer, Leiter'],
     ['/clan uebertragen <Spieler>', 'Gründerrolle abgeben (mit Sicherheitsabfrage). Der alte Gründer wird Leiter.', 'Gründer'],
     ['/clan farbe <Farbe>', 'Farbe des Clan-Tags ändern (Standard: weiß): benannte Farbe oder #RRGGBB (Sub/Premium), Farbverlauf #RRGGBB:#RRGGBB (nur Premium). Siehe Farbwähler unten.', 'Gründer (Sub/Premium)'],
-    ['/clan endertruhe', 'Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern. Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt. Mit Premium kannst du sie sortieren: Doppelklick (Java auch Mittelklick) auf einen leeren Platz oder /invsort clan.', 'alle Mitglieder (ab 10)'],
+    ['/clan endertruhe', 'Gemeinsame Clan-Endertruhe (3 Reihen) für alle Mitglieder – ab 10 Mitgliedern, ab 30 Mitgliedern die große mit 6 Reihen (54 Plätze, wie die Premium-Endertruhe). Fällt der Clan unter 10, bleibt der Inhalt erhalten, man kann dann nur noch herausnehmen. Beim Auflösen bekommt der Gründer den Inhalt. Mit Premium kannst du sie sortieren: Doppelklick (Java auch Mittelklick) auf einen leeren Platz oder /invsort clan.', 'alle Mitglieder (ab 10)'],
     ['/clan aufloesen', 'Clan auflösen (mit Bestätigung, nicht rückgängig zu machen).', 'Gründer'],
   ];
   return `${head('Gemeinsam stark', 'Clans', 'Gründe mit deinen Freunden einen Clan: eigener Tag in der Tab-Liste, Clan-Chat, gemeinsame Spielzeit und eine Rangliste, in der ihr euch mit anderen Clans messt.')}
@@ -423,7 +428,7 @@ const clans = () => {
       <div class="grid">
         <div class="card"><span class="icon" aria-hidden="true">🏷️</span><h3>Dein Clan-Tag</h3><p>3–4 Zeichen (A–Z, 0–9). In der <strong>Tab-Liste</strong> und beim Beitreten/Verlassen steht der Tag vor deinem Namen – in deiner Clan-Farbe. Bei deinen Chat-Nachrichten steht er nicht. Über deinem Kopf sehen den Tag <strong>nur Mitglieder deines eigenen Clans</strong>. <strong>Tag und Name lassen sich nach der Gründung nicht mehr ändern</strong> – überleg sie dir also gut.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">👥</span><h3>Keine Größenbegrenzung</h3><p>Ein Clan kann beliebig viele Mitglieder haben. Jeder Spieler kann in genau einem Clan sein.</p></div>
-        <div class="card"><span class="icon" aria-hidden="true">🏆</span><h3>Clan-Rangliste</h3><p>${c('/clan top')}: Punkte = <strong>Skill-Gesamtlevel + Spielstunden</strong> aller Mitglieder. Wird alle 5 Minuten aktualisiert.</p></div>
+        <div class="card"><span class="icon" aria-hidden="true">🏆</span><h3>Clan-Rangliste</h3><p>${c('/clan top')}: Punkte = <strong>Skill-Gesamtlevel + Spielstunden</strong> aller Mitglieder. Wird alle 5 Minuten aktualisiert. Im Menü siehst du alle Clans, ein Klick zeigt Mitglieder, Spielzeit und Statistik – ohne eigenen Clan kannst du dich dort gleich bewerben.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">⏱</span><h3>Clan-Spielzeit</h3><p>Die Spielzeit aller Mitglieder wird zusammengezählt. Du siehst sie in ${c('/clan info')} und in der <a href="ranglisten.html">Clan-Spielzeit-Rangliste</a>.</p></div>
         <div class="card"><span class="icon" aria-hidden="true">💬</span><h3>Clan-Chat</h3><p>${c('/cc <Nachricht>')} oder dauerhaft umschalten mit ${c('/clan chat')}. Andere Clans erreichst du mit ${c('/clan msg <TAG>')}.</p></div>
       </div>
@@ -512,6 +517,7 @@ const shop = () => `${head('Handel', 'Spieler-Shop', 'Der Marktplatz der Communi
         <li><h3>Marktplatz öffnen</h3><p>Gib am Spawn ${c('/shop')} ein. Du siehst alle Angebote mit Preis pro Stück und Lagerbestand.</p></li>
         <li><h3>Suchen &amp; sortieren</h3><p>Standard ist „Meist gelagert“ (das meiste auf Lager zuerst). Außerdem kannst du sortieren nach „Neueste zuerst“, „Älteste zuerst“, „Billigste zuerst“, „Teuerste zuerst“, „Name (A–Z)“, „Name (Z–A)“ oder „Meiste Verkäufe“ und suche nach Item-Name oder Verkäufer. Linksklick auf den Sortier-Knopf schaltet weiter, Rechtsklick zurück (auf Bedrock: antippen).</p></li>
         <li><h3>Menge wählen &amp; bestätigen</h3><p>Klick auf ein Angebot, wähle die Menge (feste Mengen oder eigene Menge im Chat eingeben) und bestätige. Du siehst vorher Gesamtpreis und dein Guthaben.</p></li>
+        <li><h3>Shulkerkisten: Inhalt sehen</h3><p>Ist eine Shulkerkiste im Angebot, steht ihr <strong>kompletter Inhalt</strong> in der Beschreibung, z. B. „478 Netherrack“ – ganz ohne Mod. Nach dem Klick aufs Angebot kannst du oben auf die Kiste klicken und die Items einzeln ansehen. Die Suche findet auch Items in Shulkerkisten.</p></li>
       </ol>
 
       <h2>Verkaufen</h2>

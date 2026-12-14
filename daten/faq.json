@@ -425,7 +425,7 @@
  {
   "id": "wartung",
   "frage": "Ich komme nicht drauf – „Wartung“?",
-  "antwort": "Bei Updates schaltet das Team den eigenen Wartungsmodus ein. Dann können nur Teammitglieder joinen. Wie lange es dauert, steht im Discord.",
+  "antwort": "Bei Updates schaltet das Team den eigenen Wartungsmodus ein. Dann können nur Teammitglieder joinen. Steht schon fest, wann es weitergeht, siehst du die Uhrzeit in der Serverliste und auf der Startseite. Sonst steht dort „Ende offen“ – Infos gibt es im Discord.",
   "url": "https://justinzockt.de/faq.html#wartung",
   "keywords": [
    "komme",
@@ -661,7 +661,7 @@
  {
   "id": "minigametitel",
   "frage": "Gibt es Titel für Minigames?",
-  "antwort": "Ja: Wer in einem Minigame 1.000 gewertete Siege schafft, bekommt den Titel dieses Spiels (auswählen im Kompass unter „🏅 Titel“). Allein zählen nur erfolgreich beendete Runden ohne Verlassen; mit anderen zählt jeder echte Sieg, egal wie kurz die Runde war, und verlässt ein Gegner das Spiel, zählt der Sieg trotzdem. Mehr auf Minigames.",
+  "antwort": "Ja: Wer in einem Minigame 1.000 gewertete Siege schafft, bekommt den Titel dieses Spiels (auswählen im Kompass unter „🏅 Titel“). Gezählt werden genau die Siege aus der Rangliste dieses Spiels. Mehr auf Minigames.",
   "url": "https://justinzockt.de/faq.html#minigametitel",
   "keywords": [
    "titel",
