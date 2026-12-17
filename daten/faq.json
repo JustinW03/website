@@ -171,7 +171,7 @@
  {
   "id": "truhen",
   "frage": "Sind meine Kisten geschützt?",
-  "antwort": "Ja: Kisten, Trichter, Öfen, Shulkerkisten und Fässer werden beim Platzieren automatisch gesichert – auch außerhalb von Claims. Alles andere (Spender, Braustände, Endertruhen, Truhenboote …) sicherst du von Hand mit `/lock`. Bearbeiten: Schleichen + Rechtsklick mit leerer Hand auf deine Kiste (Bedrock: Schleichen + Schlagen) oder `/lock bearbeiten` – dort gibt es Mitglieder mit „Nur reinlegen“ oder „Nur rausnehmen“, Name, Freunde, öffentlich und die Flags Trichter, Fremde Trichter und Redstone. Fremde Trichter holen standardmäßig nichts aus deinen Kisten. Eine Doppeltruhe zählt als eine Sicherung. Du hast bis zu 128 Sicherungen als Spieler, 192 als Sub und 256 als Premium. Alles im Detail: Kistenschutz.",
+  "antwort": "Ja: Kisten, Trichter, Öfen, Shulkerkisten und Fässer werden beim Platzieren automatisch gesichert – auch außerhalb von Claims. Alles andere (Spender, Braustände, Endertruhen, Rüstungsständer, Truhenboote …) sicherst du von Hand mit `/lock`. Bearbeiten: Schleichen + Rechtsklick mit leerer Hand auf deine Kiste (Bedrock: Schleichen + Schlagen) oder `/lock bearbeiten` – dort gibt es Mitglieder mit „Nur reinlegen“ oder „Nur rausnehmen“, Name, Freunde, öffentlich und die Flags Trichter, Fremde Trichter und Redstone. Fremde Trichter holen standardmäßig nichts aus deinen Kisten. Eine Doppeltruhe zählt als eine Sicherung. Du hast bis zu 128 Sicherungen als Spieler, 192 als Sub und 256 als Premium. Alles im Detail: Kistenschutz.",
   "url": "https://justinzockt.de/faq.html#truhen",
   "keywords": [
    "kisten",
@@ -446,7 +446,7 @@
  {
   "id": "amboss",
   "frage": "Gibt es „Zu teuer“ am Amboss?",
-  "antwort": "Nein. Du zahlst einfach die hohen Level. Nur im Kombinier-Fenster `/kombinieren` (für eigene Verzauberungen, auch auf Bedrock) heißt es ab 40 Leveln „Zu teuer!“. Mehr auf Verzauberungen.",
+  "antwort": "Nein – weder im Amboss noch im Kombinier-Fenster `/kombinieren`. Jede weitere Bearbeitung eines Gegenstands wird teurer (wie in Minecraft), es gibt aber keine Grenze. Ab 40 Leveln stehen die Kosten am Ergebnis im Amboss und über der Hotbar. Abgezogen wird erst beim Herausnehmen – und nur, wenn du genug Level hast. Mehr auf Verzauberungen.",
   "url": "https://justinzockt.de/faq.html#amboss",
   "keywords": [
    "teuer",

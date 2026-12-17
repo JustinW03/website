@@ -104,7 +104,7 @@
         <h3 id="flags-besucher">Besucher-Rechte</h3>
         <p class="muted small">Gelten für alle, deren Stufe zu niedrig ist. Mitglieder mit genug Rechten dürfen es immer.</p>
         <div class="table-wrap" role="region" aria-label="Besucher-Flags" tabindex="0"><table><thead><tr><th scope="col">Flag</th><th scope="col">Was es erlaubt</th><th scope="col">Standard</th><th scope="col">Mitglieder</th></tr></thead><tbody>
-<tr><th scope="row"><strong>Kistenzugriff</strong><br><code>kisten</code></th><td>Ungesicherte Kisten, Fässer, Öfen … öffnen</td><td><span class="badge gray">aus</span></td><td>ab Benutzen</td></tr>
+<tr><th scope="row"><strong>Kistenzugriff</strong><br><code>kisten</code></th><td>Ungesicherte Kisten, Fässer, Öfen, Kisten-Loren/-Boote … öffnen. Gilt auch für Doppelkisten, die nur zur Hälfte im Claim stehen (keine Kiste oder kein Trichter daneben/darunter zum Ausräumen).</td><td><span class="badge gray">aus</span></td><td>ab Benutzen</td></tr>
 <tr><th scope="row"><strong>Block-Nutzung</strong><br><code>benutzen</code></th><td>Türen, Falltüren, Zauntore, Hebel, Knöpfe, Arbeitsblöcke</td><td><span class="badge gray">aus</span></td><td>ab Benutzen</td></tr>
 <tr><th scope="row"><strong>Druckplatten &amp; Stolperdrähte</strong><br><code>druckplatten</code></th><td>Druckplatten, Stolperdrähte, Zielblöcke auslösen</td><td><span class="badge gray">aus</span></td><td>ab Benutzen</td></tr>
 <tr><th scope="row"><strong>Betten &amp; Seelenanker</strong><br><code>bett</code></th><td>In Betten schlafen, Seelenanker benutzen</td><td><span class="badge gray">aus</span></td><td>ab Benutzen</td></tr>
@@ -212,7 +212,7 @@
       <section id="kisten" aria-labelledby="h-kisten">
         <h2 id="h-kisten">🔒 Kistenschutz: <code>/lock</code></h2>
         <p><strong>Kisten, Trichter, Öfen, Shulkerkisten und Fässer</strong> werden beim Platzieren automatisch gesichert – auch außerhalb von Claims. Alles andere, was sich sichern lässt, sicherst du von Hand: Block anschauen und <code>/lock</code>. Am Spawn geht das nicht.</p>
-        <p class="muted small">Sicherbar: Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Zaubertische, Truhenboote &amp; Loren.</p>
+        <p class="muted small">Sicherbar: Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Zaubertische, Truhenboote &amp; Loren, Rüstungsständer.</p>
         <h3 id="kisten-bearbeiten">Kiste bearbeiten</h3>
         <p>Öffne das Menü deiner Kiste mit <strong>Schleichen + Rechtsklick mit leerer Hand</strong> – auf Bedrock auch <strong>Schleichen + Schlagen</strong> – oder schau sie an und schreib <code>/lock bearbeiten</code>.</p>
         <ul>
@@ -231,7 +231,7 @@
           <div class="card"><span class="icon" aria-hidden="true">⚙️</span><h3>Auto-Sicherung</h3><p>Mit <code>/lock einstellungen</code> (Menü mit Schaltern) oder <code>/lock auto</code> legst du fest, was beim Platzieren automatisch gesichert wird.</p></div>
         </div>
         <div class="table-wrap" role="region" aria-label="Kistenschutz-Befehle" tabindex="0"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Was es macht</th></tr></thead><tbody>
-<tr><td><code>/lock</code></td><td>Angeschauten Block oder ein Truhenboot / eine Güterlore sichern.</td></tr>
+<tr><td><code>/lock</code></td><td>Angeschauten Block, ein Truhenboot / eine Güterlore oder einen Rüstungsständer sichern.</td></tr>
 <tr><td><code>/unlock</code></td><td>Sicherung entfernen (auch /lock aus).</td></tr>
 <tr><td><code>/lock bearbeiten</code></td><td>Menü: Mitglieder, Stufen, Freunde, öffentlich, Name, Flags.</td></tr>
 <tr><td><code>/lock liste [Seite]</code></td><td>Alle deine Sicherungen, nach Art sortiert.</td></tr>

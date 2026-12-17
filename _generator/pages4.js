@@ -86,7 +86,7 @@ const belohnungen = () => `${head('Jeden Tag', 'Glücksräder &amp; Votes', `Mit
 // ------------------------------------------------------------------ Claims, Kistenschutz & Freunde
 // [id, Name, Erklärung, Standard an?, Stufe ab der Mitglieder es immer dürfen (1 Benutzen, 2 Bauen, 99 = gilt für alle)]
 const FLAGS_BESUCHER = [
-  ['kisten', 'Kistenzugriff', 'Ungesicherte Kisten, Fässer, Öfen … öffnen', false, 1],
+  ['kisten', 'Kistenzugriff', 'Ungesicherte Kisten, Fässer, Öfen, Kisten-Loren/-Boote … öffnen. Gilt auch für Doppelkisten, die nur zur Hälfte im Claim stehen (keine Kiste oder kein Trichter daneben/darunter zum Ausräumen).', false, 1],
   ['benutzen', 'Block-Nutzung', 'Türen, Falltüren, Zauntore, Hebel, Knöpfe, Arbeitsblöcke', false, 1],
   ['druckplatten', 'Druckplatten & Stolperdrähte', 'Druckplatten, Stolperdrähte, Zielblöcke auslösen', false, 1],
   ['bett', 'Betten & Seelenanker', 'In Betten schlafen, Seelenanker benutzen', false, 1],
@@ -148,7 +148,7 @@ const CLAIM_CMDS = [
   ['/unclaim', 'Chunk freigeben. /unclaim all gibt alle frei.'],
   ['/claim', 'Zeigt nur die Hilfe – kauft nichts.'],
 ];
-const LOCK_GROUPS = 'Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Zaubertische, Truhenboote &amp; Loren';
+const LOCK_GROUPS = 'Kisten, Trichter, Öfen, Shulkerkisten, Fässer, Endertruhen, Spender &amp; Werfer, Braustände, Automatische Werkbank, Bücherregale &amp; Regale, Dekorierte Krüge, Plattenspieler, Lesepulte, Leuchtfeuer, Zaubertische, Truhenboote &amp; Loren, Rüstungsständer';
 
 const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde', 'Sichere dein Grundstück, schütze deine Kisten und gib deinen Freunden mit einem Klick die passenden Rechte. Alles geht auch auf Bedrock.')}
     <div class="wrap">
@@ -277,7 +277,7 @@ const claims = () => `${head('Dein Gebiet', 'Claims, Kistenschutz &amp; Freunde'
           <div class="card"><span class="icon" aria-hidden="true">⚙️</span><h3>Auto-Sicherung</h3><p>Mit ${c('/lock einstellungen')} (Menü mit Schaltern) oder ${c('/lock auto')} legst du fest, was beim Platzieren automatisch gesichert wird.</p></div>
         </div>
         ${table(['Befehl', 'Was es macht'], [
-          [c('/lock'), 'Angeschauten Block oder ein Truhenboot / eine Güterlore sichern.'],
+          [c('/lock'), 'Angeschauten Block, ein Truhenboot / eine Güterlore oder einen Rüstungsständer sichern.'],
           [c('/unlock'), 'Sicherung entfernen (auch /lock aus).'],
           [c('/lock bearbeiten'), 'Menü: Mitglieder, Stufen, Freunde, öffentlich, Name, Flags.'],
           [c('/lock liste [Seite]'), 'Alle deine Sicherungen, nach Art sortiert.'],

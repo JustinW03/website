@@ -317,7 +317,7 @@ const raenge = () => `${head('Vorteile', 'Ränge &amp; Vorteile', 'Jeder freiges
 // ------------------------------------------------------------------ erfolge.html (liest die Liste direkt aus Achievements.java)
 const ACH_JAVA = 'C:/Users/kunde/JustinZocktCommunity-Server/justincore/src/main/java/de/justinzockt/justincore/achievements/Achievements.java';
 const FRAME = { task: ['Fortschritt', 'gray'], goal: ['Ziel', 'green'], challenge: ['Aufgabe', 'gold'] };
-const CAT_ICON = [['minigame', '🎮'], ['tod', '💀'], ['spielzeit', '⏱'], ['coin', '🪙'], ['skill', '📈'], ['gemeinschaft', '🛡️'], ['clan', '🛡️'], ['advent', '🎄'], ['fund', '💎'], ['vote', '🗳️'], ['pvp', '⚔️'], ['shop', '🛒'], ['handel', '🛒'], ['angel', '🎣'], ['loot', '🧰'], ['truhe', '🧰'], ['afk', '💤'], ['zahltag', '💰'], ['samml', '📦'], ['ausr', '🛡️'], ['entdeck', '🧭'], ['welt', '🧭'], ['alle', '👑']];
+const CAT_ICON = [['minigame', '🎮'], ['tod', '💀'], ['spielzeit', '⏱'], ['coin', '🪙'], ['skill', '📈'], ['gemeinschaft', '🛡️'], ['clan', '🛡️'], ['advent', '🎄'], ['fund', '💎'], ['vote', '🗳️'], ['pvp', '⚔️'], ['shop', '🛒'], ['handel', '🛒'], ['angel', '🎣'], ['loot', '🧰'], ['truhe', '🧰'], ['afk', '💤'], ['zahltag', '💰'], ['samml', '📦'], ['ausr', '🛡️'], ['entdeck', '🧭'], ['welt', '🧭'], ['alle', '👑'], ['musik', '🎵'], ['amboss', '⚒️'], ['sammeln', '📦'], ['abbau', '⛏️'], ['tiere', '🐾'], ['kampf', '⚔️'], ['glück', '🎰'], ['herausforder', '🎮'], ['lustig', '😄']];
 // Teilt die Argumente eines Java-Aufrufs an den Kommas der obersten Ebene
 function splitArgs(s) {
   const out = []; let depth = 0; let cur = ''; let str = false;
